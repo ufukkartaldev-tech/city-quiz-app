@@ -19,7 +19,7 @@ import javax.inject.Inject
 data class GameUiState(
     val currentQuestion: Question? = null,
     val score: Int = 0,
-    val lives: Int = 3,
+    val lives: Int = 5,
     val currentLevel: Int = 1,
     val questionsAnsweredInLevel: Int = 0,
     val totalQuestionsAnsweredGame: Int = 0, // Oyun boyunca cevaplanan toplam soru sayısı
@@ -75,7 +75,7 @@ class GameViewModel @Inject constructor(
         
         // Yeni oyun mu yoksa devam mı?
         val initialScore = if (isNewGame) 0 else prefs.getInt("profile_${activeUser}_score", 0)
-        val initialLives = if (isNewGame) 3 else prefs.getInt("profile_${activeUser}_lives", 3)
+        val initialLives = if (isNewGame) 5 else prefs.getInt("profile_${activeUser}_lives", 5)
         val initialQuestionsAnswered = if (isNewGame) 0 else prefs.getInt("profile_${activeUser}_questions_answered", 0)
         val initialTotalQuestionsAnsweredGame = if (isNewGame) 0 else prefs.getInt("profile_${activeUser}_total_questions_answered_game", 0)
         

@@ -40,7 +40,6 @@ class HybridQuestionRepository @Inject constructor(
     }
     
     private val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private var jsonQuestions: List<HybridQuestion> = emptyList()
     private var isInitialized = false
     
     // ============================================
@@ -49,7 +48,7 @@ class HybridQuestionRepository @Inject constructor(
     
     /**
      * Repository'yi başlatır
-     * 1. JSON'dan temel soruları yükler
+     * 1. Veritabanını SQL'e taşır (JSON'dan Room'a seedleme)
      * 2. Arka planda Firestore sync başlatır
      */
     suspend fun initialize() {
@@ -57,9 +56,8 @@ class HybridQuestionRepository @Inject constructor(
         
         withContext(Dispatchers.IO) {
             try {
-                // 1. JSON'dan yükle
-                loadQuestionsFromJson()
-                Log.d(TAG, "✅ JSON'dan ${jsonQuestions.size} soru yüklendi")
+                // 1. Veritabanını kontrol et ve gerekirse seedle
+                seedDatabaseIfNeeded()
                 
                 // 2. Arka planda Firestore sync
                 coroutineScope.launch {
@@ -67,25 +65,72 @@ class HybridQuestionRepository @Inject constructor(
                 }
                 
                 isInitialized = true
+                Log.d(TAG, "✅ HybridQuestionRepository başarıyla başlatıldı")
             } catch (e: Exception) {
                 Log.e(TAG, "❌ Initialize hatası: ${e.message}", e)
             }
         }
     }
+
+    /**
+     * Eğer veritabanı boşsa JSON'dan soruları Room'a yükler
+     */
+    private suspend fun seedDatabaseIfNeeded() {
+        val count = cachedQuestionDao.getQuestionCount()
+        if (count == 0) {
+            Log.d(TAG, "🌱 Veritabanı boş, JSON'dan seedleme başlatılıyor...")
+            val jsonWrappedQuestions = loadQuestionsFromJson()
+            
+            if (jsonWrappedQuestions.isNotEmpty()) {
+                val cachedQuestions = jsonWrappedQuestions.flatMap { levelWrapper ->
+                    levelWrapper.questions.mapIndexed { index, q ->
+                        CachedQuestion(
+                            id = (levelWrapper.level * 1000) + index, // Benzersiz ID üret
+                            questionText = q.questionText,
+                            optionA = q.options.getOrNull(0) ?: "",
+                            optionB = q.options.getOrNull(1) ?: "",
+                            optionC = q.options.getOrNull(2) ?: "",
+                            optionD = q.options.getOrNull(3) ?: "",
+                            correctAnswer = q.options.getOrNull(q.correctAnswerIndex) ?: "",
+                            imageName = q.imageName,
+                            level = levelWrapper.level,
+                            category = q.theme ?: "GENEL",
+                            difficulty = "KOLAY", // Zorluk düşürüldü
+                            explanation = "",
+                            tags = "[]",
+                            points = 10,
+                            timeLimit = levelWrapper.timeLimitSeconds + 10, // Süre 10 saniye artırıldı
+                            isVerified = true,
+                            authorId = "system",
+                            createdAt = System.currentTimeMillis(),
+                            downloadedAt = System.currentTimeMillis(),
+                            isFromFirestore = false
+                        )
+                    }
+                }
+                
+                cachedQuestionDao.insertQuestions(cachedQuestions)
+                Log.d(TAG, "✅ ${cachedQuestions.size} soru SQL'e başarıyla taşındı.")
+            }
+        } else {
+            Log.d(TAG, "ℹ️ SQL veritabanında zaten $count soru var, seedleme atlandı.")
+        }
+    }
     
     /**
-     * JSON dosyasından soruları yükler (assets/questions.json)
+     * JSON dosyasından soruları ham formatta yükler
      */
-    private fun loadQuestionsFromJson() {
-        try {
+    private fun loadQuestionsFromJson(): List<JsonLevelWrapper> {
+        return try {
             val inputStream = context.assets.open("questions.json")
             val reader = InputStreamReader(inputStream)
-            val type = object : TypeToken<List<HybridQuestion>>() {}.type
-            jsonQuestions = gson.fromJson(reader, type)
+            val type = object : TypeToken<List<JsonLevelWrapper>>() {}.type
+            val data: List<JsonLevelWrapper> = gson.fromJson(reader, type)
             reader.close()
+            data
         } catch (e: Exception) {
             Log.e(TAG, "❌ JSON yükleme hatası: ${e.message}", e)
-            jsonQuestions = emptyList()
+            emptyList()
         }
     }
     
@@ -95,22 +140,16 @@ class HybridQuestionRepository @Inject constructor(
     
     /**
      * Firestore'dan soruları senkronize eder
-     * Sadece level 20+ için çalışır
      */
     private suspend fun syncFirestoreQuestions() {
         try {
-            // Son sync zamanını kontrol et
             val lastSync = cachedQuestionDao.getLastSyncTime(FIRESTORE_SYNC_LEVEL)
             val now = System.currentTimeMillis()
             
             if (lastSync != null && (now - lastSync) < SYNC_INTERVAL_MS) {
-                Log.d(TAG, "⏭️ Firestore sync atlandı (son sync: ${(now - lastSync) / 1000 / 60} dakika önce)")
                 return
             }
             
-            Log.d(TAG, "⏳ Firestore sync başlatılıyor (level $FIRESTORE_SYNC_LEVEL+)...")
-            
-            // Firestore'dan level 20+ soruları çek
             val snapshot = firestore.collection("questions")
                 .whereGreaterThanOrEqualTo("level", FIRESTORE_SYNC_LEVEL)
                 .get()
@@ -143,117 +182,66 @@ class HybridQuestionRepository @Inject constructor(
                         )
                     }
                 } catch (e: Exception) {
-                    Log.e(TAG, "❌ Soru parse hatası: ${e.message}")
                     null
                 }
             }
             
             if (firestoreQuestions.isNotEmpty()) {
-                // Room'a kaydet
                 cachedQuestionDao.insertQuestions(firestoreQuestions)
-                Log.d(TAG, "✅ Firestore'dan ${firestoreQuestions.size} soru indirildi ve kaydedildi")
-            } else {
-                Log.d(TAG, "ℹ️ Firestore'da yeni soru bulunamadı")
             }
-            
         } catch (e: Exception) {
-            Log.e(TAG, "❌ Firestore sync hatası: ${e.message}", e)
+            Log.e(TAG, "❌ Firestore sync hatası: ${e.message}")
         }
     }
     
-    /**
-     * Manuel sync tetikler (kullanıcı isteğiyle)
-     */
     suspend fun forceSyncFirestore() {
         syncFirestoreQuestions()
     }
     
     // ============================================
-    // QUESTION RETRIEVAL
+    // QUESTION RETRIEVAL (ONLY SQL)
     // ============================================
     
     /**
-     * Belirli bir level için soruları getirir
-     * Öncelik: Room (Firestore cache) > JSON
+     * SQL'den belirli bir level için soruları getirir
      */
     suspend fun getQuestionsForLevel(level: Int): List<HybridQuestion> {
         return withContext(Dispatchers.IO) {
             try {
-                // 1. Önce Room'dan kontrol et
                 val cachedQuestions = cachedQuestionDao.getQuestionsByLevel(level)
-                
-                if (cachedQuestions.isNotEmpty()) {
-                    Log.d(TAG, "📦 Level $level için ${cachedQuestions.size} soru Room'dan alındı")
-                    return@withContext cachedQuestions.map { it.toHybridQuestion() }
-                }
-                
-                // 2. Room'da yoksa JSON'dan al
-                val jsonQuestionsForLevel = jsonQuestions.filter { it.level == level }
-                
-                if (jsonQuestionsForLevel.isNotEmpty()) {
-                    Log.d(TAG, "📄 Level $level için ${jsonQuestionsForLevel.size} soru JSON'dan alındı")
-                    return@withContext jsonQuestionsForLevel
-                }
-                
-                // 3. Hiçbir yerde yoksa boş liste
-                Log.w(TAG, "⚠️ Level $level için soru bulunamadı!")
-                emptyList()
-                
+                cachedQuestions.map { it.toHybridQuestion() }
             } catch (e: Exception) {
-                Log.e(TAG, "❌ Soru getirme hatası: ${e.message}", e)
+                Log.e(TAG, "❌ Soru getirme hatası: ${e.message}")
                 emptyList()
             }
         }
     }
     
     /**
-     * Belirli bir level için soruları Flow olarak döner (reactive)
+     * SQL'den belirli bir level için soruları Flow olarak döner
      */
     fun getQuestionsForLevelFlow(level: Int): Flow<List<HybridQuestion>> {
         return cachedQuestionDao.getQuestionsByLevelFlow(level)
             .map { cachedQuestions ->
-                if (cachedQuestions.isNotEmpty()) {
-                    cachedQuestions.map { it.toHybridQuestion() }
-                } else {
-                    jsonQuestions.filter { it.level == level }
-                }
+                cachedQuestions.map { it.toHybridQuestion() }
             }
     }
     
     /**
-     * Tüm soruları getirir (önce Room, sonra JSON)
+     * Tüm soruları SQL'den getirir
      */
     suspend fun getAllQuestions(): List<HybridQuestion> {
         return withContext(Dispatchers.IO) {
-            val cachedQuestions = cachedQuestionDao.getAllQuestions()
-            val cachedIds = cachedQuestions.map { it.id }.toSet()
-            
-            // Room'daki soruları al
-            val allQuestions = cachedQuestions.map { it.toHybridQuestion() }.toMutableList()
-            
-            // JSON'dan Room'da olmayanları ekle
-            jsonQuestions.forEach { jsonQ ->
-                if (jsonQ.id !in cachedIds) {
-                    allQuestions.add(jsonQ)
-                }
-            }
-            
-            allQuestions.sortedBy { it.id }
+            cachedQuestionDao.getAllQuestions().map { it.toHybridQuestion() }
         }
     }
     
     /**
-     * Belirli bir kategorideki soruları getirir
+     * Belirli bir kategorideki soruları SQL'den getirir
      */
     suspend fun getQuestionsByCategory(category: String): List<HybridQuestion> {
         return withContext(Dispatchers.IO) {
-            val cachedQuestions = cachedQuestionDao.getQuestionsByCategory(category)
-            
-            if (cachedQuestions.isNotEmpty()) {
-                cachedQuestions.map { it.toHybridQuestion() }
-            } else {
-                jsonQuestions.filter { it.category == category }
-            }
+            cachedQuestionDao.getQuestionsByCategory(category).map { it.toHybridQuestion() }
         }
     }
     
@@ -261,72 +249,58 @@ class HybridQuestionRepository @Inject constructor(
     // STATISTICS
     // ============================================
     
-    /**
-     * İstatistik bilgilerini döner
-     */
     suspend fun getStatistics(): QuestionStatistics {
         return withContext(Dispatchers.IO) {
             val cachedCount = cachedQuestionDao.getQuestionCount()
             val firestoreCount = cachedQuestionDao.getFirestoreQuestionCount()
-            val jsonCount = jsonQuestions.size
             
             QuestionStatistics(
-                totalQuestions = cachedCount + jsonCount,
+                totalQuestions = cachedCount,
                 cachedQuestions = cachedCount,
                 firestoreQuestions = firestoreCount,
-                jsonQuestions = jsonCount,
+                jsonQuestions = 0, // Artık her şey SQL'de
                 lastSyncTime = cachedQuestionDao.getLastSyncTime(FIRESTORE_SYNC_LEVEL)
             )
         }
     }
     
-    /**
-     * Belirli bir level için soru var mı kontrol eder
-     */
     suspend fun hasQuestionsForLevel(level: Int): Boolean {
-        return withContext(Dispatchers.IO) {
-            // Önce Room'da kontrol et
-            if (cachedQuestionDao.hasQuestionsForLevel(level)) {
-                return@withContext true
-            }
-            
-            // Sonra JSON'da kontrol et
-            jsonQuestions.any { it.level == level }
-        }
+        return cachedQuestionDao.hasQuestionsForLevel(level)
     }
     
     // ============================================
     // CACHE MANAGEMENT
     // ============================================
     
-    /**
-     * Cache'i temizler
-     */
     suspend fun clearCache() {
         withContext(Dispatchers.IO) {
             cachedQuestionDao.deleteAllQuestions()
-            Log.d(TAG, "🗑️ Cache temizlendi")
-        }
-    }
-    
-    /**
-     * Sadece Firestore sorularını temizler
-     */
-    suspend fun clearFirestoreCache() {
-        withContext(Dispatchers.IO) {
-            cachedQuestionDao.deleteFirestoreQuestions()
-            Log.d(TAG, "🗑️ Firestore cache temizlendi")
         }
     }
 }
 
 // ============================================
+// JSON WRAPPERS (Seedleme için)
+// ============================================
+
+data class JsonLevelWrapper(
+    val level: Int,
+    val timeLimitSeconds: Int,
+    val questions: List<JsonQuestion>
+)
+
+data class JsonQuestion(
+    val questionText: String,
+    val options: List<String>,
+    val correctAnswerIndex: Int,
+    val imageName: String,
+    val theme: String?
+)
+
+// ============================================
 // DATA CLASSES
 // ============================================
 
-/**
- * Firestore'dan gelen soru formatı
- */
 data class FirestoreQuestion(
     val id: Int = 0,
     val questionText: String = "",
@@ -348,9 +322,6 @@ data class FirestoreQuestion(
     val createdAt: Long = 0
 )
 
-/**
- * İstatistik bilgileri
- */
 data class QuestionStatistics(
     val totalQuestions: Int,
     val cachedQuestions: Int,
@@ -359,10 +330,6 @@ data class QuestionStatistics(
     val lastSyncTime: Long?
 )
 
-/**
- * Hybrid Repository için Question modeli
- * İsim çakışmasını önlemek için HybridQuestion olarak adlandırıldı
- */
 data class HybridQuestion(
     val id: Int,
     val questionText: String,
@@ -376,9 +343,6 @@ data class HybridQuestion(
     val category: String
 )
 
-/**
- * CachedQuestion'ı HybridQuestion'a dönüştürür
- */
 fun CachedQuestion.toHybridQuestion(): HybridQuestion {
     return HybridQuestion(
         id = id,
