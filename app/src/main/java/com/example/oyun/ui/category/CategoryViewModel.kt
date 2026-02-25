@@ -52,65 +52,67 @@ class CategoryViewModel @Inject constructor(
                 _categoryStats.value = stats
                 
                 // Kategori listesini oluştur
+                // Kategorileri grupla ve oluştur
+                val trCities = listOf("İstanbul", "Ankara", "İzmir", "Antalya", "Konya", "Gaziantep", "Denizli", "Bursa", "Adana")
+                val worldCities = listOf("Paris", "Londra", "Tokyo", "Berlin", "Roma", "New York", "Moskova", "Madrid", "Atina", "Seul", "Pekin")
+                val historyThemes = listOf("Antik", "Efes", "Pompeii", "Piramit", "Kapadokya", "Müze", "Saray", "Tarih")
+                
+                val trCount = allQuestions.count { q -> trCities.any { it in q.category } }
+                val worldCount = allQuestions.count { q -> worldCities.any { it in q.category } }
+                val historyCount = allQuestions.count { q -> historyThemes.any { it in q.category } }
+                val generalCount = allQuestions.size - (trCount + worldCount + historyCount)
+
                 val categoryList = listOf(
                     QuestionCategory(
-                        code = "GEOGRAPHY",
-                        name = "Coğrafya",
-                        description = "Şehirler, göller, nehirler",
+                        code = "TR_CITIES",
+                        name = "Türkiye Şehirleri",
+                        description = "7 bölge, 81 il ve eşsiz kültürel mirasımız.",
+                        icon = "🇹🇷",
+                        color = 0xFFFF1744.toInt(), // Vibrant Red
+                        questionCount = trCount
+                    ),
+                    QuestionCategory(
+                        code = "WORLD_CITIES",
+                        name = "Dünya Başkentleri",
+                        description = "Kıtalar arası yolculuğa çıkmaya hazır mısın?",
                         icon = "🌍",
-                        color = 0xFF4CAF50.toInt(),
-                        questionCount = stats["GEOGRAPHY"] ?: 0
+                        color = 0xFF2979FF.toInt(), // Vibrant Blue
+                        questionCount = worldCount
                     ),
                     QuestionCategory(
-                        code = "HISTORY",
-                        name = "Tarih",
-                        description = "Osmanlı, Cumhuriyet dönemi",
-                        icon = "📜",
-                        color = 0xFF9C27B0.toInt(),
-                        questionCount = stats["HISTORY"] ?: 0
-                    ),
-                    QuestionCategory(
-                        code = "CULTURE",
-                        name = "Kültür",
-                        description = "Gelenekler, UNESCO mirası",
-                        icon = "🎭",
-                        color = 0xFFFF9800.toInt(),
-                        questionCount = stats["CULTURE"] ?: 0
-                    ),
-                    QuestionCategory(
-                        code = "SPORTS",
-                        name = "Spor",
-                        description = "Futbol, olimpiyatlar",
-                        icon = "⚽",
-                        color = 0xFF2196F3.toInt(),
-                        questionCount = stats["SPORTS"] ?: 0
+                        code = "HISTORY_ANTIQUE",
+                        name = "Antik Kentler",
+                        description = "Tarihin tozlu sayfalarında bir keşif gezisi.",
+                        icon = "🏛️",
+                        color = 0xFFFF9100.toInt(), // Vibrant Orange
+                        questionCount = historyCount
                     ),
                     QuestionCategory(
                         code = "GENERAL",
                         name = "Genel Kültür",
-                        description = "Çeşitli konular",
+                        description = "Her telden, her yerden karışık sorular.",
                         icon = "📚",
-                        color = 0xFF607D8B.toInt(),
-                        questionCount = stats["GENERAL"] ?: 0
+                        color = 0xFF00E676.toInt(), // Vibrant Green
+                        questionCount = generalCount
                     ),
                     QuestionCategory(
-                        code = "SCIENCE",
-                        name = "Bilim",
-                        description = "Bilimsel konular",
-                        icon = "🔬",
-                        color = 0xFF00BCD4.toInt(),
-                        questionCount = stats["SCIENCE"] ?: 0,
-                        isLocked = stats["SCIENCE"] == 0,
+                        code = "CULTURE_ART",
+                        name = "Sanat ve Kültür",
+                        description = "Resimden müziğe, heykelden sinemaya.",
+                        icon = "🎨",
+                        color = 0xFFD500F9.toInt(), // Vibrant Purple
+                        questionCount = 10,
+                        isLocked = true,
                         requiredLevel = 10
                     ),
                     QuestionCategory(
-                        code = "ART",
-                        name = "Sanat",
-                        description = "Müzik, edebiyat, sinema",
-                        icon = "🎨",
-                        color = 0xFFE91E63.toInt(),
-                        questionCount = stats["ART"] ?: 0,
-                        isLocked = stats["ART"] == 0,
+                        code = "SPORTS_GEEK",
+                        name = "Spor Dünyası",
+                        description = "Rekorlar, şampiyonlar ve efsane anlar.",
+                        icon = "🏆",
+                        color = 0xFF00B0FF.toInt(), // Cyan
+                        questionCount = 15,
+                        isLocked = true,
                         requiredLevel = 15
                     )
                 )

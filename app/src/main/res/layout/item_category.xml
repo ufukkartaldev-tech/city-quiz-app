@@ -4,21 +4,29 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardCategory"
     android:layout_width="match_parent"
-    android:layout_height="180dp"
+    android:layout_height="200dp"
     android:layout_margin="8dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="8dp"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="@android:color/transparent"
     app:rippleColor="@android:color/white"
     app:strokeWidth="0dp">
 
-    <!-- Gradient Overlay -->
+    <!-- Background Color/Gradient (Tinted) -->
+    <View
+        android:id="@+id/viewCategoryBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.2"
+        android:background="@drawable/bg_rounded_badge" />
+
+    <!-- Glass Overlay -->
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/gradient_overlay"
-        android:alpha="0.3" />
+        android:background="@drawable/bg_glass_card" />
 
     <!-- Content -->
     <LinearLayout
@@ -28,14 +36,28 @@
         android:padding="20dp"
         android:gravity="center">
 
-        <!-- İkon (Emoji) -->
-        <TextView
-            android:id="@+id/tvCategoryIcon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="48sp"
-            android:layout_marginBottom="12dp"
-            tools:text="🌍" />
+        <!-- Icon Container with Glow -->
+        <FrameLayout
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_marginBottom="12dp">
+            
+            <View
+                android:id="@+id/viewIconGlow"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_gravity="center"
+                android:alpha="0.3"
+                android:background="@drawable/bg_rounded_badge" />
+
+            <TextView
+                android:id="@+id/tvCategoryIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textSize="44sp"
+                tools:text="🌍" />
+        </FrameLayout>
 
         <!-- Kategori Adı -->
         <TextView
@@ -43,51 +65,61 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@android:color/white"
-            android:textSize="18sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="4dp"
+            android:shadowColor="#40000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="4"
             tools:text="Coğrafya" />
 
-        <!-- Açıklama -->
-        <TextView
-            android:id="@+id/tvCategoryDescription"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@android:color/white"
-            android:textSize="12sp"
-            android:alpha="0.8"
-            android:gravity="center"
-            android:maxLines="2"
-            android:ellipsize="end"
-            android:layout_marginBottom="8dp"
-            tools:text="Şehirler, göller, nehirler" />
-
-        <!-- Soru Sayısı / Kilit -->
+        <!-- Soru Sayısı -->
         <TextView
             android:id="@+id/tvQuestionCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@android:color/white"
-            android:textSize="14sp"
+            android:alpha="0.7"
+            android:textSize="13sp"
             android:textStyle="bold"
-            android:background="@drawable/bg_rounded_badge"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="4dp"
-            tools:text="50 soru" />
+            android:layout_marginTop="4dp"
+            tools:text="120 Soru" />
 
     </LinearLayout>
 
-    <!-- Kilit İkonu (Overlay) -->
-    <ImageView
-        android:id="@+id/ivLock"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_gravity="top|end"
-        android:layout_margin="12dp"
-        android:src="@drawable/ic_lock"
-        android:tint="@android:color/white"
+    <!-- Lock Overlay -->
+    <FrameLayout
+        android:id="@+id/layoutLock"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
         android:visibility="gone"
-        tools:visibility="visible" />
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_lock"
+                app:tint="@android:color/white" />
+
+            <TextView
+                android:id="@+id/tvRequiredLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="Level 10" />
+        </LinearLayout>
+    </FrameLayout>
 
 </com.google.android.material.card.MaterialCardView>

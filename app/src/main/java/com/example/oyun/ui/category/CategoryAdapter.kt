@@ -43,28 +43,20 @@ class CategoryAdapter(
                 // İkon (emoji)
                 tvCategoryIcon.text = category.icon
                 
-                // Açıklama
-                tvCategoryDescription.text = category.description
-                
                 // Soru sayısı
-                tvQuestionCount.text = "${category.questionCount} soru"
+                tvQuestionCount.text = "${category.questionCount} Soru"
                 
-                // Renk
-                cardCategory.setCardBackgroundColor(category.color)
+                // Renkleri uygula (Glass altındaki glow/bg için)
+                viewCategoryBg.background?.setTint(category.color)
+                viewIconGlow.background?.setTint(category.color)
                 
                 // Kilitli mi?
                 if (category.isLocked) {
-                    // Kilitli görünüm
-                    tvCategoryName.alpha = 0.5f
-                    tvCategoryDescription.alpha = 0.5f
-                    tvQuestionCount.text = "🔒 Level ${category.requiredLevel}"
-                    cardCategory.alpha = 0.6f
+                    layoutLock.visibility = android.view.View.VISIBLE
+                    tvRequiredLevel.text = "Level ${category.requiredLevel}"
                     cardCategory.isClickable = false
                 } else {
-                    // Açık görünüm
-                    tvCategoryName.alpha = 1f
-                    tvCategoryDescription.alpha = 1f
-                    cardCategory.alpha = 1f
+                    layoutLock.visibility = android.view.View.GONE
                     cardCategory.isClickable = true
                     
                     // Tıklama
@@ -73,12 +65,14 @@ class CategoryAdapter(
                     }
                 }
                 
-                // Animasyon
-                cardCategory.animate()
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .alpha(if (category.isLocked) 0.6f else 1f)
-                    .setDuration(200)
+                // Giriş Animasyonu
+                root.alpha = 0f
+                root.translationY = 50f
+                root.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(400)
+                    .setStartDelay(adapterPosition * 50L)
                     .start()
             }
         }

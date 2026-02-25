@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Glassmorphism Card Background -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     
-    <!-- Glass effect with blur -->
-    <solid android:color="@color/glass_white" />
+    <!-- Semi-transparent glass background -->
+    <solid android:color="#26FFFFFF" />
     
-    <!-- Stroke for glass border -->
+    <!-- Thin stroke for glass edge -->
     <stroke
         android:width="1dp"
-        android:color="@color/glass_stroke" />
+        android:color="#4DFFFFFF" />
     
-    <!-- Rounded corners -->
-    <corners android:radius="16dp" />
+    <!-- Smooth rounded corners -->
+    <corners android:radius="24dp" />
 </shape>

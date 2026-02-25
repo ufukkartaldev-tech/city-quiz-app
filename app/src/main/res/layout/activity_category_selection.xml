@@ -56,39 +56,53 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Başlık -->
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Başlık Alanı -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🎯 Hangi konuda yarışmak istersin?"
-                android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="İlgilendiğin kategoriyi seç ve bilgini test et!"
-                android:textColor="@android:color/white"
-                android:alpha="0.8"
-                android:textSize="14sp"
-                android:layout_marginBottom="24dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Keşfetmeye Hazır Mısın? ✨"
+                    android:textColor="@android:color/white"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:shadowColor="#80000000"
+                    android:shadowDx="0"
+                    android:shadowDy="4"
+                    android:shadowRadius="8" />
 
-            <!-- Tüm Kategoriler Butonu -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="İlgi alanına göre bir kategori seç ve yarışmaya başla."
+                    android:textColor="@android:color/white"
+                    android:alpha="0.7"
+                    android:textSize="15sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <!-- Karışık Oyna Butonu (Glass Effect) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAllCategories"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:text="🌟 Tüm Kategoriler (Karışık)"
+                android:layout_height="64dp"
+                android:text="🚀 Karışık Maceraya Başla"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                app:cornerRadius="16dp"
+                android:textColor="@android:color/white"
+                app:cornerRadius="20dp"
                 app:icon="@drawable/ic_shuffle"
                 app:iconGravity="textStart"
-                app:iconPadding="8dp"
-                android:backgroundTint="@color/neon_purple"
-                android:layout_marginBottom="16dp" />
+                app:iconPadding="12dp"
+                app:iconTint="@android:color/white"
+                android:backgroundTint="#33FFFFFF"
+                app:strokeColor="#66FFFFFF"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="24dp" />
 
             <!-- Kategori Grid -->
             <androidx.recyclerview.widget.RecyclerView
