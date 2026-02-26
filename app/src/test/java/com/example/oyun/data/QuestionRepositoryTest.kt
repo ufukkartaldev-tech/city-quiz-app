@@ -1,91 +1,51 @@
 package com.example.oyun.data
 
-import com.google.common.truth.Truth.assertThat
+import io.mockk.every
+import io.mockk.mockk
+import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Test
 
-/**
- * Unit tests for QuestionRepository
- * Tests question loading and filtering logic
- */
 class QuestionRepositoryTest {
 
     private lateinit var repository: QuestionRepository
+    private lateinit var mockQuestionManager: QuestionManager
 
-    @Test
-    fun `getQuestionsForLevel should return questions for valid level`() {
-        // Given
-        repository = QuestionRepository(mockContext())
-        val level = 1
-
-        // When
-        val questions = repository.getQuestionsForLevel(level)
-
-        // Then
-        assertThat(questions).isNotEmpty()
-        assertThat(questions.all { it.level == level }).isTrue()
+    @Before
+    fun setup() {
+        mockQuestionManager = mockk()
+        repository = QuestionRepository(mockQuestionManager)
     }
 
     @Test
-    fun `getQuestionsForLevel should return empty list for invalid level`() {
+    fun `loadQuestionsForLevel should fetch and shuffle questions`() {
         // Given
-        repository = QuestionRepository(mockContext())
-        val invalidLevel = 999
+        val questions = listOf(
+            Question(questionText = "Q1", options = emptyList(), correctAnswerIndex = 0),
+            Question(questionText = "Q2", options = emptyList(), correctAnswerIndex = 0)
+        )
+        every { mockQuestionManager.getQuestionsForLevel(1) } returns questions
 
         // When
-        val questions = repository.getQuestionsForLevel(invalidLevel)
+        repository.loadQuestionsForLevel(1)
+        val q1 = repository.getNextQuestion()
+        val q2 = repository.getNextQuestion()
+        val q3 = repository.getNextQuestion()
 
         // Then
-        assertThat(questions).isEmpty()
+        assertNotNull(q1)
+        assertNotNull(q2)
+        assertNull(q3) // Third call should be null
     }
 
     @Test
-    fun `getAllQuestions should return all questions`() {
+    fun `hasQuestionsForLevel should return correct boolean`() {
         // Given
-        repository = QuestionRepository(mockContext())
+        every { mockQuestionManager.getQuestionsForLevel(1) } returns listOf(mockk())
+        every { mockQuestionManager.getQuestionsForLevel(2) } returns emptyList()
 
-        // When
-        val questions = repository.getAllQuestions()
-
-        // Then
-        assertThat(questions).isNotEmpty()
-        assertThat(questions.size).isAtLeast(80) // Should have at least 80 questions
-    }
-
-    @Test
-    fun `getCityQuestions should return only city questions`() {
-        // Given
-        repository = QuestionRepository(mockContext())
-
-        // When
-        val cityQuestions = repository.getCityQuestions()
-
-        // Then
-        assertThat(cityQuestions).isNotEmpty()
-        // All questions should be about cities (you can add more specific checks)
-    }
-
-    @Test
-    fun `questions should have valid structure`() {
-        // Given
-        repository = QuestionRepository(mockContext())
-
-        // When
-        val questions = repository.getAllQuestions()
-
-        // Then
-        questions.forEach { question ->
-            assertThat(question.questionText).isNotEmpty()
-            assertThat(question.optionA).isNotEmpty()
-            assertThat(question.optionB).isNotEmpty()
-            assertThat(question.optionC).isNotEmpty()
-            assertThat(question.optionD).isNotEmpty()
-            assertThat(question.correctAnswer).isIn(listOf("A", "B", "C", "D"))
-            assertThat(question.level).isAtLeast(1)
-            assertThat(question.level).isAtMost(10)
-        }
-    }
-
-    private fun mockContext(): android.content.Context {
-        return io.mockk.mockk(relaxed = true)
+        // When & Then
+        assertTrue(repository.hasQuestionsForLevel(1))
+        assertFalse(repository.hasQuestionsForLevel(2))
     }
 }

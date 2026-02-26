@@ -1,149 +1,60 @@
 package com.example.oyun.data
 
-import com.google.common.truth.Truth.assertThat
-import org.junit.Before
+import org.junit.Assert.*
 import org.junit.Test
 
-/**
- * QuestionData ve LevelQuestions veri modellerinin unit testleri
- */
 class DataModelsTest {
 
     @Test
-    fun `Question model should create correctly`() {
+    fun `Question shuffled should maintain correct answer`() {
         // Given
+        val originalOptions = listOf("Correct", "Wrong1", "Wrong2", "Wrong3")
         val question = Question(
-            imageResId = 123,
-            questionText = "Test sorusu?",
-            options = listOf("A", "B", "C", "D"),
-            correctAnswerIndex = 2,
+            imageResId = 1,
+            questionText = "What is correct?",
+            options = originalOptions,
+            correctAnswerIndex = 0, // "Correct"
             theme = "Test"
         )
 
-        // Then
-        assertThat(question.questionText).isEqualTo("Test sorusu?")
-        assertThat(question.options).hasSize(4)
-        assertThat(question.correctAnswerIndex).isEqualTo(2)
-        assertThat(question.theme).isEqualTo("Test")
+        // When
+        // Repeat multiple times to account for randomness
+        repeat(10) {
+            val shuffled = question.shuffled()
+
+            // Then
+            assertEquals(originalOptions.size, shuffled.options.size)
+            assertTrue(shuffled.options.containsAll(originalOptions))
+            
+            val newCorrectIndex = shuffled.correctAnswerIndex
+            assertEquals("Correct", shuffled.options[newCorrectIndex])
+            assertEquals(question.questionText, shuffled.questionText)
+            assertEquals(question.imageResId, shuffled.imageResId)
+        }
     }
 
     @Test
-    fun `Question model should have default theme`() {
-        // Given
-        val question = Question(
-            questionText = "Test?",
-            options = listOf("A", "B"),
-            correctAnswerIndex = 0
-        )
-
-        // Then
-        assertThat(question.theme).isEqualTo("Genel")
+    fun `DailyTaskData should have expected basic tasks`() {
+        val tasks = DailyTaskData.dailyTasks
+        
+        assertTrue(tasks.any { it.id == 1 && it.title == "Oyuncu" })
+        assertTrue(tasks.any { it.id == 2 && it.title == "Bilgin" })
+        assertTrue(tasks.any { it.id == 3 && it.title == "Saf Yetenek" })
+        assertTrue(tasks.any { it.id == 4 && it.title == "Seri Katili" })
     }
 
     @Test
-    fun `LevelQuestions should contain correct level and questions`() {
-        // Given
-        val questionData = QuestionData(
-            questionText = "Test?",
-            options = listOf("A", "B", "C", "D"),
-            correctAnswerIndex = 1,
-            imageName = "test.jpg",
-            theme = "TestTheme"
+    fun `AchievementData should have all required achievements`() {
+        val achievements = AchievementData.achievements
+        val ids = achievements.map { it.id }
+        
+        val requiredIds = listOf(
+            "first_game", "first_level", "questions_25", "questions_100",
+            "streak_5", "level_no_joker", "reach_level_5", "reach_level_8",
+            "games_10", "perfect_game"
         )
-        val levelQuestions = LevelQuestions(
-            level = 5,
-            timeLimitSeconds = 30,
-            questions = listOf(questionData)
-        )
-
-        // Then
-        assertThat(levelQuestions.level).isEqualTo(5)
-        assertThat(levelQuestions.timeLimitSeconds).isEqualTo(30)
-        assertThat(levelQuestions.questions).hasSize(1)
-        assertThat(levelQuestions.questions[0].questionText).isEqualTo("Test?")
-    }
-
-    @Test
-    fun `JokerQuestion should contain question and correct answers`() {
-        // Given
-        val jokerQuestion = JokerQuestion(
-            questionText = "Hangi şehir?",
-            correctAnswers = listOf("İstanbul", "Ankara", "İzmir")
-        )
-
-        // Then
-        assertThat(jokerQuestion.questionText).isEqualTo("Hangi şehir?")
-        assertThat(jokerQuestion.correctAnswers).hasSize(3)
-        assertThat(jokerQuestion.correctAnswers).contains("İstanbul")
-    }
-
-    @Test
-    fun `DailyTask should track progress correctly`() {
-        // Given
-        val task = DailyTask(
-            id = 1,
-            title = "Test Görevi",
-            description = "Test açıklaması",
-            progress = 5,
-            maxProgress = 10,
-            reward = "100 XP",
-            isCompleted = false
-        )
-
-        // Then
-        assertThat(task.progress).isEqualTo(5)
-        assertThat(task.maxProgress).isEqualTo(10)
-        assertThat(task.isCompleted).isFalse()
-    }
-
-    @Test
-    fun `Achievement should have correct properties`() {
-        // Given
-        val achievement = Achievement(
-            id = "test_achievement",
-            title = "Test Başarımı",
-            description = "Test açıklaması",
-            iconEmoji = "🏆",
-            isUnlocked = true
-        )
-
-        // Then
-        assertThat(achievement.id).isEqualTo("test_achievement")
-        assertThat(achievement.title).isEqualTo("Test Başarımı")
-        assertThat(achievement.isUnlocked).isTrue()
-        assertThat(achievement.iconEmoji).isEqualTo("🏆")
-    }
-
-    @Test
-    fun `GameRoom should initialize with default values`() {
-        // Given
-        val gameRoom = GameRoom(
-            roomId = "room123",
-            hostId = "host123",
-            hostName = "Host Player"
-        )
-
-        // Then
-        assertThat(gameRoom.roomId).isEqualTo("room123")
-        assertThat(gameRoom.status).isEqualTo("WAITING")
-        assertThat(gameRoom.hostScore).isEqualTo(0)
-        assertThat(gameRoom.guestScore).isEqualTo(0)
-        assertThat(gameRoom.hostFinished).isFalse()
-        assertThat(gameRoom.guestFinished).isFalse()
-    }
-
-    @Test
-    fun `MultiplayerQuestion should create correctly`() {
-        // Given
-        val mpQuestion = MultiplayerQuestion(
-            questionText = "Multiplayer soru?",
-            options = listOf("A", "B", "C", "D"),
-            correctAnswerIndex = 2
-        )
-
-        // Then
-        assertThat(mpQuestion.questionText).isEqualTo("Multiplayer soru?")
-        assertThat(mpQuestion.options).hasSize(4)
-        assertThat(mpQuestion.correctAnswerIndex).isEqualTo(2)
+        
+        assertTrue(ids.containsAll(requiredIds))
+        assertEquals(requiredIds.size, ids.size)
     }
 }

@@ -2,67 +2,66 @@ package com.example.oyun.ui
 
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.example.oyun.data.QuestionManager
-import com.example.oyun.data.remote.AuthRepository
+import androidx.lifecycle.lifecycleScope
 import com.example.oyun.databinding.ActivityShopBinding
-import com.example.oyun.ui.main.ProfileManager
+import com.example.oyun.ui.shop.ShopViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import kotlinx.coroutines.flow.collect
 
 @AndroidEntryPoint
 class ShopActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityShopBinding
-    private lateinit var profileManager: ProfileManager
-
-    @Inject
-    lateinit var questionManager: QuestionManager
-    @Inject
-    lateinit var authRepository: AuthRepository
+    private val viewModel: ShopViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityShopBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        profileManager = ProfileManager(
-            prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE),
-            authRepository = authRepository,
-            questionManager = questionManager
-        )
-
         setupUI()
-        updateCoinDisplay()
+        observeViewModel()
     }
 
     private fun setupUI() {
         binding.btnBack.setOnClickListener { finish() }
 
         binding.btnBuyFifty.setOnClickListener {
-            buyJoker("Yarı Yarıya Jokeri", 150, 1, 0, 0)
+            viewModel.buyJoker("Yarı Yarıya Jokeri", 150, 1, 0, 0)
         }
 
         binding.btnBuySkip.setOnClickListener {
-            buyJoker("Pas Geç Jokeri", 100, 0, 1, 0)
+            viewModel.buyJoker("Pas Geç Jokeri", 100, 0, 1, 0)
         }
 
         binding.btnBuyLife.setOnClickListener {
-            buyJoker("Can Takviyesi", 200, 0, 0, 1)
+            viewModel.buyJoker("Can Takviyesi", 200, 0, 0, 1)
         }
     }
 
-    private fun updateCoinDisplay() {
-        binding.tvCoinBalance.text = profileManager.getCoins().toString()
-    }
+    private fun observeViewModel() {
+        lifecycleScope.launchWhenStarted {
+            viewModel.coins.collect { count ->
+                binding.tvCoinBalance.text = count.toString()
+            }
+        }
 
-    private fun buyJoker(name: String, price: Int, fifty: Int, skip: Int, life: Int) {
-        if (profileManager.spendCoins(price)) {
-            profileManager.addJokerRewards(fifty, skip, life)
-            updateCoinDisplay()
-            Toast.makeText(this, "$name başarıyla satın alındı!", Toast.LENGTH_SHORT).show()
-        } else {
-            Toast.makeText(this, "Yetersiz altın! Çarkıfeleği deneyebilirsin.", Toast.LENGTH_SHORT).show()
+        lifecycleScope.launchWhenStarted {
+            viewModel.purchaseEvent.collect { result ->
+                when (result) {
+                    is ShopViewModel.PurchaseResult.Success -> {
+                        Toast.makeText(this@ShopActivity, "${result.itemName} başarıyla satın alındı!", Toast.LENGTH_SHORT).show()
+                        viewModel.clearEvent()
+                    }
+                    is ShopViewModel.PurchaseResult.Error -> {
+                        Toast.makeText(this@ShopActivity, result.message, Toast.LENGTH_SHORT).show()
+                        viewModel.clearEvent()
+                    }
+                    null -> {}
+                }
+            }
         }
     }
 }
