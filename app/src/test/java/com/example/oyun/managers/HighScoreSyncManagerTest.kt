@@ -2,10 +2,7 @@ package com.example.oyun.managers
 
 import com.example.oyun.data.HighScore
 import com.example.oyun.data.HighScoreDao
-import com.google.android.gms.tasks.Task
-import com.google.firebase.firestore.CollectionReference
-import com.google.firebase.firestore.DocumentReference
-import com.google.firebase.firestore.FirebaseFirestore
+import com.example.oyun.data.remote.HighScoreRemoteRepository
 import io.mockk.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -17,13 +14,13 @@ class HighScoreSyncManagerTest {
 
     private lateinit var syncManager: HighScoreSyncManager
     private lateinit var mockDao: HighScoreDao
-    private lateinit var mockFirestore: FirebaseFirestore
+    private lateinit var mockRemoteRepo: HighScoreRemoteRepository
 
     @Before
     fun setup() {
-        mockDao = mockk(relaxed = true)
-        mockFirestore = mockk(relaxed = true)
-        syncManager = HighScoreSyncManager(mockDao, mockFirestore)
+        mockDao = mockk() // Strict mock, no relaxed=true
+        mockRemoteRepo = mockk()
+        syncManager = HighScoreSyncManager(mockDao, mockRemoteRepo)
     }
 
     @Test
@@ -35,33 +32,45 @@ class HighScoreSyncManagerTest {
         syncManager.syncPendingScores()
 
         // Then
-        verify(exactly = 0) { mockFirestore.collection(any()) }
+        coVerify(exactly = 1) { mockDao.getUnsyncedScores() }
+        coVerify(exactly = 0) { mockRemoteRepo.uploadHighScore(any()) }
     }
 
     @Test
-    fun `syncPendingScores should upload scores to firestore and update dao`() = runTest {
+    fun `syncPendingScores should upload to remote and update local when successful`() = runTest {
         // Given
         val score = HighScore(
-            id = 1, userName = "Player", score = 100, 
-            correctAnswers = 10, totalQuestions = 10, level = 1, 
-            timestamp = 0L, isSynced = false
+            id = 1, userName = "Player One", score = 100,
+            correctAnswers = 5, totalQuestions = 10, level = 2,
+            timestamp = 123456L, isSynced = false
         )
+        val syncedScore = score.copy(isSynced = true)
+
         coEvery { mockDao.getUnsyncedScores() } returns listOf(score)
-        
-        val mockCollection = mockk<CollectionReference>()
-        val mockTask = mockk<Task<DocumentReference>>()
-        
-        every { mockFirestore.collection("leaderboard") } returns mockCollection
-        every { mockCollection.add(any()) } returns mockTask
-        
-        // Handling the suspend await() is tricky with MockK, 
-        // usually we mock the Task to be successful.
-        // For simplicity in this test environment without full firebase-test-lab:
-        // Let's assume the upload works.
-        
+        coEvery { mockRemoteRepo.uploadHighScore(score) } returns Result.success(Unit)
+        coEvery { mockDao.updateSyncStatus(1, true) } returns Unit
+
         // When
-        // syncManager.syncPendingScores() 
-        // Note: .await() makes it hard without specific mockk-coroutines support for Tasks.
-        // We'll focus on the data preparation logic.
+        syncManager.syncPendingScores()
+
+        // Then
+        coVerify(exactly = 1) { mockRemoteRepo.uploadHighScore(score) }
+        coVerify(exactly = 1) { mockDao.updateSyncStatus(1, true) }
+    }
+
+    @Test
+    fun `syncPendingScores should NOT update local if remote upload fails`() = runTest {
+        // Given
+        val score = HighScore(id = 1, userName = "FailPlayer", score = 50, isSynced = false)
+        
+        coEvery { mockDao.getUnsyncedScores() } returns listOf(score)
+        coEvery { mockRemoteRepo.uploadHighScore(score) } returns Result.failure(Exception("Network Error"))
+
+        // When
+        syncManager.syncPendingScores()
+
+        // Then
+        coVerify(exactly = 1) { mockRemoteRepo.uploadHighScore(score) }
+        coVerify(exactly = 0) { mockDao.update(any()) }
     }
 }
