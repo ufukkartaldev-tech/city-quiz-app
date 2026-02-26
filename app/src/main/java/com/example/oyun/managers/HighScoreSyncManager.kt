@@ -13,7 +13,8 @@ import javax.inject.Singleton
 
 @Singleton
 class HighScoreSyncManager @Inject constructor(
-    private val highScoreDao: HighScoreDao
+    private val highScoreDao: HighScoreDao,
+    private val firestore: com.google.firebase.firestore.FirebaseFirestore
 ) {
 
     suspend fun syncPendingScores() = withContext(Dispatchers.IO) {
@@ -26,8 +27,6 @@ class HighScoreSyncManager @Inject constructor(
 
         if (pending.isEmpty()) return@withContext
 
-        val db = Firebase.firestore
-
         for (score in pending) {
             try {
                 val data = mapOf(
@@ -39,7 +38,7 @@ class HighScoreSyncManager @Inject constructor(
                     "timestamp" to score.timestamp
                 )
 
-                db.collection("leaderboard")
+                firestore.collection("leaderboard")
                     .add(data)
                     .await()
 
