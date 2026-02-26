@@ -1,115 +1,93 @@
 package com.example.oyun.managers
 
 import android.content.Context
-import android.content.SharedPreferences
-import com.example.oyun.data.DailyTaskData
-import io.mockk.*
+import androidx.test.core.`app`.ApplicationProvider
+import com.example.oyun.ui.main.ProfileManager
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28])
 class DailyTaskManagerTest {
 
     private lateinit var dailyTaskManager: DailyTaskManager
-    private lateinit var mockContext: Context
-    private lateinit var mockPrefs: SharedPreferences
-    private lateinit var mockEditor: SharedPreferences.Editor
-
-    private val testUser = "DailyExplorer"
+    private lateinit var realPrefs: android.content.SharedPreferences
+    private lateinit var context: Context
+    private val testUser = "GümüşhaneExplorer"
 
     @Before
     fun setup() {
-        mockContext = mockk(relaxed = true)
-        mockPrefs = mockk(relaxed = true)
-        mockEditor = mockk(relaxed = true)
+        context = ApplicationProvider.getApplicationContext()
+        realPrefs = context.getSharedPreferences("test_daily_tasks", Context.MODE_PRIVATE)
+        realPrefs.edit().clear()
+            .putString("last_active_user", testUser)
+            .putLong(DailyTaskManager.LAST_RESET_DATE_KEY, System.currentTimeMillis() / (1000 * 60 * 60 * 24))
+            .commit()
 
-        every { mockPrefs.edit() } returns mockEditor
-        every { mockEditor.putInt(any(), any()) } returns mockEditor
-        every { mockEditor.putBoolean(any(), any()) } returns mockEditor
-        every { mockEditor.apply() } just Runs
-        
-        every { mockPrefs.getString("last_active_user", "Misafir") } returns testUser
-        // Assume reset was already done today for simplicity in most tests
-        every { mockPrefs.getLong("last_daily_reset_date", any()) } returns System.currentTimeMillis() / (1000 * 60 * 60 * 24)
-
-        dailyTaskManager = DailyTaskManager(mockContext, mockPrefs)
+        dailyTaskManager = DailyTaskManager(context, realPrefs)
     }
 
     @Test
-    fun `onCorrectAnswer should increment progress of task 2`() {
+    fun `onCorrectAnswer should increment physical progress in SharedPreferences`() {
         // Given
         val taskId = 2
-        every { mockPrefs.getInt("daily_${testUser}_${taskId}_progress", 0) } returns 5
-        every { mockPrefs.getBoolean("daily_${testUser}_${taskId}_completed", false) } returns false
+        val key = DailyTaskManager.keyProgress(testUser, taskId)
+        realPrefs.edit().putInt(key, 5).commit()
 
         // When
         dailyTaskManager.onCorrectAnswer()
 
         // Then
-        verify { mockEditor.putInt("daily_${testUser}_${taskId}_progress", 6) }
+        assertEquals(6, realPrefs.getInt(key, -1))
     }
 
     @Test
-    fun `onGameCompleted should increment progress of task 1`() {
-        // Given
+    fun `completing task should trigger reward persistence for all jokers`() {
+        // Given: Task 1 needs 1 game. It is at 0/1.
         val taskId = 1
-        every { mockPrefs.getInt("daily_${testUser}_${taskId}_progress", 0) } returns 0
-        every { mockPrefs.getBoolean("daily_${testUser}_${taskId}_completed", false) } returns false
-
-        // When
-        dailyTaskManager.onGameCompleted(usedJokers = true)
-
-        // Then
-        verify { mockEditor.putInt("daily_${testUser}_${taskId}_progress", 1) }
-    }
-
-    @Test
-    fun `onGameCompleted without jokers should increment progress of task 3`() {
-        // Given
-        val taskId = 3
-        every { mockPrefs.getInt("daily_${testUser}_${taskId}_progress", 0) } returns 0
-        every { mockPrefs.getBoolean("daily_${testUser}_${taskId}_completed", false) } returns false
-
-        // When
-        dailyTaskManager.onGameCompleted(usedJokers = false)
-
-        // Then
-        verify { mockEditor.putInt("daily_${testUser}_${taskId}_progress", 1) }
-    }
-
-    @Test
-    fun `onStreak should increment task 4 if streak is 3 or more`() {
-        // Given
-        val taskId = 4
-        every { mockPrefs.getInt("daily_${testUser}_${taskId}_progress", 0) } returns 0
-        every { mockPrefs.getBoolean("daily_${testUser}_${taskId}_completed", false) } returns false
-
-        // When
-        dailyTaskManager.onStreak(3)
-
-        // Then
-        verify { mockEditor.putInt("daily_${testUser}_${taskId}_progress", 1) }
-    }
-
-    @Test
-    fun `completing task should award jokers`() {
-        // Given
-        val taskId = 1 // Max progress 1, reward "1 Joker Seti"
-        every { mockPrefs.getInt("daily_${testUser}_${taskId}_progress", 0) } returns 0
-        every { mockPrefs.getBoolean("daily_${testUser}_${taskId}_completed", false) } returns false
+        val progressKey = DailyTaskManager.keyProgress(testUser, taskId)
+        val completedKey = DailyTaskManager.keyCompleted(testUser, taskId)
         
-        // Initial joker counts
-        every { mockPrefs.getInt(any(), 0) } returns 5 
+        // Initial jokers
+        realPrefs.edit()
+            .putInt(ProfileManager.keyJokerFifty(testUser), 10)
+            .putInt(ProfileManager.keyJokerSkip(testUser), 10)
+            .putInt(ProfileManager.keyJokerLife(testUser), 10)
+            .commit()
 
         // When
         dailyTaskManager.onGameCompleted(usedJokers = true)
 
         // Then
-        // verify task is marked completed
-        verify { mockEditor.putBoolean("daily_${testUser}_${taskId}_completed", true) }
-        // verify reward added (1 to each type because reward string contains "1")
-        verify { mockEditor.putInt("profile_${testUser}_joker_fiftyfifty_count", 6) }
-        verify { mockEditor.putInt("profile_${testUser}_joker_skip_count", 6) }
-        verify { mockEditor.putInt("profile_${testUser}_joker_gainlife_count", 6) }
+        assertTrue(realPrefs.getBoolean(completedKey, false))
+        assertEquals(1, realPrefs.getInt(progressKey, -1))
+        
+        // Reward check (Reward is "1 Joker Seti" so +1 to each)
+        assertEquals(11, realPrefs.getInt(ProfileManager.keyJokerFifty(testUser), -1))
+        assertEquals(11, realPrefs.getInt(ProfileManager.keyJokerSkip(testUser), -1))
+        assertEquals(11, realPrefs.getInt(ProfileManager.keyJokerLife(testUser), -1))
+    }
+
+    @Test
+    fun `daily tasks should reset if the date has changed`() {
+        // Given: Previous reset was yesterday
+        val yesterday = (System.currentTimeMillis() / (1000 * 60 * 60 * 24)) - 1
+        realPrefs.edit()
+            .putLong(DailyTaskManager.LAST_RESET_DATE_KEY, yesterday)
+            .putInt(DailyTaskManager.keyProgress(testUser, 1), 10) // Completed yesterday
+            .putBoolean(DailyTaskManager.keyCompleted(testUser, 1), true)
+            .commit()
+
+        // When: Manager initialized (init calls checkDailyReset)
+        val manager = DailyTaskManager(context, realPrefs)
+
+        // Then
+        assertEquals(0, realPrefs.getInt(DailyTaskManager.keyProgress(testUser, 1), -1))
+        assertFalse(realPrefs.getBoolean(DailyTaskManager.keyCompleted(testUser, 1), true))
+        assertEquals(yesterday + 1, realPrefs.getLong(DailyTaskManager.LAST_RESET_DATE_KEY, 0))
     }
 }

@@ -1,6 +1,5 @@
 package com.example.oyun.ui.main
 
-import android.content.Context
 import android.content.SharedPreferences
 import com.example.oyun.data.QuestionManager
 import com.example.oyun.data.remote.AuthRepository
@@ -14,69 +13,90 @@ class ProfileManager(
     private val questionManager: QuestionManager
 ) {
 
+    companion object {
+        private const val PKG = "profile_"
+        fun keyLevel(user: String) = "${PKG}${user}_current_level"
+        fun keyCoins(user: String) = "${PKG}${user}_coins"
+        fun keyJokerFifty(user: String) = "${PKG}${user}_joker_fiftyfifty_count"
+        fun keyJokerSkip(user: String) = "${PKG}${user}_joker_skip_count"
+        fun keyJokerLife(user: String) = "${PKG}${user}_joker_gainlife_count"
+    }
+
+    private fun getActiveUser(): String = authRepository.getUserDisplayName()
+
     fun getActiveUserDisplayName(): String {
         return authRepository.getUserDisplayName()
     }
 
     fun getCurrentLevel(): Int {
-        val activeUser = authRepository.getUserDisplayName()
-        val userLevelKey = "profile_${activeUser}_current_level"  // current_level olarak değiştirildi
-        var level = prefs.getInt(userLevelKey, 1)
+        val user = getActiveUser()
+        val key = keyLevel(user)
+        var level = prefs.getInt(key, 1)
 
-        // Seviye geçerliliğini kontrol et
         if (level < 1 || !questionManager.hasQuestionsForLevel(level)) {
             level = 1
-            prefs.edit().putInt(userLevelKey, 1).apply()
+            prefs.edit().putInt(key, 1).apply()
         }
-
         return level
     }
 
     fun getCoins(): Int {
-        val activeUser = authRepository.getActiveUser()
-        return prefs.getInt("profile_${activeUser}_coins", 0)
+        return prefs.getInt(keyCoins(getActiveUser()), 0)
     }
 
     fun addCoins(amount: Int) {
-        val activeUser = authRepository.getActiveUser()
-        val currentCoins = getCoins()
-        prefs.edit().putInt("profile_${activeUser}_coins", currentCoins + amount).apply()
+        val user = getActiveUser()
+        val current = getCoins()
+        prefs.edit().putInt(keyCoins(user), current + amount).apply()
     }
 
     fun spendCoins(amount: Int): Boolean {
-        val currentCoins = getCoins()
-        if (currentCoins >= amount) {
-            val activeUser = authRepository.getActiveUser()
-            prefs.edit().putInt("profile_${activeUser}_coins", currentCoins - amount).apply()
+        val current = getCoins()
+        if (current >= amount) {
+            prefs.edit().putInt(keyCoins(getActiveUser()), current - amount).apply()
             return true
         }
         return false
     }
 
+    fun useJoker(type: String): Boolean {
+        val user = getActiveUser()
+        val key = when (type) {
+            "fifty_fifty" -> keyJokerFifty(user)
+            "skip" -> keyJokerSkip(user)
+            "gain_life" -> keyJokerLife(user)
+            else -> return false
+        }
+        
+        val count = prefs.getInt(key, 0)
+        return if (count > 0) {
+            prefs.edit().putInt(key, count - 1).apply()
+            true
+        } else {
+            false
+        }
+    }
+
     fun getJokerCounts(): JokerCounts {
-        val activeUser = authRepository.getActiveUser()
+        val user = getActiveUser()
         return JokerCounts(
-            fiftyFifty = prefs.getInt("profile_${activeUser}_joker_fiftyfifty_count", 0),
-            skip = prefs.getInt("profile_${activeUser}_joker_skip_count", 0),
-            gainLife = prefs.getInt("profile_${activeUser}_joker_gainlife_count", 0)
+            fiftyFifty = prefs.getInt(keyJokerFifty(user), 0),
+            skip = prefs.getInt(keyJokerSkip(user), 0),
+            gainLife = prefs.getInt(keyJokerLife(user), 0)
         )
     }
 
     fun addJokerRewards(fiftyFifty: Int, skip: Int, gainLife: Int) {
-        val activeUser = authRepository.getActiveUser()
-        val currentCounts = getJokerCounts()
+        val user = getActiveUser()
+        val current = getJokerCounts()
 
         prefs.edit().apply {
-            putInt("profile_${activeUser}_joker_fiftyfifty_count", currentCounts.fiftyFifty + fiftyFifty)
-            putInt("profile_${activeUser}_joker_skip_count", currentCounts.skip + skip)
-            putInt("profile_${activeUser}_joker_gainlife_count", currentCounts.gainLife + gainLife)
+            putInt(keyJokerFifty(user), current.fiftyFifty + fiftyFifty)
+            putInt(keyJokerSkip(user), current.skip + skip)
+            putInt(keyJokerLife(user), current.gainLife + gainLife)
             apply()
         }
     }
 
-    data class JokerCounts(
-        val fiftyFifty: Int,
-        val skip: Int,
-        val gainLife: Int
-    )
+    data class JokerCounts(val fiftyFifty: Int, val skip: Int, val gainLife: Int)
 }

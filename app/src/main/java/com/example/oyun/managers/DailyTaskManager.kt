@@ -6,6 +6,7 @@ import android.util.Log
 import android.widget.Toast
 import com.example.oyun.data.DailyTask
 import com.example.oyun.data.DailyTaskData
+import com.example.oyun.ui.main.ProfileManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -24,7 +25,10 @@ class DailyTaskManager @Inject constructor(
     }
 
     companion object {
-        private const val LAST_RESET_DATE_KEY = "last_daily_reset_date"
+        const val LAST_RESET_DATE_KEY = "last_daily_reset_date"
+        
+        fun keyProgress(user: String, taskId: Int) = "daily_${user}_${taskId}_progress"
+        fun keyCompleted(user: String, taskId: Int) = "daily_${user}_${taskId}_completed"
     }
 
     // Günlük görevler (her gün aynı görevler)
@@ -48,8 +52,8 @@ class DailyTaskManager @Inject constructor(
         try {
             val editor = prefs.edit()
             baseDailyTasks.forEach { task ->
-                editor.putInt("daily_${activeUser}_${task.id}_progress", 0)
-                editor.putBoolean("daily_${activeUser}_${task.id}_completed", false)
+                editor.putInt(keyProgress(activeUser, task.id), 0)
+                editor.putBoolean(keyCompleted(activeUser, task.id), false)
             }
             editor.apply()
             Log.d("DailyTaskManager", "Günlük görevler sıfırlandı")
@@ -62,8 +66,8 @@ class DailyTaskManager @Inject constructor(
     fun getDailyTasks(): List<DailyTask> {
         return try {
             baseDailyTasks.map { baseTask ->
-                val progress = prefs.getInt("daily_${activeUser}_${baseTask.id}_progress", 0)
-                val isCompleted = prefs.getBoolean("daily_${activeUser}_${baseTask.id}_completed", false)
+                val progress = prefs.getInt(keyProgress(activeUser, baseTask.id), 0)
+                val isCompleted = prefs.getBoolean(keyCompleted(activeUser, baseTask.id), false)
 
                 baseTask.copy(
                     progress = progress,
@@ -80,12 +84,15 @@ class DailyTaskManager @Inject constructor(
     private fun updateTaskProgress(taskId: Int, increment: Int = 1) {
         try {
             val task = baseDailyTasks.find { it.id == taskId } ?: return
-            val currentProgress = prefs.getInt("daily_${activeUser}_${taskId}_progress", 0)
-            val isCompleted = prefs.getBoolean("daily_${activeUser}_${taskId}_completed", false)
+            val progressKey = keyProgress(activeUser, taskId)
+            val completedKey = keyCompleted(activeUser, taskId)
+            
+            val currentProgress = prefs.getInt(progressKey, 0)
+            val isCompleted = prefs.getBoolean(completedKey, false)
 
             if (!isCompleted) {
                 val newProgress = (currentProgress + increment).coerceAtMost(task.maxProgress)
-                prefs.edit().putInt("daily_${activeUser}_${taskId}_progress", newProgress).apply()
+                prefs.edit().putInt(progressKey, newProgress).apply()
 
                 Log.d("DailyTaskManager", "Görev $taskId: $currentProgress -> $newProgress")
 
@@ -102,19 +109,23 @@ class DailyTaskManager @Inject constructor(
     // Görev tamamlandığında ödül ver
     private fun completeTask(taskId: Int, reward: String) {
         try {
-            prefs.edit().putBoolean("daily_${activeUser}_${taskId}_completed", true).apply()
+            prefs.edit().putBoolean(keyCompleted(activeUser, taskId), true).apply()
 
-            // Joker ödülü ver (reward string'inden sayıyı çıkar)
+            // Joker ödülü ver
             val rewardAmount = reward.filter { it.isDigit() }.toIntOrNull() ?: 1
 
-            val currentFiftyFifty = prefs.getInt("profile_${activeUser}_joker_fiftyfifty_count", 0)
-            val currentSkip = prefs.getInt("profile_${activeUser}_joker_skip_count", 0)
-            val currentGainLife = prefs.getInt("profile_${activeUser}_joker_gainlife_count", 0)
+            val kFifty = ProfileManager.keyJokerFifty(activeUser)
+            val kSkip = ProfileManager.keyJokerSkip(activeUser)
+            val kLife = ProfileManager.keyJokerLife(activeUser)
+
+            val curFifty = prefs.getInt(kFifty, 0)
+            val curSkip = prefs.getInt(kSkip, 0)
+            val curLife = prefs.getInt(kLife, 0)
 
             prefs.edit().apply {
-                putInt("profile_${activeUser}_joker_fiftyfifty_count", currentFiftyFifty + rewardAmount)
-                putInt("profile_${activeUser}_joker_skip_count", currentSkip + rewardAmount)
-                putInt("profile_${activeUser}_joker_gainlife_count", currentGainLife + rewardAmount)
+                putInt(kFifty, curFifty + rewardAmount)
+                putInt(kSkip, curSkip + rewardAmount)
+                putInt(kLife, curLife + rewardAmount)
                 apply()
             }
 
