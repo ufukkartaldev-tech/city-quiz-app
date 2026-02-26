@@ -10,6 +10,7 @@ import com.example.oyun.data.HighScoreDao
 import com.example.oyun.data.remote.AuthRepository
 import com.example.oyun.data.remote.FirebaseSyncService
 import com.example.oyun.databinding.ActivityGameOverBinding
+import com.example.oyun.managers.GambleManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -30,6 +31,12 @@ class GameOverActivity : AppCompatActivity() {
 
     @Inject
     lateinit var firebaseSyncService: FirebaseSyncService
+
+    @Inject
+    lateinit var gambleManager: GambleManager
+
+    private var currentCoinsEarned = 0
+    private var isGambled = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,6 +83,36 @@ class GameOverActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+
+        currentCoinsEarned = coinsEarned
+
+        binding.btnDoubleOrNothing.setOnClickListener {
+            if (!isGambled && currentCoinsEarned > 0) {
+                isGambled = true
+                val oldEarnings = currentCoinsEarned
+                currentCoinsEarned = gambleManager.playGamble(oldEarnings)
+                
+                if (currentCoinsEarned > 0) {
+                    binding.tvCoinsEarned.text = "+$currentCoinsEarned Altın (KATLANDI! 🔥)"
+                    binding.tvCoinsEarned.setTextColor(android.graphics.Color.GREEN)
+                    // Prefs güncellemesi (farkı ekle)
+                    updateVaultCoins(currentCoinsEarned - oldEarnings)
+                } else {
+                    binding.tvCoinsEarned.text = "0 Altın (Kaybettin! 💀)"
+                    binding.tvCoinsEarned.setTextColor(android.graphics.Color.RED)
+                    // Prefs güncellemesi (kazanılanı geri al)
+                    updateVaultCoins(-oldEarnings)
+                }
+                binding.btnDoubleOrNothing.isEnabled = false
+                binding.btnDoubleOrNothing.alpha = 0.5f
+            }
+        }
+    }
+
+    private fun updateVaultCoins(diff: Int) {
+        val activeUser = authRepository.getActiveUser()
+        val currentTotal = prefs.getInt("profile_${activeUser}_coins", 0)
+        prefs.edit().putInt("profile_${activeUser}_coins", currentTotal + diff).apply()
     }
 
 

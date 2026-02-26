@@ -39,6 +39,10 @@ class ShopActivity : AppCompatActivity() {
         binding.btnBuyLife.setOnClickListener {
             viewModel.buyJoker("Can Takviyesi", 200, 0, 0, 1)
         }
+
+        binding.btnBuyMystery.setOnClickListener {
+            viewModel.buyMysteryBox()
+        }
     }
 
     private fun observeViewModel() {

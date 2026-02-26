@@ -28,6 +28,22 @@ class ShopViewModel @Inject constructor(
         }
     }
 
+    fun buyMysteryBox() {
+        val price = 300
+        if (profileManager.spendCoins(price)) {
+            // Şans faktörü: 1 ile 3 arasında rastgele ödüller
+            val fifty = (1..2).random()
+            val skip = (1..2).random()
+            val life = (1..2).random()
+            
+            profileManager.addJokerRewards(fifty, skip, life)
+            _coins.value = profileManager.getCoins()
+            _purchaseEvent.value = PurchaseResult.Success("Gizemli Kutu! ($fifty 50/50, $skip Pas, $life Can)")
+        } else {
+            _purchaseEvent.value = PurchaseResult.Error("Gizemli Kutu için yetersiz altın!")
+        }
+    }
+
     fun clearEvent() {
         _purchaseEvent.value = null
     }

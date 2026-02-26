@@ -50,6 +50,21 @@ class ShopViewModelTest {
     }
 
     @Test
+    fun `buyMysteryBox should deduct 300 coins and trigger random reward`() {
+        // Given
+        val boxPrice = 300
+        every { mockProfileManager.getCoins() } returns 500
+        every { mockProfileManager.spendCoins(boxPrice) } returns true
+
+        // When
+        viewModel.buyMysteryBox()
+
+        // Then
+        verify { mockProfileManager.spendCoins(boxPrice) }
+        assertTrue(viewModel.purchaseEvent.value is ShopViewModel.PurchaseResult.Success)
+    }
+
+    @Test
     fun `clearEvent should reset purchaseEvent to null`() {
         // Given
         viewModel.buyJoker("Item", 0, 1, 1, 1)
