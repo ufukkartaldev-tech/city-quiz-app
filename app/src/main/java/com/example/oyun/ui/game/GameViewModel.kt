@@ -37,7 +37,8 @@ class GameViewModel @Inject constructor(
     private val repository: QuestionRepository,
     private val achievementManager: AchievementManager,
     private val dailyTaskManager: DailyTaskManager,
-    private val soundManager: SoundManager, // Ses Yöneticisi eklendi
+    private val soundManager: SoundManager,
+    private val comboManager: ComboManager, 
     private val prefs: SharedPreferences
 ) : ViewModel() {
 
@@ -127,7 +128,7 @@ class GameViewModel @Inject constructor(
         }
     }
 
-    fun handleAnswer(isCorrect: Boolean) {
+    fun handleAnswer(isCorrect: Boolean, timeSpentSec: Int = 10) {
         if (_uiState.value.isAnswered) return
 
         _uiState.update { it.copy(isAnswered = true) }
@@ -139,8 +140,12 @@ class GameViewModel @Inject constructor(
 
         if (isCorrect) {
             soundManager.playCorrectAnswer() // ✅ SES
-            newScore += 10
             correctAnswerStreak++
+            
+            // YENİ: Kombo ve Hız Bonusu Hesaplaması
+            val addedScore = comboManager.calculateScore(10, correctAnswerStreak, timeSpentSec)
+            newScore += addedScore
+            
             newQuestionsAnswered++
             achievementManager.checkStreakAchievement(correctAnswerStreak)
             dailyTaskManager.onCorrectAnswer()

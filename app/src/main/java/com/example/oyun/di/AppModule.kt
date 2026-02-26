@@ -168,4 +168,10 @@ object AppModule {
     fun provideRandomProvider(): RandomProvider {
         return DefaultRandomProvider()
     }
+
+    @Provides
+    @Singleton
+    fun provideComboManager(): com.example.oyun.managers.ComboManager {
+        return com.example.oyun.managers.ComboManager()
+    }
 }

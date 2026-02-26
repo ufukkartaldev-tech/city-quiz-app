@@ -19,9 +19,13 @@ class AnswerHandler(
      * Kullanıcının cevabını işler
      */
     fun processAnswer(isCorrect: Boolean) {
+        val remaining = timerManager.getRemainingTimeMs()
         timerManager.stopTimer()
-        // playFeedbackSound(isCorrect) // GameViewModel artık sesi yönetiyor
-        gameViewModel.handleAnswer(isCorrect)
+        
+        // Geçen süreyi saniye cinsinden hesapla (Toplam 30sn - Kalan)
+        val timeSpentSec = ((30000L - remaining) / 1000).toInt().coerceAtLeast(1)
+        
+        gameViewModel.handleAnswer(isCorrect, timeSpentSec)
         
         // Kısa bir gecikme sonrası sonraki adıma geç
         onAnswerProcessed()

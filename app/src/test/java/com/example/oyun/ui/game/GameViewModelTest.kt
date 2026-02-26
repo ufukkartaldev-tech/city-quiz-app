@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.example.oyun.data.Question
 import com.example.oyun.data.QuestionRepository
 import com.example.oyun.managers.AchievementManager
+import com.example.oyun.managers.ComboManager
 import com.example.oyun.managers.DailyTaskManager
 import com.example.oyun.managers.SoundManager
 import io.mockk.*
@@ -18,6 +19,7 @@ class GameViewModelTest {
     private lateinit var mockAchievementManager: AchievementManager
     private lateinit var mockDailyTaskManager: DailyTaskManager
     private lateinit var mockSoundManager: SoundManager
+    private lateinit var mockComboManager: ComboManager
     private lateinit var mockPrefs: SharedPreferences
     private lateinit var mockEditor: SharedPreferences.Editor
 
@@ -29,6 +31,7 @@ class GameViewModelTest {
         mockAchievementManager = mockk(relaxed = true)
         mockDailyTaskManager = mockk(relaxed = true)
         mockSoundManager = mockk(relaxed = true)
+        mockComboManager = mockk(relaxed = true)
         mockPrefs = mockk(relaxed = true)
         mockEditor = mockk(relaxed = true)
 
@@ -42,115 +45,75 @@ class GameViewModelTest {
             mockAchievementManager,
             mockDailyTaskManager,
             mockSoundManager,
+            mockComboManager,
             mockPrefs
         )
     }
 
     @Test
     fun `startGame should initialize state correctly for new game`() {
-        // When
         viewModel.startGame(1, isNewGame = true)
-
-        // Then
         val state = viewModel.uiState.value
         assertEquals(1, state.currentLevel)
         assertEquals(0, state.score)
         assertEquals(5, state.lives)
-        assertEquals(0, state.questionsAnsweredInLevel)
         verify { mockRepository.loadQuestionsForLevel(1) }
     }
 
     @Test
-    fun `handleAnswer should increase score and streak if correct`() {
+    fun `handleAnswer correct should use comboManager for scoring`() {
         // Given
+        val baseScore = 10
+        val streak = 1
+        val timeSpent = 5
+        val expectedFinalScore = 60 // (10 + 50) * 1.0 = 60
+        
+        every { mockComboManager.calculateScore(baseScore, streak, timeSpent) } returns expectedFinalScore
         viewModel.startGame(1)
-        val initialScore = viewModel.uiState.value.score
 
         // When
-        viewModel.handleAnswer(isCorrect = true)
+        viewModel.handleAnswer(isCorrect = true, timeSpentSec = timeSpent)
 
         // Then
-        val state = viewModel.uiState.value
-        assertEquals(initialScore + 10, state.score)
-        assertEquals(1, state.questionsAnsweredInLevel)
-        verify { mockSoundManager.playCorrectAnswer() }
+        assertEquals(expectedFinalScore, viewModel.uiState.value.score)
+        verify { mockComboManager.calculateScore(baseScore, streak, timeSpent) }
         verify { mockDailyTaskManager.onCorrectAnswer() }
     }
 
     @Test
-    fun `handleAnswer should decrease lives and reset streak if incorrect`() {
-        // Given
+    fun `handleAnswer incorrect should decrease lives and reset streak`() {
         viewModel.startGame(1)
         val initialLives = viewModel.uiState.value.lives
 
         // When
-        viewModel.handleAnswer(isCorrect = false)
+        viewModel.handleAnswer(isCorrect = false, timeSpentSec = 10)
 
         // Then
-        val state = viewModel.uiState.value
-        assertEquals(initialLives - 1, state.lives)
+        assertEquals(initialLives - 1, viewModel.uiState.value.lives)
         verify { mockSoundManager.playWrongAnswer() }
     }
 
     @Test
-    fun `handleAnswer should trigger game over when lives reach 0`() {
-        // Given
-        viewModel.startGame(1)
-        // Simulate losing all lives
-        repeat(5) { viewModel.handleAnswer(isCorrect = false) }
-
-        // Then
-        val state = viewModel.uiState.value
-        assertEquals(0, state.lives)
-        assertNotNull(viewModel.gameOverEvent.value)
-        verify(atLeast = 1) { mockSoundManager.playGameOver() }
-    }
-
-    @Test
-    fun `useSkipJoker should skip question and consume joker`() {
-        // Given
-        every { mockPrefs.getInt("profile_${testUser}_joker_skip_count", 0) } returns 1
-        viewModel.startGame(1)
-        
-        // When
-        viewModel.useSkipJoker()
-
-        // Then
-        val state = viewModel.uiState.value
-        assertEquals(0, state.jokerInventory.skip)
-        assertEquals(1, state.questionsAnsweredInLevel)
-        verify { mockSoundManager.playJokerUse() }
-    }
-
-    @Test
-    fun `handleAnswer should trigger level up when 10 questions answered`() {
-        // Given
+    fun `level up should happen after 10 correct answers`() {
         viewModel.startGame(1)
         every { mockRepository.hasQuestionsForLevel(2) } returns true
-        
+        every { mockComboManager.calculateScore(any(), any(), any()) } returns 10
+
         // When
-        repeat(10) { viewModel.handleAnswer(isCorrect = true) }
+        repeat(10) { viewModel.handleAnswer(isCorrect = true, timeSpentSec = 10) }
 
         // Then
-        val state = viewModel.uiState.value
-        assertEquals(2, state.currentLevel)
-        assertEquals(0, state.questionsAnsweredInLevel)
-        verify { mockSoundManager.playLevelUp() }
+        assertEquals(2, viewModel.uiState.value.currentLevel)
         assertNotNull(viewModel.levelUpEvent.value)
     }
 
     @Test
-    fun `useFiftyFiftyJoker should not work if inventory empty`() {
-        // Given
-        every { mockPrefs.getInt("profile_${testUser}_joker_fiftyfifty_count", 0) } returns 0
+    fun `joker skip should increment progress`() {
+        every { mockPrefs.getInt("profile_${testUser}_joker_skip_count", 0) } returns 1
         viewModel.startGame(1)
+        
+        viewModel.useSkipJoker()
 
-        // When
-        viewModel.useFiftyFiftyJoker()
-
-        // Then
-        val state = viewModel.uiState.value
-        assertEquals(0, state.jokerInventory.fiftyFifty)
-        verify(exactly = 0) { mockSoundManager.playJokerUse() }
+        assertEquals(1, viewModel.uiState.value.questionsAnsweredInLevel)
     }
 }

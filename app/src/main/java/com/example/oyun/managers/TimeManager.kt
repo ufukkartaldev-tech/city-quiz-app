@@ -48,4 +48,6 @@ class TimeManager(private val uiManager: UIManager) {
         isPaused = false
         remainingTime = 0
     }
+
+    fun getRemainingTimeMs(): Long = remainingTime
 }
