@@ -15,6 +15,8 @@ import com.example.oyun.data.remote.GoogleSignInHelper
 import com.example.oyun.data.remote.HighScoreRemoteRepository
 import com.example.oyun.managers.AdManager
 import com.example.oyun.managers.SoundManager
+import com.example.oyun.utils.DefaultRandomProvider
+import com.example.oyun.utils.RandomProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.messaging.FirebaseMessaging
@@ -159,5 +161,11 @@ object AppModule {
     @Singleton
     fun provideFirebaseMessaging(): FirebaseMessaging {
         return FirebaseMessaging.getInstance()
+    }
+
+    @Provides
+    @Singleton
+    fun provideRandomProvider(): RandomProvider {
+        return DefaultRandomProvider()
     }
 }
