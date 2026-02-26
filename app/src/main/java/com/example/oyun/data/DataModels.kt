@@ -79,29 +79,38 @@ object DailyTaskData {
     val dailyTasks = listOf(
         DailyTask(
             id = 1,
-            title = "İlk Görev",
+            title = "Oyuncu",
             description = "Bugün 1 oyun tamamla",
             progress = 0,
             maxProgress = 1,
-            reward = "50 XP",
+            reward = "1 Joker Seti",
             isCompleted = false
         ),
         DailyTask(
             id = 2,
-            title = "Seri Başlangıcı",
-            description = "3 soru üst üste doğru cevapla",
+            title = "Bilgin",
+            description = "10 soruyu doğru cevapla",
             progress = 0,
-            maxProgress = 3,
-            reward = "100 XP",
+            maxProgress = 10,
+            reward = "2 Joker Seti",
             isCompleted = false
         ),
         DailyTask(
             id = 3,
-            title = "Meraklı",
-            description = "10 farklı soruyu çöz",
+            title = "Saf Yetenek",
+            description = "Hiç joker kullanmadan bir oyun bitir",
             progress = 0,
-            maxProgress = 10,
-            reward = "150 XP",
+            maxProgress = 1,
+            reward = "3 Joker Seti",
+            isCompleted = false
+        ),
+        DailyTask(
+            id = 4,
+            title = "Seri Katili",
+            description = "3 soru üst üste doğru cevapla",
+            progress = 0,
+            maxProgress = 3,
+            reward = "1 Joker Seti",
             isCompleted = false
         )
     )

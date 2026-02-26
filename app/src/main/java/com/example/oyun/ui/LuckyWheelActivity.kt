@@ -70,14 +70,12 @@ class LuckyWheelActivity : AppCompatActivity() {
         val lastSpinTime = prefs.getLong("profile_${activeUser}_last_spin_time", 0)
         
         val currentTime = System.currentTimeMillis()
-        val timeDiff = currentTime - lastSpinTime
-        val twentyFourHoursInMillis = 24 * 60 * 60 * 1000L
-
-        if (timeDiff < twentyFourHoursInMillis) {
-            val remainingMs = twentyFourHoursInMillis - timeDiff
-            disableSpinButton(remainingMs)
-        } else {
+        
+        if (LuckyWheelUtils.isSpinAvailable(lastSpinTime, currentTime)) {
             enableSpinButton()
+        } else {
+            val remainingMs = LuckyWheelUtils.getRemainingTimeMs(lastSpinTime, currentTime)
+            disableSpinButton(remainingMs)
         }
     }
 

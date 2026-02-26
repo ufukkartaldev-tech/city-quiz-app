@@ -4,233 +4,153 @@ import android.content.SharedPreferences
 import com.example.oyun.data.Question
 import com.example.oyun.data.QuestionRepository
 import com.example.oyun.managers.AchievementManager
+import com.example.oyun.managers.DailyTaskManager
+import com.example.oyun.managers.SoundManager
 import io.mockk.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.*
-import org.junit.After
+import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import com.google.common.truth.Truth.assertThat
 
-/**
- * Unit tests for GameViewModel
- * Tests core game logic, joker system, and state management
- */
-@OptIn(ExperimentalCoroutinesApi::class)
 class GameViewModelTest {
 
     private lateinit var viewModel: GameViewModel
+    private lateinit var mockRepository: QuestionRepository
+    private lateinit var mockAchievementManager: AchievementManager
+    private lateinit var mockDailyTaskManager: DailyTaskManager
+    private lateinit var mockSoundManager: SoundManager
     private lateinit var mockPrefs: SharedPreferences
     private lateinit var mockEditor: SharedPreferences.Editor
-    private lateinit var mockQuestionRepository: QuestionRepository
-    private lateinit var mockAchievementManager: AchievementManager
-    
-    private val testDispatcher = StandardTestDispatcher()
+
+    private val testUser = "PlayerOne"
 
     @Before
     fun setup() {
-        Dispatchers.setMain(testDispatcher)
-        
-        // Mock SharedPreferences
+        mockRepository = mockk(relaxed = true)
+        mockAchievementManager = mockk(relaxed = true)
+        mockDailyTaskManager = mockk(relaxed = true)
+        mockSoundManager = mockk(relaxed = true)
         mockPrefs = mockk(relaxed = true)
         mockEditor = mockk(relaxed = true)
+
         every { mockPrefs.edit() } returns mockEditor
         every { mockEditor.putInt(any(), any()) } returns mockEditor
-        every { mockEditor.putString(any(), any()) } returns mockEditor
         every { mockEditor.apply() } just Runs
-        
-        // Mock QuestionRepository
-        mockQuestionRepository = mockk(relaxed = true)
-        
-        // Mock AchievementManager
-        mockAchievementManager = mockk(relaxed = true)
-        
-        // Create ViewModel
-        viewModel = GameViewModel(
-            prefs = mockPrefs,
-            questionRepository = mockQuestionRepository,
-            achievementManager = mockAchievementManager
-        )
-    }
+        every { mockPrefs.getString("last_active_user", "Misafir") } returns testUser
 
-    @After
-    fun tearDown() {
-        Dispatchers.resetMain()
+        viewModel = GameViewModel(
+            mockRepository,
+            mockAchievementManager,
+            mockDailyTaskManager,
+            mockSoundManager,
+            mockPrefs
+        )
     }
 
     @Test
-    fun `startGame should initialize with correct level and lives`() = runTest {
-        // Given
-        val startLevel = 3
-        val mockQuestions = listOf(
-            Question(1, "Test Question 1", "A", "B", "C", "D", "A", "test.png", 1),
-            Question(2, "Test Question 2", "A", "B", "C", "D", "B", "test.png", 1)
-        )
-        every { mockQuestionRepository.getQuestionsForLevel(startLevel) } returns mockQuestions
-        every { mockPrefs.getInt("profile_1_joker_fifty_fifty", 3) } returns 3
-        every { mockPrefs.getInt("profile_1_joker_skip", 2) } returns 2
-        every { mockPrefs.getInt("profile_1_joker_gain_life", 1) } returns 1
-
+    fun `startGame should initialize state correctly for new game`() {
         // When
-        viewModel.startGame(startLevel, isNewGame = true)
-        advanceUntilIdle()
+        viewModel.startGame(1, isNewGame = true)
 
         // Then
-        val state = viewModel.uiState.first()
-        assertThat(state.currentLevel).isEqualTo(startLevel)
-        assertThat(state.lives).isEqualTo(3)
-        assertThat(state.score).isEqualTo(0)
-        assertThat(state.isGameOver).isFalse()
+        val state = viewModel.uiState.value
+        assertEquals(1, state.currentLevel)
+        assertEquals(0, state.score)
+        assertEquals(5, state.lives)
+        assertEquals(0, state.questionsAnsweredInLevel)
+        verify { mockRepository.loadQuestionsForLevel(1) }
     }
 
     @Test
-    fun `handleAnswer with correct answer should increase score`() = runTest {
+    fun `handleAnswer should increase score and streak if correct`() {
         // Given
-        setupGameWithQuestions()
-        val initialState = viewModel.uiState.first()
-        val initialScore = initialState.score
+        viewModel.startGame(1)
+        val initialScore = viewModel.uiState.value.score
 
         // When
         viewModel.handleAnswer(isCorrect = true)
-        advanceUntilIdle()
 
         // Then
-        val newState = viewModel.uiState.first()
-        assertThat(newState.score).isGreaterThan(initialScore)
-        assertThat(newState.lives).isEqualTo(3) // Lives should not decrease
+        val state = viewModel.uiState.value
+        assertEquals(initialScore + 10, state.score)
+        assertEquals(1, state.questionsAnsweredInLevel)
+        verify { mockSoundManager.playCorrectAnswer() }
+        verify { mockDailyTaskManager.onCorrectAnswer() }
     }
 
     @Test
-    fun `handleAnswer with wrong answer should decrease lives`() = runTest {
+    fun `handleAnswer should decrease lives and reset streak if incorrect`() {
         // Given
-        setupGameWithQuestions()
+        viewModel.startGame(1)
+        val initialLives = viewModel.uiState.value.lives
 
         // When
         viewModel.handleAnswer(isCorrect = false)
-        advanceUntilIdle()
 
         // Then
-        val state = viewModel.uiState.first()
-        assertThat(state.lives).isEqualTo(2) // Should decrease from 3 to 2
+        val state = viewModel.uiState.value
+        assertEquals(initialLives - 1, state.lives)
+        verify { mockSoundManager.playWrongAnswer() }
     }
 
     @Test
-    fun `game should end when lives reach zero`() = runTest {
+    fun `handleAnswer should trigger game over when lives reach 0`() {
         // Given
-        setupGameWithQuestions()
-
-        // When - Answer wrong 3 times
-        viewModel.handleAnswer(isCorrect = false)
-        advanceUntilIdle()
-        viewModel.handleAnswer(isCorrect = false)
-        advanceUntilIdle()
-        viewModel.handleAnswer(isCorrect = false)
-        advanceUntilIdle()
+        viewModel.startGame(1)
+        // Simulate losing all lives
+        repeat(5) { viewModel.handleAnswer(isCorrect = false) }
 
         // Then
-        val state = viewModel.uiState.first()
-        assertThat(state.lives).isEqualTo(0)
-        assertThat(state.isGameOver).isTrue()
+        val state = viewModel.uiState.value
+        assertEquals(0, state.lives)
+        assertNotNull(viewModel.gameOverEvent.value)
+        verify(atLeast = 1) { mockSoundManager.playGameOver() }
     }
 
     @Test
-    fun `useFiftyFiftyJoker should decrease joker count`() = runTest {
+    fun `useSkipJoker should skip question and consume joker`() {
         // Given
-        setupGameWithQuestions()
-        every { mockPrefs.getInt("profile_1_joker_fifty_fifty", 3) } returns 3
+        every { mockPrefs.getInt("profile_${testUser}_joker_skip_count", 0) } returns 1
+        viewModel.startGame(1)
+        
+        // When
+        viewModel.useSkipJoker()
+
+        // Then
+        val state = viewModel.uiState.value
+        assertEquals(0, state.jokerInventory.skip)
+        assertEquals(1, state.questionsAnsweredInLevel)
+        verify { mockSoundManager.playJokerUse() }
+    }
+
+    @Test
+    fun `handleAnswer should trigger level up when 10 questions answered`() {
+        // Given
+        viewModel.startGame(1)
+        every { mockRepository.hasQuestionsForLevel(2) } returns true
+        
+        // When
+        repeat(10) { viewModel.handleAnswer(isCorrect = true) }
+
+        // Then
+        val state = viewModel.uiState.value
+        assertEquals(2, state.currentLevel)
+        assertEquals(0, state.questionsAnsweredInLevel)
+        verify { mockSoundManager.playLevelUp() }
+        assertNotNull(viewModel.levelUpEvent.value)
+    }
+
+    @Test
+    fun `useFiftyFiftyJoker should not work if inventory empty`() {
+        // Given
+        every { mockPrefs.getInt("profile_${testUser}_joker_fiftyfifty_count", 0) } returns 0
+        viewModel.startGame(1)
 
         // When
         viewModel.useFiftyFiftyJoker()
-        advanceUntilIdle()
 
         // Then
-        verify { mockEditor.putInt("profile_1_joker_fifty_fifty", 2) }
-        verify { mockEditor.apply() }
-    }
-
-    @Test
-    fun `useSkipJoker should load next question`() = runTest {
-        // Given
-        setupGameWithQuestions()
-        every { mockPrefs.getInt("profile_1_joker_skip", 2) } returns 2
-        val initialQuestion = viewModel.uiState.first().currentQuestion
-
-        // When
-        viewModel.useSkipJoker()
-        advanceUntilIdle()
-
-        // Then
-        val newQuestion = viewModel.uiState.first().currentQuestion
-        assertThat(newQuestion).isNotEqualTo(initialQuestion)
-        verify { mockEditor.putInt("profile_1_joker_skip", 1) }
-    }
-
-    @Test
-    fun `useGainLifeJoker should increase lives`() = runTest {
-        // Given
-        setupGameWithQuestions()
-        every { mockPrefs.getInt("profile_1_joker_gain_life", 1) } returns 1
-
-        // When
-        viewModel.useGainLifeJoker()
-        advanceUntilIdle()
-
-        // Then
-        verify { mockEditor.putInt("profile_1_joker_gain_life", 0) }
-        // Should trigger city question mode
-    }
-
-    @Test
-    fun `checkLevelUp should trigger level up when score threshold reached`() = runTest {
-        // Given
-        setupGameWithQuestions()
-        
-        // Simulate reaching level up score (100 points)
-        repeat(10) {
-            viewModel.handleAnswer(isCorrect = true)
-            advanceUntilIdle()
-        }
-
-        // Then
-        val state = viewModel.uiState.first()
-        // Level should increase if score >= 100
-        if (state.score >= 100) {
-            assertThat(state.currentLevel).isGreaterThan(1)
-        }
-    }
-
-    @Test
-    fun `saveGameState should persist current progress`() = runTest {
-        // Given
-        setupGameWithQuestions()
-        viewModel.handleAnswer(isCorrect = true)
-        advanceUntilIdle()
-
-        // When
-        viewModel.saveGameState()
-
-        // Then
-        verify { mockEditor.putInt("profile_1_current_level", any()) }
-        verify { mockEditor.putInt("profile_1_current_score", any()) }
-        verify { mockEditor.putInt("profile_1_current_lives", any()) }
-        verify { mockEditor.apply() }
-    }
-
-    // Helper function to setup game with mock questions
-    private fun setupGameWithQuestions() {
-        val mockQuestions = listOf(
-            Question(1, "Question 1", "A", "B", "C", "D", "A", "test.png", 1),
-            Question(2, "Question 2", "A", "B", "C", "D", "B", "test.png", 1),
-            Question(3, "Question 3", "A", "B", "C", "D", "C", "test.png", 1)
-        )
-        every { mockQuestionRepository.getQuestionsForLevel(any()) } returns mockQuestions
-        every { mockPrefs.getInt("profile_1_joker_fifty_fifty", 3) } returns 3
-        every { mockPrefs.getInt("profile_1_joker_skip", 2) } returns 2
-        every { mockPrefs.getInt("profile_1_joker_gain_life", 1) } returns 1
-        
-        viewModel.startGame(1, isNewGame = true)
-        runCurrent()
+        val state = viewModel.uiState.value
+        assertEquals(0, state.jokerInventory.fiftyFifty)
+        verify(exactly = 0) { mockSoundManager.playJokerUse() }
     }
 }

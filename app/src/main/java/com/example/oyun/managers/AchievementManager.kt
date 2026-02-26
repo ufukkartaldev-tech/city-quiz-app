@@ -46,7 +46,7 @@ class AchievementManager @Inject constructor(
     }
 
     fun checkFirstLevel() {
-        val highestLevel = prefs.getInt("profile_${activeUser}_level", 1)
+        val highestLevel = prefs.getInt("profile_${activeUser}_current_level", 1)
         if (highestLevel >= 2) {
             checkAndUnlockAchievement("first_level")
         }

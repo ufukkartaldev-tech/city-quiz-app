@@ -68,7 +68,7 @@ class AchievementManagerTest {
     @Test
     fun `checkFirstLevel should unlock achievement when reaching level 2`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_level", 1) } returns 2
+        every { mockPrefs.getInt("profile_TestUser_current_level", 1) } returns 2
 
         // When
         achievementManager.checkFirstLevel()
@@ -80,7 +80,7 @@ class AchievementManagerTest {
     @Test
     fun `checkFirstLevel should unlock reach_level_5 achievement`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_level", 1) } returns 5
+        every { mockPrefs.getInt("profile_TestUser_current_level", 1) } returns 5
 
         // When
         achievementManager.checkFirstLevel()
@@ -92,7 +92,7 @@ class AchievementManagerTest {
     @Test
     fun `checkFirstLevel should unlock reach_level_8 achievement`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_level", 1) } returns 8
+        every { mockPrefs.getInt("profile_TestUser_current_level", 1) } returns 8
 
         // When
         achievementManager.checkFirstLevel()
