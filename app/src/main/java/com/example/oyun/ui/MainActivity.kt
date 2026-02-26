@@ -153,6 +153,10 @@ class MainActivity : AppCompatActivity() {
         binding.friendsCard.setSafeOnClickListener {
             startActivity(Intent(this, com.example.oyun.ui.friends.FriendsActivity::class.java))
         }
+        
+        binding.luckyWheelCard.setSafeOnClickListener {
+            startActivity(Intent(this, LuckyWheelActivity::class.java))
+        }
     }
     
     /**
