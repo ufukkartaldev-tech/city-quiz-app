@@ -32,6 +32,27 @@ class ProfileManager(
         return level
     }
 
+    fun getCoins(): Int {
+        val activeUser = authRepository.getActiveUser()
+        return prefs.getInt("profile_${activeUser}_coins", 0)
+    }
+
+    fun addCoins(amount: Int) {
+        val activeUser = authRepository.getActiveUser()
+        val currentCoins = getCoins()
+        prefs.edit().putInt("profile_${activeUser}_coins", currentCoins + amount).apply()
+    }
+
+    fun spendCoins(amount: Int): Boolean {
+        val currentCoins = getCoins()
+        if (currentCoins >= amount) {
+            val activeUser = authRepository.getActiveUser()
+            prefs.edit().putInt("profile_${activeUser}_coins", currentCoins - amount).apply()
+            return true
+        }
+        return false
+    }
+
     fun getJokerCounts(): JokerCounts {
         val activeUser = authRepository.getActiveUser()
         return JokerCounts(

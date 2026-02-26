@@ -105,7 +105,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateWelcomeMessage() {
         val userName = profileManager.getActiveUserDisplayName()
+        val currentLevel = profileManager.getCurrentLevel()
+        val currentCoins = profileManager.getCoins()
+        
         binding.welcomeText.text = getString(R.string.welcome_user, userName)
+        binding.tvUserLevel.text = "Level $currentLevel"
+        binding.tvCoinBalance.text = currentCoins.toString()
     }
 
     private fun setupNavigationButtons() {
@@ -156,6 +161,14 @@ class MainActivity : AppCompatActivity() {
         
         binding.luckyWheelCard.setSafeOnClickListener {
             startActivity(Intent(this, LuckyWheelActivity::class.java))
+        }
+
+        binding.coinDisplayCard.setSafeOnClickListener {
+            startActivity(Intent(this, ShopActivity::class.java))
+        }
+
+        binding.shopCard.setSafeOnClickListener {
+            startActivity(Intent(this, ShopActivity::class.java))
         }
     }
     

@@ -166,8 +166,7 @@ class LuckyWheelActivity : AppCompatActivity() {
         
         when (prize.type) {
             PrizeType.COIN -> {
-                val currentScore = prefs.getInt("profile_${activeUser}_score", 0)
-                prefs.edit().putInt("profile_${activeUser}_score", currentScore + prize.amount).apply()
+                profileManager.addCoins(prize.amount)
             }
             PrizeType.JOKER_FIFTY -> {
                 profileManager.addJokerRewards(prize.amount, 0, 0)
