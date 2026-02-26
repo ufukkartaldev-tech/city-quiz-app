@@ -83,7 +83,17 @@
                 android:shadowDx="0"
                 android:shadowDy="0"
                 android:shadowRadius="8"
-                android:layout_marginBottom="24dp" />
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvCoinsEarned"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+0 Altın"
+                android:textColor="@color/neon_purple"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
 
             <!-- Stats Grid -->
             <LinearLayout

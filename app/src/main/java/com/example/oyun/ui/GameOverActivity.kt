@@ -49,15 +49,18 @@ class GameOverActivity : AppCompatActivity() {
         val jokerGainLife = intent.getIntExtra("joker_gainlife", 0)
 
         val accuracy = if (totalQuestions > 0) (correctAnswers * 100) / totalQuestions else 0
+        val coinsEarned = score / 10 // Puanın %10'u kadar altın
 
-        // binding.gameOverTitle.text = if (gameWon) "Tebrikler!" else "Oyun Bitti!" // XML'de ID yok
-        binding.scoreText.text = "Skorunuz: $score"
-        binding.correctAnswersText.text = "Doğruluk: %$accuracy ($correctAnswers/$totalQuestions)"
-
+        binding.scoreText.text = "$score"
+        binding.tvCoinsEarned.text = "+$coinsEarned Altın"
+        binding.correctAnswersText.text = "$correctAnswers"
+        binding.totalQuestionsText.text = "$totalQuestions"
+        binding.levelText.text = "$level"
+        
         saveHighScore(score, correctAnswers, totalQuestions, level)
         
-        // Joker ve seviye bilgilerini kaydet
-        saveGameProgress(level, jokerFiftyFifty, jokerSkip, jokerGainLife)
+        // Joker, seviye ve altın bilgilerini kaydet
+        saveGameProgress(level, jokerFiftyFifty, jokerSkip, jokerGainLife, coinsEarned)
 
         binding.retryButton.setOnClickListener {
             val intent = Intent(this, GameActivity::class.java)
@@ -117,20 +120,24 @@ class GameOverActivity : AppCompatActivity() {
      * Oyun bittiğinde joker ve seviye bilgilerini kaydeder
      * Oyun sonu olduğu için skor, can ve ilerleme sıfırlanır
      */
-    private fun saveGameProgress(level: Int, jokerFiftyFifty: Int, jokerSkip: Int, jokerGainLife: Int) {
-        // Tutarlılık için authRepository kullan
+    private fun saveGameProgress(level: Int, jokerFiftyFifty: Int, jokerSkip: Int, jokerGainLife: Int, coinsEarned: Int) {
         val activeUser = authRepository.getUserDisplayName()
         
+        val currentCoins = prefs.getInt("profile_${activeUser}_coins", 0)
+
         prefs.edit().apply {
-            // Oyun BİTTİĞİ için bu değerleri sıfırla
-            putInt("profile_${activeUser}_score", 0)  // Skor sıfırla
-            putInt("profile_${activeUser}_lives", 3)  // Canı başlangıç değerine sıfırla
-            putInt("profile_${activeUser}_questions_answered", 0)  // İlerlemeyi sıfırla
+            // Skor ve can sıfırlanır ama ALTINLAR KALIR ve artar
+            putInt("profile_${activeUser}_score", 0)
+            putInt("profile_${activeUser}_lives", 3)
+            putInt("profile_${activeUser}_questions_answered", 0)
             
-            // Seviye ilerlemesini kaydet (ulaştığı son seviye)
+            // Kazanılan altınları ekle
+            putInt("profile_${activeUser}_coins", currentCoins + coinsEarned)
+            
+            // Seviye ilerlemesini kaydet
             putInt("profile_${activeUser}_current_level", level)
             
-            // Joker sayılarını kaydet
+            // Joker sayılarını kaydet (Oyun içinde tüketilenler hariç kalanlar)
             putInt("profile_${activeUser}_joker_fiftyfifty_count", jokerFiftyFifty)
             putInt("profile_${activeUser}_joker_skip_count", jokerSkip)
             putInt("profile_${activeUser}_joker_gainlife_count", jokerGainLife)
