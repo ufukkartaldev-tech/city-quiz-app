@@ -38,8 +38,11 @@ class SoundManager @Inject constructor(@ApplicationContext private val context: 
                 soundMap[R.raw.correct_answer_sound] = pool.load(context, R.raw.correct_answer_sound, 1)
                 soundMap[R.raw.wrong_answer_sound] = pool.load(context, R.raw.wrong_answer_sound, 1)
                 
-                // TODO: İleride eklenecek sesler için placeholder
+                // TODO: res/raw içine bu dosyalar atıldığında aktif olur 💿🛡️⏳
                 // soundMap[R.raw.level_up_sound] = pool.load(context, R.raw.level_up_sound, 1)
+                // soundMap[R.raw.button_click] = pool.load(context, R.raw.button_click, 1)
+                // soundMap[R.raw.buy_sound] = pool.load(context, R.raw.buy_sound, 1)
+                // soundMap[R.raw.coin_collect] = pool.load(context, R.raw.coin_collect, 1)
                 
                 Log.d("SoundManager", "Ses dosyaları başarıyla yüklendi.")
             } catch (e: Exception) {
@@ -87,7 +90,15 @@ class SoundManager @Inject constructor(@ApplicationContext private val context: 
     }
     
     fun playButtonClick() {
-        // Buton tıklama sesi (sistem sesi kullanabiliriz veya sessiz)
+        // playSound(R.raw.button_click)
+    }
+
+    fun playBuySuccess() {
+        // playSound(R.raw.buy_sound)
+    }
+
+    fun playCoinEarn() {
+        // playSound(R.raw.coin_collect)
     }
 
     fun release() {

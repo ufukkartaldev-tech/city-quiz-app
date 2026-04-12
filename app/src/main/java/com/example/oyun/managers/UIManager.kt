@@ -36,16 +36,17 @@ class UIManager(
     }
 
     fun setQuestion(question: Question) {
+        // Eski soruyu temizle ve yenisini kaydırarak getir 🦾🎬
+        val slideIn = android.view.animation.AnimationUtils.loadAnimation(activity, R.anim.slide_in_right)
+        binding.questionCard.startAnimation(slideIn)
+        binding.answersLayout.startAnimation(slideIn)
+
         binding.questionImage.setImageDrawable(null)
         binding.questionText.text = question.questionText
-
-        // Soru metni animasyonu
-        binding.questionText.startAnimation(android.view.animation.AnimationUtils.loadAnimation(activity, R.anim.fade_in_modern))
 
         if (question.imageResId != 0) {
             binding.questionImage.setImageResource(question.imageResId)
             binding.questionImage.visibility = View.VISIBLE
-            // Soru resmi animasyonu
             binding.questionImage.startAnimation(android.view.animation.AnimationUtils.loadAnimation(activity, R.anim.fade_in_modern))
         } else {
             binding.questionImage.visibility = View.GONE
@@ -94,12 +95,20 @@ class UIManager(
     private fun handleQuizAnswerVisuals(selectedIndex: Int, correctIndex: Int) {
         answerButtons.forEach { it.isEnabled = false }
 
-        // Seçilen butonun rengi
-        answerButtons.getOrNull(selectedIndex)?.backgroundTintList =
-            ColorStateList.valueOf(if (selectedIndex == correctIndex) Color.GREEN else Color.RED)
+        val isCorrect = selectedIndex == correctIndex
 
-        // Eğer yanlış seçtiyse doğruyu da yeşil yap
-        if (selectedIndex != correctIndex) {
+        // Seçilen butonun rengi 🌈
+        answerButtons.getOrNull(selectedIndex)?.backgroundTintList =
+            ColorStateList.valueOf(if (isCorrect) Color.GREEN else Color.RED)
+
+        if (isCorrect) {
+            // Doğruysa skor kartını parlat ✨💰
+            binding.statsCard.startAnimation(android.view.animation.AnimationUtils.loadAnimation(activity, R.anim.reward_reveal))
+        } else {
+            // Yanlışsa soruyu salla! ❌🧠
+            binding.questionCard.startAnimation(android.view.animation.AnimationUtils.loadAnimation(activity, R.anim.shake))
+            
+            // Doğru cevabı da yeşil yap ki öğrensin yeğenim
             answerButtons.getOrNull(correctIndex)?.backgroundTintList =
                 ColorStateList.valueOf(Color.GREEN)
         }
@@ -158,7 +167,35 @@ class UIManager(
         answerButtons.forEach { it.isEnabled = false }
     }
 
-    fun showLevelUpMessage(level: Int) {
-        Toast.makeText(activity, "Tebrikler! Seviye $level'e geçtiniz!", Toast.LENGTH_LONG).show()
+    fun showLevelUpRitual(
+        newLevel: Int,
+        reward: com.example.oyun.managers.MilestoneReward?,
+        onClaimed: () -> Unit
+    ) {
+        val dialogBinding = com.example.oyun.databinding.DialogLevelUpBinding.inflate(activity.layoutInflater)
+        val dialog = android.app.Dialog(activity, R.style.GlassDialogTheme)
+        dialog.setContentView(dialogBinding.root)
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+        dialog.setCancelable(false)
+
+        dialogBinding.tvNewLevel.text = "LEVEL $newLevel"
+        
+        if (reward != null) {
+            dialogBinding.tvRewardLabel.visibility = View.VISIBLE
+            dialogBinding.layoutRewards.visibility = View.VISIBLE
+            dialogBinding.tvCoinReward.text = "💰 ${reward.coins}"
+            dialogBinding.tvJokerReward.text = "🃏 +${reward.jokers}"
+        } else {
+            dialogBinding.tvRewardLabel.visibility = View.GONE
+            dialogBinding.layoutRewards.visibility = View.GONE
+        }
+
+        dialogBinding.btnClaim.setOnClickListener {
+            dialog.dismiss()
+            onClaimed()
+        }
+
+        dialog.show()
+        dialogBinding.root.startAnimation(android.view.animation.AnimationUtils.loadAnimation(activity, R.anim.reward_reveal))
     }
 }

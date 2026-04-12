@@ -58,6 +58,7 @@
         </activity>
 
         <activity android:name="com.example.oyun.ui.ProfileSelectionActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.example.oyun.ui.category.CategorySelectionActivity" android:exported="false" android:screenOrientation="portrait" />
 
         <activity android:name="com.example.oyun.ui.MainActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name="com.example.oyun.ui.GameActivity" android:exported="false" android:screenOrientation="portrait" />
@@ -74,6 +75,8 @@
         <activity android:name="com.example.oyun.ui.friends.FriendsActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name="com.example.oyun.ui.LuckyWheelActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name="com.example.oyun.ui.ShopActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.example.oyun.ui.LeaderboardActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.example.oyun.ui.StatsActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name="com.example.oyun.ui.PrivacyPolicyActivity" android:exported="false" android:screenOrientation="portrait" />
 
     </application>

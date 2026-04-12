@@ -27,6 +27,9 @@
     <string name="draw">Berabere! 🤝</string>
     <string name="game_over_title">Oyun Bitti</string>
     <string name="game_over_message_format">%1$s\n\n%2$s: %3$d\n%4$s: %5$d</string>
+    <string name="win_reward_msg">Tebrikler! %d Altın kazandın! 🥇💰</string>
+    <string name="draw_reward_msg">Berabere! %d Altın kazandın. 🥈💰</string>
+    <string name="loss_reward_msg">Teselli İkramiyesi: %d Altın! 🥉💰</string>
     <string name="return_menu">Menüye Dön</string>
     <string name="connection_lost">Bağlantı kesildi!</string>
     <string name="opponent_left">Rakip oyundan ayrıldı.</string>
@@ -42,7 +45,7 @@
     <string name="daily_tasks">Günlük Görevler</string>
     <string name="select_level">Seviye Seç</string>
     <string name="achievements">Başarımlar</string>
-    <string name="high_scores">Yüksek Skorlar</string>
+    <string name="high_scores">Liderlik Tablosu 🏆</string>
     <string name="settings_access_desc">Ayarlar</string>
     
     <!-- Settings Strings -->

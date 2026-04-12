@@ -93,6 +93,16 @@
                     android:textStyle="bold"
                     android:textColor="@color/text_primary_dark" />
 
+                <TextView
+                    android:id="@+id/player2Status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BİTİRDİ! ✅"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/neon_gold"
+                    android:visibility="gone" />
+
             </LinearLayout>
 
         </LinearLayout>
@@ -251,21 +261,53 @@
 
     </LinearLayout>
 
-    <!-- Room Code Text (Visible only in Private Rooms) -->
-    <TextView
-        android:id="@+id/roomCodeText"
+    <!-- Room Code Layout (Host only, while waiting) -->
+    <LinearLayout
+        android:id="@+id/roomCodeLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Oda Kodu: 123456"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="@color/neon_gold"
-        android:background="#80000000"
-        android:padding="8dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_glass_card"
+        android:padding="12dp"
         android:visibility="gone"
+        android:gravity="center_vertical"
         app:layout_constraintTop_toBottomOf="@id/playersCard"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/roomCodeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="123456"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/neon_gold"
+            android:letterSpacing="0.1" />
+
+        <View
+            android:layout_width="16dp"
+            android:layout_height="1dp" />
+
+        <ImageButton
+            android:id="@+id/btnCopyCode"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_edit"
+            app:tint="@color/neon_blue"
+            android:contentDescription="Kopyala" />
+
+        <ImageButton
+            android:id="@+id/btnShareCode"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_share"
+            app:tint="@color/neon_green"
+            android:contentDescription="Paylaş" />
+
+    </LinearLayout>
 
     <!-- Emoji FAB -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton

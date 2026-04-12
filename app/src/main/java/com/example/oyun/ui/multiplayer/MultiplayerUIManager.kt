@@ -1,14 +1,18 @@
 package com.example.oyun.ui.multiplayer
 
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.View
+import android.view.animation.AnimationUtils
 import androidx.core.content.ContextCompat
 import com.example.oyun.R
 import com.example.oyun.data.MultiplayerQuestion
 import com.example.oyun.databinding.ActivityMultiplayerGameBinding
 
 /**
- * Multiplayer UI güncellemelerini yöneten sınıf
+ * Multiplayer UI güncellemelerini yöneten sınıf.
+ * Gümüşhane Usulü: Hareketli, Şeffaf ve Premium! 🦾🎭🎬✨💎🍿
  */
 class MultiplayerUIManager(
     private val context: Context,
@@ -22,7 +26,12 @@ class MultiplayerUIManager(
     }
 
     fun displayQuestion(question: MultiplayerQuestion, questionIndex: Int) {
-        binding.questionText.text = "${questionIndex + 1}. ${question.questionText}"
+        // Yeni soruyu sahneye al 🦾🎬
+        val anim = AnimationUtils.loadAnimation(context, R.anim.slide_in_right)
+        binding.questionCard.startAnimation(anim)
+
+        binding.questionNumberText.text = "Soru ${questionIndex + 1}/10"
+        binding.questionText.text = question.questionText
         binding.answerButton1.text = question.options[0]
         binding.answerButton2.text = question.options[1]
         binding.answerButton3.text = question.options[2]
@@ -31,28 +40,52 @@ class MultiplayerUIManager(
         binding.timerText.visibility = View.VISIBLE
         setAnswerButtonsEnabled(true)
         resetButtonVisibility()
-        clearStatus()
+        resetButtonColors()
     }
 
-    fun showCorrectAnswer(score: Int) {
-        // binding.statusText.text = context.getString(R.string.status_correct, score)
-        // binding.statusText.setTextColor(
-        //     ContextCompat.getColor(context, android.R.color.holo_green_dark)
-        // )
+    fun showCorrectAnswer(selectedIndex: Int, score: Int) {
+        getButtonByIndex(selectedIndex)?.backgroundTintList = ColorStateList.valueOf(Color.GREEN)
+        
+        // Zafer efekti ✨💰
+        binding.playersCard.startAnimation(AnimationUtils.loadAnimation(context, R.anim.reward_reveal))
     }
 
-    fun showWrongAnswer() {
-        // binding.statusText.text = context.getString(R.string.status_wrong)
-        // binding.statusText.setTextColor(
-        //     ContextCompat.getColor(context, android.R.color.holo_red_dark)
-        // )
+    fun showWrongAnswer(selectedIndex: Int, correctIndex: Int) {
+        getButtonByIndex(selectedIndex)?.backgroundTintList = ColorStateList.valueOf(Color.RED)
+        getButtonByIndex(correctIndex)?.backgroundTintList = ColorStateList.valueOf(Color.GREEN)
+            
+        // Sarsıntı efekti ❌🧠
+        binding.questionCard.startAnimation(AnimationUtils.loadAnimation(context, R.anim.shake))
+    }
+
+    private fun getButtonByIndex(index: Int) = when(index) {
+        0 -> binding.answerButton1
+        1 -> binding.answerButton2
+        2 -> binding.answerButton3
+        3 -> binding.answerButton4
+        else -> null
+    }
+
+    private fun resetButtonColors() {
+        val defaultList = ColorStateList.valueOf(
+            ContextCompat.getColor(context, R.color.glass_white)
+        )
+        binding.answerButton1.backgroundTintList = defaultList
+        binding.answerButton2.backgroundTintList = defaultList
+        binding.answerButton3.backgroundTintList = defaultList
+        binding.answerButton4.backgroundTintList = defaultList
     }
 
     fun showGameFinished() {
+        // "Gümüşhane Esnafı gibi dükkânı toplama, rakibi bekle!" 🦾🍿
         binding.questionText.text = context.getString(R.string.all_questions_finished)
+        binding.questionNumberText.text = "TAMAMLANDI ✅"
+        
+        // Soru kartına bir parıltı verelim ki bittiği belli olsun ✨💎
+        binding.questionCard.startAnimation(AnimationUtils.loadAnimation(context, R.anim.reward_reveal))
+        
         hideAnswerButtons()
         binding.timerText.visibility = View.GONE
-        // binding.statusText.text = context.getString(R.string.status_waiting)
     }
 
     fun updatePlayerScores(
@@ -61,10 +94,18 @@ class MultiplayerUIManager(
         opponentName: String,
         opponentScore: Int
     ) {
-        // binding.myName.text = myName
-        // binding.myScoreText.text = myScore.toString()
-        // binding.opponentName.text = opponentName
-        // binding.opponentScoreText.text = opponentScore.toString()
+        binding.player1Name.text = myName
+        binding.player1Score.text = myScore.toString()
+        binding.player2Name.text = opponentName
+        binding.player2Score.text = opponentScore.toString()
+    }
+
+    fun showOpponentFinishedLabel() {
+        if (binding.player2Status.visibility != View.VISIBLE) {
+            binding.player2Status.visibility = View.VISIBLE
+            // Rakip bitirince bir parıltı verelim gaza gelsin oyuncu 🦾💎
+            binding.player2Status.startAnimation(AnimationUtils.loadAnimation(context, R.anim.reward_reveal))
+        }
     }
 
     fun setAnswerButtonsEnabled(enabled: Boolean) {
@@ -90,9 +131,5 @@ class MultiplayerUIManager(
         binding.answerButton2.visibility = View.VISIBLE
         binding.answerButton3.visibility = View.VISIBLE
         binding.answerButton4.visibility = View.VISIBLE
-    }
-
-    private fun clearStatus() {
-        // binding.statusText.text = ""
     }
 }

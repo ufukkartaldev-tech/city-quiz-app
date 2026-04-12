@@ -24,16 +24,16 @@ class GameOverActivity : AppCompatActivity() {
     lateinit var highScoreDao: HighScoreDao
 
     @Inject
-    lateinit var prefs: SharedPreferences
-
-    @Inject
-    lateinit var authRepository: AuthRepository
-
-    @Inject
     lateinit var firebaseSyncService: FirebaseSyncService
 
     @Inject
     lateinit var gambleManager: GambleManager
+
+    @Inject
+    lateinit var profileManager: com.example.oyun.ui.main.ProfileManager
+
+    @Inject
+    lateinit var achievementManager: com.example.oyun.managers.AchievementManager
 
     private var currentCoinsEarned = 0
     private var isGambled = false
@@ -48,6 +48,12 @@ class GameOverActivity : AppCompatActivity() {
         val correctAnswers = intent.getIntExtra("correct_answers", 0)
         val totalQuestions = intent.getIntExtra("total_questions", 0)
         val level = intent.getIntExtra("level", 1)
+        
+        // Stats güncelle 📈
+        profileManager.updateStats(totalQuestions, correctAnswers, score)
+        
+        // Başarımları kontrol et 🏆
+        achievementManager.updateGameStats()
         val gameWon = intent.getBooleanExtra("game_won", false)
         
         // Joker bilgilerini al
@@ -86,6 +92,12 @@ class GameOverActivity : AppCompatActivity() {
 
         currentCoinsEarned = coinsEarned
 
+        // Giriş Animasyonları 🦾🎭
+        val entryAnim = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up_bounce)
+        binding.scoreText.startAnimation(entryAnim)
+        binding.tvCoinsEarned.startAnimation(entryAnim)
+        binding.retryButton.startAnimation(entryAnim)
+
         binding.btnDoubleOrNothing.setOnClickListener {
             if (!isGambled && currentCoinsEarned > 0) {
                 isGambled = true
@@ -95,12 +107,14 @@ class GameOverActivity : AppCompatActivity() {
                 if (currentCoinsEarned > 0) {
                     binding.tvCoinsEarned.text = "+$currentCoinsEarned Altın (KATLANDI! 🔥)"
                     binding.tvCoinsEarned.setTextColor(android.graphics.Color.GREEN)
-                    // Prefs güncellemesi (farkı ekle)
+                    // Zafer Animasyonu! ✨💰
+                    binding.tvCoinsEarned.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.reward_reveal))
                     updateVaultCoins(currentCoinsEarned - oldEarnings)
                 } else {
                     binding.tvCoinsEarned.text = "0 Altın (Kaybettin! 💀)"
                     binding.tvCoinsEarned.setTextColor(android.graphics.Color.RED)
-                    // Prefs güncellemesi (kazanılanı geri al)
+                    // Hüsran Animasyonu! ❌🧠
+                    binding.tvCoinsEarned.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.shake))
                     updateVaultCoins(-oldEarnings)
                 }
                 binding.btnDoubleOrNothing.isEnabled = false
@@ -110,14 +124,15 @@ class GameOverActivity : AppCompatActivity() {
     }
 
     private fun updateVaultCoins(diff: Int) {
-        val activeUser = authRepository.getActiveUser()
-        val currentTotal = prefs.getInt("profile_${activeUser}_coins", 0)
-        prefs.edit().putInt("profile_${activeUser}_coins", currentTotal + diff).apply()
+        if (diff > 0) {
+            profileManager.addCoins(diff)
+        } else if (diff < 0) {
+            profileManager.spendCoins(-diff)
+        }
     }
 
-
     private fun saveHighScore(score: Int, correctAnswers: Int, totalQuestions: Int, level: Int) {
-        val activeUser = authRepository.getUserDisplayName()
+        val activeUser = profileManager.getActiveUserDisplayName()
         lifecycleScope.launch {
             try {
                 val highScore = HighScore(
@@ -136,50 +151,25 @@ class GameOverActivity : AppCompatActivity() {
                         firebaseSyncService.syncUnsyncedScores()
                     } catch (e: Exception) {
                         android.util.Log.e("GameOver", "Firebase sync failed", e)
-                        // Sessizce başarısız ol, offline mode devam eder
                     }
-                } else {
-                    android.util.Log.d("GameOver", "No internet connection, sync will happen later")
                 }
             } catch (e: Exception) {
                 android.util.Log.e("GameOver", "Error saving high score", e)
-                android.widget.Toast.makeText(
-                    this@GameOverActivity,
-                    "Skor kaydedilemedi",
-                    android.widget.Toast.LENGTH_SHORT
-                ).show()
+                android.widget.Toast.makeText(this@GameOverActivity, "Skor kaydedilemedi", android.widget.Toast.LENGTH_SHORT).show()
             }
         }
     }
     
-    
-    /**
-     * Oyun bittiğinde joker ve seviye bilgilerini kaydeder
-     * Oyun sonu olduğu için skor, can ve ilerleme sıfırlanır
-     */
     private fun saveGameProgress(level: Int, jokerFiftyFifty: Int, jokerSkip: Int, jokerGainLife: Int, coinsEarned: Int) {
-        val activeUser = authRepository.getUserDisplayName()
+        // Altınları ekle 💰
+        profileManager.addCoins(coinsEarned)
         
-        val currentCoins = prefs.getInt("profile_${activeUser}_coins", 0)
-
-        prefs.edit().apply {
-            // Skor ve can sıfırlanır ama ALTINLAR KALIR ve artar
-            putInt("profile_${activeUser}_score", 0)
-            putInt("profile_${activeUser}_lives", 3)
-            putInt("profile_${activeUser}_questions_answered", 0)
-            
-            // Kazanılan altınları ekle
-            putInt("profile_${activeUser}_coins", currentCoins + coinsEarned)
-            
-            // Seviye ilerlemesini kaydet
-            putInt("profile_${activeUser}_current_level", level)
-            
-            // Joker sayılarını kaydet (Oyun içinde tüketilenler hariç kalanlar)
-            putInt("profile_${activeUser}_joker_fiftyfifty_count", jokerFiftyFifty)
-            putInt("profile_${activeUser}_joker_skip_count", jokerSkip)
-            putInt("profile_${activeUser}_joker_gainlife_count", jokerGainLife)
-            
-            apply()
-        }
+        // Seviye ilerlemesini kaydet 📈
+        profileManager.updateCurrentLevel(level)
+        
+        // Kalan joker sayılarını senkronize et 🃏
+        profileManager.setJokerCount(JokerType.FIFTY_FIFTY, jokerFiftyFifty)
+        profileManager.setJokerCount(JokerType.SKIP, jokerSkip)
+        profileManager.setJokerCount(JokerType.GAIN_LIFE, jokerGainLife)
     }
 }

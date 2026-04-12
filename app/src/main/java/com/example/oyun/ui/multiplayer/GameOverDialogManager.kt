@@ -1,52 +1,83 @@
 package com.example.oyun.ui.multiplayer
 
 import android.content.Context
-import androidx.appcompat.app.AlertDialog
 import com.example.oyun.R
 import com.example.oyun.data.GameRoom
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
  * Multiplayer oyun sonu dialogunu yöneten sınıf
+ * Gümüşhane Dayı Usulü: Adil, Şeffaf ve Premium! 🦾🏆💰
  */
 class GameOverDialogManager(private val context: Context) {
 
     fun showGameOverDialog(
         room: GameRoom,
-        onReturnToMenu: () -> Unit
+        localUserId: String,
+        onReturnToMenu: (Int, String) -> Unit
     ) {
-        val winnerText = determineWinner(room)
-        val message = formatGameOverMessage(room, winnerText)
+        val result = determineResult(room, localUserId)
+        val scoreSummary = formatScoreSummary(room)
+        
+        val finalMessage = "${result.winnerText}\n\n$scoreSummary\n\n${result.rewardMessage}"
 
-        AlertDialog.Builder(context)
+        MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.game_over_title))
-            .setMessage(message)
+            .setMessage(finalMessage)
             .setPositiveButton(context.getString(R.string.return_menu)) { _, _ ->
-                onReturnToMenu()
+                onReturnToMenu(result.rewardAmount, result.resultType)
             }
             .setCancelable(false)
             .show()
     }
 
-    private fun determineWinner(room: GameRoom): String {
+    private data class ResultData(
+        val winnerText: String,
+        val rewardMessage: String,
+        val rewardAmount: Int,
+        val resultType: String
+    )
+
+    private fun determineResult(room: GameRoom, localUserId: String): ResultData {
+        val myScore = if (room.hostId == localUserId) room.hostScore else room.guestScore
+        val opponentScore = if (room.hostId == localUserId) room.guestScore else room.hostScore
+        
         return when {
-            room.hostScore > room.guestScore -> {
-                context.getString(R.string.winner_format, room.hostName)
+            myScore > opponentScore -> {
+                val name = if (room.hostId == localUserId) room.hostName else (room.guestName ?: "Misafir")
+                ResultData(
+                    winnerText = context.getString(R.string.winner_format, name),
+                    rewardMessage = context.getString(R.string.win_reward_msg, 100),
+                    rewardAmount = 100,
+                    resultType = "win"
+                )
             }
-            room.guestScore > room.hostScore -> {
-                context.getString(R.string.winner_format, room.guestName)
+            opponentScore > myScore -> {
+                val opponentName = if (room.hostId == localUserId) (room.guestName ?: "Rakip") else room.hostName
+                ResultData(
+                    winnerText = context.getString(R.string.winner_format, opponentName),
+                    rewardMessage = context.getString(R.string.loss_reward_msg, 20),
+                    rewardAmount = 20,
+                    resultType = "loss"
+                )
             }
             else -> {
-                context.getString(R.string.draw)
+                ResultData(
+                    winnerText = context.getString(R.string.draw),
+                    rewardMessage = context.getString(R.string.draw_reward_msg, 50),
+                    rewardAmount = 50,
+                    resultType = "draw"
+                )
             }
         }
     }
 
-    private fun formatGameOverMessage(room: GameRoom, winnerText: String): String {
+    private fun formatScoreSummary(room: GameRoom): String {
         return context.getString(
             R.string.game_over_message_format,
-            winnerText,
+            "", // Winner text is handled separately
             room.hostName, room.hostScore,
-            room.guestName, room.guestScore
-        )
+            room.guestName ?: "Misafir", room.guestScore
+        ).trim()
     }
 }

@@ -53,8 +53,17 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAdManager(@ApplicationContext context: Context): AdManager {
-        return AdManager(context)
+    fun provideMusicManager(@ApplicationContext context: Context): com.example.oyun.managers.MusicManager {
+        return com.example.oyun.managers.MusicManager(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAdManager(
+        @ApplicationContext context: Context,
+        profileManagerProvider: javax.inject.Provider<com.example.oyun.ui.main.ProfileManager>
+    ): AdManager {
+        return AdManager(context, profileManagerProvider)
     }
 
     @Provides
@@ -173,5 +182,24 @@ object AppModule {
     @Singleton
     fun provideComboManager(): com.example.oyun.managers.ComboManager {
         return com.example.oyun.managers.ComboManager()
+    }
+
+    @Provides
+    @Singleton
+    fun provideProfileManager(
+        prefs: SharedPreferences,
+        authRepository: AuthRepository,
+        questionManager: com.example.oyun.data.QuestionManager,
+        syncManager: com.example.oyun.managers.HighScoreSyncManager
+    ): com.example.oyun.ui.main.ProfileManager {
+        return com.example.oyun.ui.main.ProfileManager(prefs, authRepository, questionManager, syncManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideShopManager(
+        profileManager: com.example.oyun.ui.main.ProfileManager
+    ): com.example.oyun.managers.ShopManager {
+        return com.example.oyun.managers.ShopManager(profileManager)
     }
 }

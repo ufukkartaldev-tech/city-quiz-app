@@ -8,12 +8,15 @@ import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.example.oyun.ui.main.ProfileManager
 import javax.inject.Inject
+import javax.inject.Provider
 import javax.inject.Singleton
 
 @Singleton
 class AdManager @Inject constructor(
-    private val context: Context
+    private val context: Context,
+    private val profileManager: Provider<ProfileManager>
 ) {
 
     companion object {
@@ -55,13 +58,18 @@ class AdManager @Inject constructor(
 
     // ==================== BANNER REKLAM ====================
 
-    fun createBannerAdView(): AdView {
+    fun createBannerAdView(): AdView? {
+        if (profileManager.get().isAdsRemoved()) {
+            Log.d("AdManager", "Ads removed for premium user, skipping banner")
+            return null
+        }
+        
         bannerAdView = AdView(context).apply {
             setAdSize(AdSize.BANNER)
             adUnitId = BANNER_AD_UNIT_ID
             loadAd(AdRequest.Builder().build())
         }
-        return bannerAdView!!
+        return bannerAdView
     }
 
     fun destroyBannerAd() {
@@ -88,6 +96,12 @@ class AdManager @Inject constructor(
     }
 
     fun showInterstitialAd(activity: Activity, onAdClosed: () -> Unit = {}) {
+        if (profileManager.get().isAdsRemoved()) {
+            Log.d("AdManager", "Ads removed for premium user, skipping interstitial")
+            onAdClosed()
+            return
+        }
+        
         if (interstitialAd != null) {
             interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {

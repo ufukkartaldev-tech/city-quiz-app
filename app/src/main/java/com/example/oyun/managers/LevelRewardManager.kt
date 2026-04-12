@@ -1,6 +1,9 @@
 package com.example.oyun.managers
 
 import android.content.SharedPreferences
+import com.example.oyun.data.remote.AuthRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 
 data class MilestoneReward(
     val coins: Int,
@@ -8,10 +11,12 @@ data class MilestoneReward(
     val message: String
 )
 
-class LevelRewardManager(
+@Singleton
+class LevelRewardManager @Inject constructor(
     private val prefs: SharedPreferences,
-    private val activeUser: String
+    private val authRepository: AuthRepository
 ) {
+    private val activeUser: String get() = authRepository.getActiveUser()
 
     /**
      * Seviyenin bir ödül kilometre taşı olup olmadığını ve 

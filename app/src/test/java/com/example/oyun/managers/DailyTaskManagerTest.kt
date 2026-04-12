@@ -2,7 +2,11 @@ package com.example.oyun.managers
 
 import android.content.Context
 import androidx.test.core.`app`.ApplicationProvider
+import com.example.oyun.data.QuestionManager
+import com.example.oyun.data.remote.AuthRepository
 import com.example.oyun.ui.main.ProfileManager
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
@@ -15,6 +19,7 @@ import org.robolectric.annotation.Config
 class DailyTaskManagerTest {
 
     private lateinit var dailyTaskManager: DailyTaskManager
+    private lateinit var profileManager: ProfileManager
     private lateinit var realPrefs: android.content.SharedPreferences
     private lateinit var context: Context
     private val testUser = "GümüşhaneExplorer"
@@ -28,7 +33,29 @@ class DailyTaskManagerTest {
             .putLong(DailyTaskManager.LAST_RESET_DATE_KEY, System.currentTimeMillis() / (1000 * 60 * 60 * 24))
             .commit()
 
-        dailyTaskManager = DailyTaskManager(context, realPrefs)
+        // ProfileManager setup
+        val mockAuthRepo = mockk<AuthRepository>()
+        val mockQuestionManager = mockk<QuestionManager>()
+        val mockSyncManager = mockk<HighScoreSyncManager>(relaxed = true)
+        
+        every { mockAuthRepo.getUserDisplayName() } returns testUser
+        
+        profileManager = ProfileManager(realPrefs, mockAuthRepo, mockQuestionManager, mockSyncManager)
+        dailyTaskManager = DailyTaskManager(context, realPrefs, profileManager)
+    }
+
+    @Test
+    fun `onStreak should increment Seri Katili task if streak is 3 or more`() {
+        // Given: Task 4 is "Seri Katili" (3 streak)
+        val taskId = 4
+        val key = DailyTaskManager.keyProgress(testUser, taskId)
+        realPrefs.edit().putInt(key, 0).commit()
+
+        // When
+        dailyTaskManager.onStreak(3)
+
+        // Then
+        assertEquals(1, realPrefs.getInt(key, -1))
     }
 
     @Test
@@ -46,7 +73,7 @@ class DailyTaskManagerTest {
     }
 
     @Test
-    fun `completing task should trigger reward persistence for all jokers`() {
+    fun `completing task should trigger reward persistence via profileManager`() {
         // Given: Task 1 needs 1 game. It is at 0/1.
         val taskId = 1
         val progressKey = DailyTaskManager.keyProgress(testUser, taskId)
@@ -83,7 +110,8 @@ class DailyTaskManagerTest {
             .commit()
 
         // When: Manager initialized (init calls checkDailyReset)
-        val manager = DailyTaskManager(context, realPrefs)
+        // Note: activeUser in DailyTaskManager is cached, but for this test we'll assume it re-reads
+        val manager = DailyTaskManager(context, realPrefs, profileManager)
 
         // Then
         assertEquals(0, realPrefs.getInt(DailyTaskManager.keyProgress(testUser, 1), -1))

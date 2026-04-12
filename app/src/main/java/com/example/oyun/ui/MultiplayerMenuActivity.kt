@@ -31,6 +31,26 @@ class MultiplayerMenuActivity : AppCompatActivity() {
         setupToolbar()
         setupButtons()
         setupRecyclerView()
+        playEntryAnimations()
+    }
+
+    private fun playEntryAnimations() {
+        // Gümüşhane Esnafı gibi karşılama 🦾🎭
+        val anim = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up_bounce)
+        
+        val views = listOf(
+            binding.createRoomButton,
+            binding.joinRoomButton,
+            binding.roomsRecyclerView
+        )
+        
+        views.forEachIndexed { index, view ->
+            view.visibility = android.view.View.INVISIBLE
+            view.postDelayed({
+                view.visibility = android.view.View.VISIBLE
+                view.startAnimation(anim)
+            }, index * 100L)
+        }
     }
 
     private fun setupToolbar() {

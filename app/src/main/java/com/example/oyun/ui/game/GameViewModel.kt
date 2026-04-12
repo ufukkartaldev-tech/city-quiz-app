@@ -7,6 +7,9 @@ import com.example.oyun.data.QuestionRepository
 import com.example.oyun.managers.AchievementManager
 import com.example.oyun.managers.DailyTaskManager
 import com.example.oyun.managers.SoundManager
+import com.example.oyun.managers.ComboManager
+import com.example.oyun.ui.main.ProfileManager
+import com.example.oyun.ui.main.JokerType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,23 +17,19 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
-// --- EKranın Bütün Durumunu Tutan Veri Paketi ---
-// Bu, "Single Source of Truth" prensibidir. Orkestranın tek bir notası vardır.
 data class GameUiState(
     val currentQuestion: Question? = null,
     val score: Int = 0,
     val lives: Int = 5,
     val currentLevel: Int = 1,
     val questionsAnsweredInLevel: Int = 0,
-    val totalQuestionsAnsweredGame: Int = 0, // Oyun boyunca cevaplanan toplam soru sayısı
+    val totalQuestionsAnsweredGame: Int = 0,
     val jokerInventory: JokerInventory = JokerInventory(0, 0, 0),
     val isLoading: Boolean = true,
-    val isAnswered: Boolean = false // Kullanıcının cevap verip vermediğini tutar
+    val isAnswered: Boolean = false
 )
 
-// --- Joker Envanteri için Veri Paketi ---
 data class JokerInventory(val fiftyFifty: Int, val skip: Int, val gainLife: Int)
-
 
 @HiltViewModel
 class GameViewModel @Inject constructor(
@@ -39,10 +38,10 @@ class GameViewModel @Inject constructor(
     private val dailyTaskManager: DailyTaskManager,
     private val soundManager: SoundManager,
     private val comboManager: ComboManager, 
+    private val profileManager: ProfileManager,
     private val prefs: SharedPreferences
 ) : ViewModel() {
 
-    // --- DURUM VE OLAY YAYINCILARI ---
     private val _uiState = MutableStateFlow(GameUiState())
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
@@ -52,35 +51,26 @@ class GameViewModel @Inject constructor(
     private val _levelUpEvent = MutableStateFlow<Event<Int>?>(null)
     val levelUpEvent: StateFlow<Event<Int>?> = _levelUpEvent.asStateFlow()
 
-    // --- DAHİLİ DURUM DEĞİŞKENLERİ ---
     private var correctAnswerStreak = 0
     private var usedJokersInThisLevel = false
     private val questionsPerLevel = 10
     private val maxLives = 5
-    private lateinit var activeUser: String
+    private var activeUser: String = "Misafir"
+    private var currentCategory: String? = null
 
-    // --- OYUN MANTIĞI ---
-
-    /**
-     * Oyunu başlatır veya devam ettirir
-     */
-    fun startGame(startLevel: Int, isNewGame: Boolean = true) {
-        activeUser = prefs.getString("last_active_user", "Misafir") ?: "Misafir"
+    fun startGame(startLevel: Int, isNewGame: Boolean = true, category: String? = null) {
+        activeUser = profileManager.getActiveUserDisplayName()
+        currentCategory = category
         
-        // Joker sayılarını yükle
-        val initialJokers = JokerInventory(
-            prefs.getInt("profile_${activeUser}_joker_fiftyfifty_count", 0),
-            prefs.getInt("profile_${activeUser}_joker_skip_count", 0),
-            prefs.getInt("profile_${activeUser}_joker_gainlife_count", 0)
-        )
+        val counts = profileManager.getJokerCounts()
+        val initialJokers = JokerInventory(counts.fiftyFifty, counts.skip, counts.gainLife)
         
-        // Yeni oyun mu yoksa devam mı?
-        val initialScore = if (isNewGame) 0 else prefs.getInt("profile_${activeUser}_score", 0)
-        val initialLives = if (isNewGame) 5 else prefs.getInt("profile_${activeUser}_lives", 5)
-        val initialQuestionsAnswered = if (isNewGame) 0 else prefs.getInt("profile_${activeUser}_questions_answered", 0)
-        val initialTotalQuestionsAnsweredGame = if (isNewGame) 0 else prefs.getInt("profile_${activeUser}_total_questions_answered_game", 0)
+        val initialScore = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyScore(activeUser), 0)
+        val initialLives = if (isNewGame) 5 else prefs.getInt(ProfileManager.keyLives(activeUser), 5)
+        val initialQuestionsAnswered = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyQuestionsAnswered(activeUser), 0)
+        val initialTotalQuestionsAnsweredGame = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyTotalQuestionsAnswered(activeUser), 0)
         
-        repository.loadQuestionsForLevel(startLevel)
+        repository.loadQuestionsForLevel(startLevel, category)
         correctAnswerStreak = 0
         usedJokersInThisLevel = false
 
@@ -97,7 +87,7 @@ class GameViewModel @Inject constructor(
         }
         
         if (isNewGame) {
-            prefs.edit().putInt("profile_${activeUser}_current_level", startLevel).apply()
+            prefs.edit().putInt(ProfileManager.keyLevel(activeUser), startLevel).apply()
             saveGameState()
         }
         
@@ -109,19 +99,15 @@ class GameViewModel @Inject constructor(
         if (nextQuestion != null) {
             _uiState.update { it.copy(currentQuestion = nextQuestion, isAnswered = false) }
         } else {
-            // Sorular bitti.
-            // Eğer canımız varsa (veya oyun devam ediyorsa), sonraki seviyeye geçmeyi dene.
             if (_uiState.value.lives > 0) {
                 val nextLevel = _uiState.value.currentLevel + 1
-                if (repository.hasQuestionsForLevel(nextLevel)) {
+                if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
                     performLevelUp(nextLevel)
                 } else {
-                    // Oyun Bitti (Tüm seviyeler tamamlandı)
                     soundManager.playGameOver()
                     _gameOverEvent.value = Event(Unit)
                 }
             } else {
-                // Can kalmadı, Oyun Bitti.
                 soundManager.playGameOver()
                 _gameOverEvent.value = Event(Unit)
             }
@@ -130,7 +116,6 @@ class GameViewModel @Inject constructor(
 
     fun handleAnswer(isCorrect: Boolean, timeSpentSec: Int = 10) {
         if (_uiState.value.isAnswered) return
-
         _uiState.update { it.copy(isAnswered = true) }
 
         var newScore = _uiState.value.score
@@ -139,18 +124,15 @@ class GameViewModel @Inject constructor(
         var newTotalQuestionsAnsweredGame = _uiState.value.totalQuestionsAnsweredGame + 1
 
         if (isCorrect) {
-            soundManager.playCorrectAnswer() // ✅ SES
+            soundManager.playCorrectAnswer()
             correctAnswerStreak++
-            
-            // YENİ: Kombo ve Hız Bonusu Hesaplaması
             val addedScore = comboManager.calculateScore(10, correctAnswerStreak, timeSpentSec)
             newScore += addedScore
-            
             newQuestionsAnswered++
             achievementManager.checkStreakAchievement(correctAnswerStreak)
             dailyTaskManager.onCorrectAnswer()
         } else {
-            soundManager.playWrongAnswer() // ❌ SES
+            soundManager.playWrongAnswer()
             newLives -= 1
             correctAnswerStreak = 0
         }
@@ -167,7 +149,7 @@ class GameViewModel @Inject constructor(
         saveGameState()
 
         if (newLives <= 0) {
-            soundManager.playGameOver() // 💀 SES
+            soundManager.playGameOver()
             _gameOverEvent.value = Event(Unit)
         } else {
             checkLevelUp()
@@ -177,21 +159,20 @@ class GameViewModel @Inject constructor(
     private fun checkLevelUp() {
         if (_uiState.value.questionsAnsweredInLevel >= questionsPerLevel) {
             val nextLevel = _uiState.value.currentLevel + 1
-            if (repository.hasQuestionsForLevel(nextLevel)) {
+            if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
                 performLevelUp(nextLevel)
             } else {
-                soundManager.playGameOver() // 🏁 SES (Oyun tamamen bitti)
+                soundManager.playGameOver()
                 _gameOverEvent.value = Event(Unit)
             }
         }
     }
 
     private fun performLevelUp(newLevel: Int) {
-        soundManager.playLevelUp() // 🆙 SES
-        
+        soundManager.playLevelUp()
         achievementManager.checkLevelCompletedNoJokers(!usedJokersInThisLevel)
         achievementManager.checkFirstLevel()
-        repository.loadQuestionsForLevel(newLevel)
+        repository.loadQuestionsForLevel(newLevel, currentCategory)
         usedJokersInThisLevel = false
 
         _uiState.update {
@@ -201,26 +182,24 @@ class GameViewModel @Inject constructor(
             )
         }
         
-        prefs.edit().putInt("profile_${activeUser}_current_level", newLevel).apply()
+        prefs.edit().putInt(ProfileManager.keyLevel(activeUser), newLevel).apply()
         saveGameState()
-        
         _levelUpEvent.value = Event(newLevel)
     }
 
     fun useFiftyFiftyJoker() {
-        val currentJokers = _uiState.value.jokerInventory
-        if (currentJokers.fiftyFifty > 0) {
-            soundManager.playJokerUse() // 🃏 SES
+        if (profileManager.useJoker(JokerType.FIFTY_FIFTY)) {
+            soundManager.playJokerUse()
+            val currentJokers = _uiState.value.jokerInventory
             _uiState.update { it.copy(jokerInventory = currentJokers.copy(fiftyFifty = currentJokers.fiftyFifty - 1)) }
             usedJokersInThisLevel = true
-            saveJokerCounts()
         }
     }
 
     fun useSkipJoker() {
-        val currentJokers = _uiState.value.jokerInventory
-        if (currentJokers.skip > 0) {
-            soundManager.playJokerUse() // 🃏 SES
+        if (profileManager.useJoker(JokerType.SKIP)) {
+            soundManager.playJokerUse()
+            val currentJokers = _uiState.value.jokerInventory
             _uiState.update {
                 it.copy(
                     jokerInventory = currentJokers.copy(skip = currentJokers.skip - 1),
@@ -229,57 +208,31 @@ class GameViewModel @Inject constructor(
                 )
             }
             usedJokersInThisLevel = true
-            saveJokerCounts()
-            saveGameState()
             checkLevelUp()
         }
     }
 
     fun useGainLifeJoker() {
-        val currentJokers = _uiState.value.jokerInventory
-        if (currentJokers.gainLife > 0) {
-            soundManager.playJokerUse() // 🃏 SES
+        if (profileManager.useJoker(JokerType.GAIN_LIFE)) {
+            soundManager.playJokerUse()
+            val currentJokers = _uiState.value.jokerInventory
             _uiState.update { it.copy(jokerInventory = currentJokers.copy(gainLife = currentJokers.gainLife - 1)) }
             usedJokersInThisLevel = true
-            saveJokerCounts()
         }
     }
 
     fun returnGainLifeJoker() {
-        // İade durumunda ses çalmaya gerek yok
-        val currentJokers = _uiState.value.jokerInventory
-        _uiState.update { it.copy(jokerInventory = currentJokers.copy(gainLife = currentJokers.gainLife + 1)) }
-        saveJokerCounts()
+        profileManager.addJoker(JokerType.GAIN_LIFE, 1)
+        _uiState.update { it.copy(jokerInventory = it.jokerInventory.copy(gainLife = it.jokerInventory.gainLife + 1)) }
     }
 
-    fun addLife() {
-        soundManager.playLevelUp() // Can kazanma sesi olarak level up sesi kullanılabilir veya ayrı ses
-        _uiState.update { it.copy(lives = (it.lives + 1).coerceAtMost(maxLives)) }
-        saveGameState()
-    }
-    
-    // ... rest of the file ...
-    // Note: private methods saveJokerCounts and saveGameState are below, they are good.
-    // I am including them in replacement content to be safe or rely on StartLine/EndLine logic.
-    // I will use StartLine/EndLine to replace standard methods.
-    
-    private fun saveJokerCounts() {
-        val jokers = _uiState.value.jokerInventory
-        prefs.edit().apply {
-            putInt("profile_${activeUser}_joker_fiftyfifty_count", jokers.fiftyFifty)
-            putInt("profile_${activeUser}_joker_skip_count", jokers.skip)
-            putInt("profile_${activeUser}_joker_gainlife_count", jokers.gainLife)
-            apply()
-        }
-    }
-    
     private fun saveGameState() {
         val state = _uiState.value
         prefs.edit().apply {
-            putInt("profile_${activeUser}_score", state.score)
-            putInt("profile_${activeUser}_lives", state.lives)
-            putInt("profile_${activeUser}_questions_answered", state.questionsAnsweredInLevel)
-            putInt("profile_${activeUser}_total_questions_answered_game", state.totalQuestionsAnsweredGame)
+            putInt(ProfileManager.keyScore(activeUser), state.score)
+            putInt(ProfileManager.keyLives(activeUser), state.lives)
+            putInt(ProfileManager.keyQuestionsAnswered(activeUser), state.questionsAnsweredInLevel)
+            putInt(ProfileManager.keyTotalQuestionsAnswered(activeUser), state.totalQuestionsAnsweredGame)
             apply()
         }
     }

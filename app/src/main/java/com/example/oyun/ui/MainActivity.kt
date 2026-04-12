@@ -32,6 +32,8 @@ class MainActivity : AppCompatActivity() {
     lateinit var authRepository: AuthRepository
     @Inject
     lateinit var adManager: AdManager
+    @Inject
+    lateinit var musicManager: com.example.oyun.managers.MusicManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Dark mode ve dil ayarlarını yükle
@@ -93,14 +95,46 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        musicManager.playMenuMusic()
         updateWelcomeMessage()
         setupContinueButton()  // Devam Et butonu durumunu güncelle
+    }
+
+    override fun onPause() {
+        super.onPause()
+        musicManager.pauseMusic()
     }
 
     private fun setupUI() {
         updateWelcomeMessage()
         setupNavigationButtons()
+        playEntryAnimations()
         Log.d(TAG, "Uygulama başlatıldı.")
+    }
+
+    private fun playEntryAnimations() {
+        // Ana menü kartlarını sırayla sahneye alıyoruz 🎭🎬
+        val anim = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up_bounce)
+        
+        val cards = listOf(
+            binding.profileStatsContainer,
+            binding.startButton,
+            binding.continueButton,
+            binding.shopCard,
+            binding.levelSelectCard,
+            binding.highScoresCard,
+            binding.jokerModeCard,
+            binding.multiplayerButton,
+            binding.luckyWheelCard
+        )
+        
+        cards.forEachIndexed { index, view ->
+            view.visibility = android.view.View.INVISIBLE
+            view.postDelayed({
+                view.visibility = android.view.View.VISIBLE
+                view.startAnimation(anim)
+            }, index * 100L)
+        }
     }
 
     private fun updateWelcomeMessage() {
@@ -116,7 +150,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupNavigationButtons() {
         // Yeni Oyun butonu
         binding.startButton.setSafeOnClickListener {
-            navigateToGame(level = 1, isNewGame = true)
+            startActivity(Intent(this, com.example.oyun.ui.category.CategorySelectionActivity::class.java))
         }
 
         // Devam Et butonu - Kayıtlı oyun kontrolü
@@ -132,7 +166,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.highScoresCard.setSafeOnClickListener {
-            startActivity(Intent(this, HighScoreActivity::class.java))
+            startActivity(Intent(this, LeaderboardActivity::class.java))
         }
 
         binding.settingsButtonAnchor.setSafeOnClickListener {
@@ -169,6 +203,10 @@ class MainActivity : AppCompatActivity() {
 
         binding.shopCard.setSafeOnClickListener {
             startActivity(Intent(this, ShopActivity::class.java))
+        }
+
+        binding.profileStatsContainer.setSafeOnClickListener {
+            startActivity(Intent(this, StatsActivity::class.java))
         }
     }
     

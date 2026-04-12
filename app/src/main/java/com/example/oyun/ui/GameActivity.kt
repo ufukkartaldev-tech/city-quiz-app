@@ -36,7 +36,11 @@ class GameActivity : AppCompatActivity() {
     @Inject
     lateinit var prefs: SharedPreferences
     @Inject
-    lateinit var questionManager: QuestionManager
+    lateinit var questionManager: com.example.oyun.data.QuestionManager
+    @Inject
+    lateinit var levelRewardManager: com.example.oyun.managers.LevelRewardManager
+    @Inject
+    lateinit var profileManager: com.example.oyun.ui.main.ProfileManager
 
     private val gameViewModel: GameViewModel by viewModels()
 
@@ -52,7 +56,8 @@ class GameActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             val startLevel = intent.getIntExtra("LEVEL", 1)
             val isNewGame = intent.getBooleanExtra("IS_NEW_GAME", true)
-            gameViewModel.startGame(startLevel, isNewGame)
+            val category = intent.getStringExtra("CATEGORY")
+            gameViewModel.startGame(startLevel, isNewGame, category)
         }
     }
 
@@ -132,10 +137,24 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun handleLevelUp(newLevel: Int) {
-        uiManager.showLevelUpMessage(newLevel)
-        lifecycleScope.launch {
-            delay(LEVEL_UP_DELAY)
-            gameViewModel.loadNextQuestion()
+        val reward = levelRewardManager.getRewardDetails(newLevel)
+        
+        uiManager.showLevelUpRitual(newLevel, reward) {
+            // Ödül alındıktan sonra yapılacaklar
+            reward?.let {
+                profileManager.addCoins(it.coins)
+                // Seviyeye göre farklı jokerler verelim abisi
+                when {
+                    newLevel % 10 == 0 -> profileManager.addJokerRewards(1, 1, 1)
+                    newLevel % 5 == 0 -> profileManager.addJokerRewards(1, 0, 0)
+                }
+                levelRewardManager.claimReward(newLevel)
+            }
+            
+            lifecycleScope.launch {
+                delay(500)
+                gameViewModel.loadNextQuestion()
+            }
         }
     }
 

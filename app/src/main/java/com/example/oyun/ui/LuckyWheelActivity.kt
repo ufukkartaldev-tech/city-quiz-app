@@ -52,6 +52,7 @@ class LuckyWheelActivity : AppCompatActivity() {
 
         setupUI()
         checkSpinAvailability()
+        playEntryAnimations()
     }
 
     private fun setupUI() {
@@ -64,17 +65,24 @@ class LuckyWheelActivity : AppCompatActivity() {
         }
     }
 
-    private fun checkSpinAvailability() {
-        val prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE)
-        val activeUser = authRepository.getActiveUser()
-        val lastSpinTime = prefs.getLong("profile_${activeUser}_last_spin_time", 0)
+    private fun playEntryAnimations() {
+        // Gümüşhane Usulü: Elemanlar sahneye süzülerek gelsin 🎭🎬
+        val anim = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up_bounce)
         
+        binding.tvDescription.startAnimation(anim)
+        binding.wheelMainContainer.startAnimation(anim)
+        binding.btnSpin.startAnimation(anim)
+    }
+
+    private fun checkSpinAvailability() {
+        val activeUser = authRepository.getActiveUser()
+        val lastSpinTime = getSharedPreferences("quiz_prefs", MODE_PRIVATE).getLong("profile_${activeUser}_last_spin_time", 0)
         val currentTime = System.currentTimeMillis()
         
-        if (LuckyWheelUtils.isSpinAvailable(lastSpinTime, currentTime)) {
+        if (com.example.oyun.utils.LuckyWheelUtils.isSpinAvailable(lastSpinTime, currentTime)) {
             enableSpinButton()
         } else {
-            val remainingMs = LuckyWheelUtils.getRemainingTimeMs(lastSpinTime, currentTime)
+            val remainingMs = com.example.oyun.utils.LuckyWheelUtils.getRemainingTimeMs(lastSpinTime, currentTime)
             disableSpinButton(remainingMs)
         }
     }
@@ -82,12 +90,14 @@ class LuckyWheelActivity : AppCompatActivity() {
     private fun enableSpinButton() {
         binding.btnSpin.isEnabled = true
         binding.btnSpin.alpha = 1.0f
+        binding.btnSpin.text = "Çarkı Çevir 🎡"
         binding.tvRemainingTime.visibility = android.view.View.GONE
     }
 
     private fun disableSpinButton(remainingMs: Long) {
         binding.btnSpin.isEnabled = false
         binding.btnSpin.alpha = 0.5f
+        binding.btnSpin.text = "Hakkın Dolmadı ⏳"
         binding.tvRemainingTime.visibility = android.view.View.VISIBLE
         
         startTimer(remainingMs)
@@ -103,13 +113,14 @@ class LuckyWheelActivity : AppCompatActivity() {
                 
                 binding.tvRemainingTime.text = String.format(
                     Locale.getDefault(),
-                    "Sonraki çevirme hakkı: %02d:%02d:%02d",
+                    "Hakkın doldu abisi! Bekle: %02d:%02d:%02d",
                     hours, minutes, seconds
                 )
             }
 
             override fun onFinish() {
                 enableSpinButton()
+                binding.btnSpin.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this@LuckyWheelActivity, R.anim.reward_reveal))
             }
         }.start()
     }
@@ -118,75 +129,59 @@ class LuckyWheelActivity : AppCompatActivity() {
         isSpinning = true
         binding.btnSpin.isEnabled = false
         binding.btnSpin.alpha = 0.5f
+        binding.prizeCard.visibility = android.view.View.INVISIBLE
 
-        val randomRotations = (5..10).random()
-        val targetIndex = prizes.indices.random()
-        
+        val randomRotations = (10..15).random()
+        val targetIndex = (0 until prizes.size).random()
         val degreesPerItem = 360f / prizes.size
-        // We will rotate the wheelView visually, but we will also quickly change the tvPrizeDisplay text
+        // Saat yönünde (clockwise) dönüş için derece hesapla
         val targetDegree = (randomRotations * 360f) + (targetIndex * degreesPerItem)
 
-        binding.wheelView.animate()
+        binding.wheelContainer.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.shake))
+
+        binding.wheelRotatingContent.animate()
             .rotationBy(targetDegree)
-            .setDuration(3000)
+            .setDuration(5000)
             .setInterpolator(DecelerateInterpolator())
-            .withStartAction {
-                // Change texts quickly during spin to simulate changing values
-                var tickCount = 0
-                val handler = android.os.Handler(android.os.Looper.getMainLooper())
-                val runnable = object : Runnable {
-                    override fun run() {
-                        if (isSpinning) {
-                            binding.tvPrizeDisplay.text = prizes[tickCount % prizes.size].emoji
-                            tickCount++
-                            handler.postDelayed(this, 100)
-                        }
-                    }
-                }
-                handler.post(runnable)
-            }
             .withEndAction {
                 isSpinning = false
                 val winningPrize = prizes[targetIndex]
-                binding.tvPrizeDisplay.text = winningPrize.emoji
-                
-                showPrizeDialog(winningPrize)
+                showPrizeResult(winningPrize)
                 saveSpinTime()
             }
             .start()
     }
 
-    private fun showPrizeDialog(prize: Prize) {
-        Toast.makeText(this, "Kazanılan: ${prize.name}", Toast.LENGTH_LONG).show()
+    private fun showPrizeResult(prize: Prize) {
+        // Prize Card animasyonla gelsin
+        binding.tvPrizeIcon.text = prize.emoji
+        binding.tvPrizeText.text = prize.name
         
-        val activeUser = authRepository.getActiveUser()
-        val prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE)
+        binding.prizeCard.visibility = android.view.View.VISIBLE
+        binding.prizeCard.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.reward_reveal))
         
+        // Konfeti fırlat 🎊
+        binding.lottieConfetti.visibility = android.view.View.VISIBLE
+        binding.lottieConfetti.playAnimation()
+
+        // Ödülü ekle
         when (prize.type) {
-            PrizeType.COIN -> {
-                profileManager.addCoins(prize.amount)
-            }
-            PrizeType.JOKER_FIFTY -> {
-                profileManager.addJokerRewards(prize.amount, 0, 0)
-            }
-            PrizeType.JOKER_SKIP -> {
-                profileManager.addJokerRewards(0, prize.amount, 0)
-            }
-            PrizeType.JOKER_LIFE -> {
-                profileManager.addJokerRewards(0, 0, prize.amount)
-            }
-            else -> {
-                // Do nothing
-            }
+            PrizeType.COIN -> profileManager.addCoins(prize.amount)
+            PrizeType.JOKER_FIFTY -> profileManager.addJokerRewards(prize.amount, 0, 0)
+            PrizeType.JOKER_SKIP -> profileManager.addJokerRewards(0, prize.amount, 0)
+            PrizeType.JOKER_LIFE -> profileManager.addJokerRewards(0, 0, prize.amount)
+            else -> {}
         }
+        
+        Toast.makeText(this, "Bereketli olsun! ✅", Toast.LENGTH_SHORT).show()
     }
 
     private fun saveSpinTime() {
-        val prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE)
         val activeUser = authRepository.getActiveUser()
-        prefs.edit().putLong("profile_${activeUser}_last_spin_time", System.currentTimeMillis()).apply()
+        getSharedPreferences("quiz_prefs", MODE_PRIVATE).edit()
+            .putLong("profile_${activeUser}_last_spin_time", System.currentTimeMillis())
+            .apply()
         
-        // Immediately start the 24 hour timer
         disableSpinButton(24 * 60 * 60 * 1000L)
     }
 

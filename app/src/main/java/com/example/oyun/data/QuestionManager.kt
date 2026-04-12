@@ -15,7 +15,7 @@ class QuestionManager @Inject constructor(
     private val gson: Gson // ⬅️ Gson'u Hilt ile Enjekte Etmek daha iyi
 ) {
     // Soru verilerini tutan haritalar ve listeler
-    private lateinit var questionsByLevel: Map<Int, List<Question>>
+    private lateinit var questionsByCategoryAndLevel: Map<String, Map<Int, List<Question>>>
     private lateinit var allJokerQuestions: List<JokerQuestion>
 
     init {
@@ -36,18 +36,28 @@ class QuestionManager @Inject constructor(
                     val listType = object : TypeToken<List<LevelQuestions>>() {}.type
                     val loadedLevels: List<LevelQuestions> = gson.fromJson(reader, listType)
 
-                    // Soruları seviye anahtarıyla eşleştirip Map'e atıyoruz.
-                    questionsByLevel = loadedLevels.associate { levelData ->
-                        levelData.level to levelData.questions.map { it.toQuestion(context) }
+                    // Soruları Kategori -> Seviye -> Liste şeklinde gruplayalım
+                    val mutableMap = mutableMapOf<String, MutableMap<Int, MutableList<Question>>>()
+                    
+                    loadedLevels.forEach { levelData ->
+                        levelData.questions.forEach { qData ->
+                            val category = qData.theme ?: "GENERAL"
+                            val level = levelData.level
+                            
+                            val categoryMap = mutableMap.getOrPut(category) { mutableMapOf() }
+                            val levelList = categoryMap.getOrPut(level) { mutableListOf() }
+                            levelList.add(qData.toQuestion(context))
+                        }
                     }
-                    Log.d("QuestionManager", "Toplam ${questionsByLevel.size} seviye sorusu yüklendi.")
+                    
+                    questionsByCategoryAndLevel = mutableMap
+                    Log.d("QuestionManager", "Toplam ${questionsByCategoryAndLevel.size} kategori yüklendi.")
                 }
             }
         } catch (e: Exception) {
-            // Hata olursa hem Log'a yazdır hem de boş Map at, uygulamanın çökmesini önle.
             Log.e("QuestionManager", "Sorular yüklenirken hata oluştu: ${e.message}")
             e.printStackTrace()
-            questionsByLevel = emptyMap()
+            questionsByCategoryAndLevel = emptyMap()
         }
     }
 
@@ -75,17 +85,20 @@ class QuestionManager @Inject constructor(
 
     // --- DIŞARIYA AÇIK FONKSİYONLAR ---
 
-    fun getQuestionsForLevel(level: Int): List<Question> {
-        return questionsByLevel[level] ?: emptyList()
+    fun getQuestionsForLevel(category: String, level: Int): List<Question> {
+        return questionsByCategoryAndLevel[category]?.get(level) ?: emptyList()
+    }
+    
+    fun getQuestionsForGlobalLevel(level: Int): List<Question> {
+        // Geriye dönük uyumluluk için tüm kategorilerdeki o level sorularını birleştir
+        return questionsByCategoryAndLevel.values.flatMap { it[level] ?: emptyList() }
     }
 
     /**
      * Belirtilen seviye için soru olup olmadığını kontrol eder.
      */
-    fun hasQuestionsForLevel(level: Int): Boolean {
-        // 'containsKey' ile kontrol etmek daha hızlıdır, ancak değerin boş olup olmadığını
-        // kontrol eden orijinal kodun mantığını korumak için bu şekilde bıraktık.
-        return questionsByLevel[level]?.isNotEmpty() == true
+    fun hasQuestionsForLevel(category: String, level: Int): Boolean {
+        return questionsByCategoryAndLevel[category]?.get(level)?.isNotEmpty() == true
     }
 
     fun getRandomJokerQuestion(): JokerQuestion? {

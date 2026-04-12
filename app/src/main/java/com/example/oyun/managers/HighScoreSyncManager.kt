@@ -39,4 +39,14 @@ class HighScoreSyncManager @Inject constructor(
             }
         }
     }
+
+    /**
+     * Kullanıcının altın bakiyesini bulutla senkronize eder. ☁️💰
+     */
+    suspend fun syncCoins(userName: String, coins: Int) = withContext(Dispatchers.IO) {
+        if (userName == "Misafir") return@withContext
+        
+        Log.d("HighScoreSync", "Syncing coins for $userName: $coins")
+        remoteRepo.updateUserCoins(userName, coins)
+    }
 }

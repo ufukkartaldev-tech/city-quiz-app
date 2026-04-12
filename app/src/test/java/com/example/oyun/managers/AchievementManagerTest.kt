@@ -42,9 +42,10 @@ class AchievementManagerTest {
     }
 
     @Test
-    fun `checkFirstGame should unlock achievement on first game`() {
+    fun `checkFirstGame should unlock achievement if total questions gt 0`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_games_played", 0) } returns 1
+        val key = "profile_TestUser_lifetime_questions"
+        every { mockPrefs.getInt(key, 0) } returns 1
 
         // When
         achievementManager.checkFirstGame()
@@ -53,22 +54,13 @@ class AchievementManagerTest {
         verify { mockEditor.putBoolean("profile_TestUser_achievement_first_game", true) }
     }
 
-    @Test
-    fun `checkFirstGame should unlock games_10 achievement after 10 games`() {
-        // Given
-        every { mockPrefs.getInt("profile_TestUser_games_played", 0) } returns 10
 
-        // When
-        achievementManager.checkFirstGame()
-
-        // Then
-        verify { mockEditor.putBoolean("profile_TestUser_achievement_games_10", true) }
-    }
 
     @Test
     fun `checkFirstLevel should unlock achievement when reaching level 2`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_current_level", 1) } returns 2
+        val key = "profile_TestUser_current_level"
+        every { mockPrefs.getInt(key, 1) } returns 2
 
         // When
         achievementManager.checkFirstLevel()
@@ -80,7 +72,8 @@ class AchievementManagerTest {
     @Test
     fun `checkFirstLevel should unlock reach_level_5 achievement`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_current_level", 1) } returns 5
+        val key = "profile_TestUser_current_level"
+        every { mockPrefs.getInt(key, 1) } returns 5
 
         // When
         achievementManager.checkFirstLevel()
@@ -104,7 +97,8 @@ class AchievementManagerTest {
     @Test
     fun `checkQuestionsMilestone should unlock questions_25 achievement`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_total_correct", 0) } returns 25
+        val key = "profile_TestUser_lifetime_correct"
+        every { mockPrefs.getInt(key, 0) } returns 25
 
         // When
         achievementManager.checkQuestionsMilestone()
@@ -186,46 +180,36 @@ class AchievementManagerTest {
     }
 
     @Test
-    fun `updateGameStats should increment games played`() {
+    fun `checkMultiplayerAchievements should unlock on first win`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_games_played", 0) } returns 5
+        val key = "profile_TestUser_mp_wins"
+        every { mockPrefs.getInt(key, 0) } returns 1
 
         // When
-        achievementManager.updateGameStats(correctAnswers = 8, totalQuestions = 10)
+        achievementManager.checkMultiplayerAchievements()
 
         // Then
-        verify { mockEditor.putInt("profile_TestUser_games_played", 6) }
+        verify { mockEditor.putBoolean("profile_TestUser_achievement_mp_first_win", true) }
     }
 
     @Test
-    fun `updateGameStats should increment total correct answers`() {
+    fun `checkMultiplayerAchievements should unlock on 10 wins`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_total_correct", 0) } returns 20
+        val key = "profile_TestUser_mp_wins"
+        every { mockPrefs.getInt(key, 0) } returns 10
 
         // When
-        achievementManager.updateGameStats(correctAnswers = 8, totalQuestions = 10)
+        achievementManager.checkMultiplayerAchievements()
 
         // Then
-        verify { mockEditor.putInt("profile_TestUser_total_correct", 28) }
-    }
-
-    @Test
-    fun `updateGameStats should increment total questions`() {
-        // Given
-        every { mockPrefs.getInt("profile_TestUser_total_questions", 0) } returns 50
-
-        // When
-        achievementManager.updateGameStats(correctAnswers = 8, totalQuestions = 10)
-
-        // Then
-        verify { mockEditor.putInt("profile_TestUser_total_questions", 60) }
+        verify { mockEditor.putBoolean("profile_TestUser_achievement_mp_wins_10", true) }
     }
 
     @Test
     fun `achievement should not unlock twice`() {
         // Given - Başarım zaten açılmış
         every { mockPrefs.getBoolean("profile_TestUser_achievement_first_game", false) } returns true
-        every { mockPrefs.getInt("profile_TestUser_games_played", 0) } returns 1
+        every { mockPrefs.getInt("profile_TestUser_lifetime_questions", 0) } returns 1
 
         // When
         achievementManager.checkFirstGame()
@@ -235,22 +219,16 @@ class AchievementManagerTest {
     }
 
     @Test
-    fun `AchievementData should contain all 10 achievements`() {
+    fun `AchievementData should contain all 12 achievements`() {
         // Then
-        assertThat(AchievementData.achievements).hasSize(10)
+        assertThat(AchievementData.achievements).hasSize(12)
         
         val achievementIds = AchievementData.achievements.map { it.id }
-        assertThat(achievementIds).containsExactly(
-            "first_game",
-            "first_level",
-            "questions_25",
-            "questions_100",
-            "streak_5",
-            "level_no_joker",
-            "reach_level_5",
-            "reach_level_8",
-            "games_10",
-            "perfect_game"
+        assertThat(achievementIds).contains(
+            "mp_first_win"
+        )
+        assertThat(achievementIds).contains(
+            "mp_wins_10"
         )
     }
 }

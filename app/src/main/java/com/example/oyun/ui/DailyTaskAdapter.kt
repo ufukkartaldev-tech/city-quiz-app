@@ -27,20 +27,22 @@ class DailyTaskAdapter(
         with(holder.binding) {
             taskTitle.text = task.title
             taskDescription.text = task.description
-            taskReward.text = task.reward
+            taskReward.text = "🎁 Ödül: ${task.reward}"
             
-            // İlerleme çubuğu ve metni
+            // İlerleme çubuğu ve metni ✨📊
             taskProgressBar.max = task.maxProgress
             taskProgressBar.progress = task.progress
             taskProgress.text = "${task.progress}/${task.maxProgress}"
             
-            // Tamamlandı durumu
+            // Tamamlandı durumu ✅
             if (task.isCompleted) {
                 taskStatusIcon.text = "✅"
-                root.alpha = 0.7f
+                taskStatusIcon.alpha = 1.0f
+                taskProgressBar.progressDrawable.setTint(root.context.getColor(com.example.oyun.R.color.success))
             } else {
-                taskStatusIcon.text = "⏳" // veya boş
-                root.alpha = 1.0f
+                taskStatusIcon.text = "⏳"
+                taskStatusIcon.alpha = 0.6f
+                taskProgressBar.progressDrawable.setTint(root.context.getColor(com.example.oyun.R.color.neon_blue))
             }
         }
     }

@@ -20,9 +20,15 @@ class AchievementManager @Inject constructor(
         activeUser = prefs.getString("last_active_user", "Misafir") ?: "Misafir"
     }
 
+    private fun keyAchievement(user: String, id: String) = "profile_${user}_achievement_${id}"
+    private fun keyLevel(user: String) = "profile_${user}_current_level"
+    private fun keyTotalQuestions(user: String) = "profile_${user}_lifetime_questions"
+    private fun keyTotalCorrect(user: String) = "profile_${user}_lifetime_correct"
+    private fun keyWins(user: String) = "profile_${user}_mp_wins"
+
     // Başarım kontrol ve unlock fonksiyonu
     private fun checkAndUnlockAchievement(achievementId: String) {
-        val key = "profile_${activeUser}_achievement_${achievementId}"
+        val key = keyAchievement(activeUser, achievementId)
         if (!prefs.getBoolean(key, false)) {
             prefs.edit().putBoolean(key, true).apply()
 
@@ -36,17 +42,14 @@ class AchievementManager @Inject constructor(
 
     // Çeşitli game event'leri için kontrol fonksiyonları
     fun checkFirstGame() {
-        val gamesPlayed = prefs.getInt("profile_${activeUser}_games_played", 0)
-        if (gamesPlayed == 1) {
+        val totalQuestions = prefs.getInt(keyTotalQuestions(activeUser), 0)
+        if (totalQuestions > 0) {
             checkAndUnlockAchievement("first_game")
-        }
-        if (gamesPlayed == 10) {
-            checkAndUnlockAchievement("games_10")
         }
     }
 
     fun checkFirstLevel() {
-        val highestLevel = prefs.getInt("profile_${activeUser}_current_level", 1)
+        val highestLevel = prefs.getInt(keyLevel(activeUser), 1)
         if (highestLevel >= 2) {
             checkAndUnlockAchievement("first_level")
         }
@@ -59,7 +62,7 @@ class AchievementManager @Inject constructor(
     }
 
     fun checkQuestionsMilestone() {
-        val totalCorrect = prefs.getInt("profile_${activeUser}_total_correct", 0)
+        val totalCorrect = prefs.getInt(keyTotalCorrect(activeUser), 0)
         if (totalCorrect >= 25) {
             checkAndUnlockAchievement("questions_25")
         }
@@ -86,20 +89,21 @@ class AchievementManager @Inject constructor(
         }
     }
 
-    // Oyun istatistiklerini güncelle
-    fun updateGameStats(correctAnswers: Int, totalQuestions: Int) {
-        prefs.edit().apply {
-            putInt("profile_${activeUser}_games_played",
-                prefs.getInt("profile_${activeUser}_games_played", 0) + 1)
-            putInt("profile_${activeUser}_total_correct",
-                prefs.getInt("profile_${activeUser}_total_correct", 0) + correctAnswers)
-            putInt("profile_${activeUser}_total_questions",
-                prefs.getInt("profile_${activeUser}_total_questions", 0) + totalQuestions)
-            apply()
+    fun checkMultiplayerAchievements() {
+        val wins = prefs.getInt(keyWins(activeUser), 0)
+        if (wins >= 1) {
+            checkAndUnlockAchievement("mp_first_win")
         }
+        if (wins >= 10) {
+            checkAndUnlockAchievement("mp_wins_10")
+        }
+    }
 
+    fun updateGameStats() {
         // İstatistik güncellemesi sonrası kontroller
         checkFirstGame()
+        checkFirstLevel()
         checkQuestionsMilestone()
+        checkMultiplayerAchievements()
     }
 }

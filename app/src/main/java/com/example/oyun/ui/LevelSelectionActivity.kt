@@ -1,7 +1,6 @@
 package com.example.oyun.ui
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -17,7 +16,7 @@ class LevelSelectionActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLevelSelectionBinding
 
     @Inject
-    lateinit var prefs: SharedPreferences
+    lateinit var profileManager: com.example.oyun.ui.main.ProfileManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,14 +32,11 @@ class LevelSelectionActivity : AppCompatActivity() {
     }
 
     private fun setupLevelCards() {
-        val activeUser = prefs.getString("last_active_user", "Misafir") ?: "Misafir"
-        val currentLevel = prefs.getInt("profile_${activeUser}_current_level", 1)  // ✅ Doğru anahtar
-
         // Layout'taki mevcut 4 card'ı ayarla
-        setupCard(binding.level1Card, 1, currentLevel >= 1)
-        setupCard(binding.level2Card, 2, currentLevel >= 2)
-        setupCard(binding.level3Card, 3, currentLevel >= 3)
-        setupCard(binding.level4Card, 4, currentLevel >= 4)
+        setupCard(binding.level1Card, 1, profileManager.isLevelUnlocked(1))
+        setupCard(binding.level2Card, 2, profileManager.isLevelUnlocked(2))
+        setupCard(binding.level3Card, 3, profileManager.isLevelUnlocked(3))
+        setupCard(binding.level4Card, 4, profileManager.isLevelUnlocked(4))
         
         // TODO: Kalan 6 level için layout'a card eklenecek veya
         // programatik olarak oluşturulacak

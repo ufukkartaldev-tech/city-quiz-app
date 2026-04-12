@@ -196,6 +196,18 @@ object AchievementData {
             title = "Mükemmeliyetçi",
             description = "Hiç joker kullanmadan tüm soruları çözdün",
             iconEmoji = "⭐"
+        ),
+        Achievement(
+            id = "mp_first_win",
+            title = "Gladyatör",
+            description = "İlk multiplayer galibiyetini aldın",
+            iconEmoji = "⚔️"
+        ),
+        Achievement(
+            id = "mp_wins_10",
+            title = "Yenilmez",
+            description = "10 multiplayer galibiyetine ulaştın",
+            iconEmoji = "🛡️"
         )
     )
 }

@@ -71,6 +71,29 @@ class HighScoreSyncManagerTest {
 
         // Then
         coVerify(exactly = 1) { mockRemoteRepo.uploadHighScore(score) }
-        coVerify(exactly = 0) { mockDao.update(any()) }
+        coVerify(exactly = 0) { mockDao.updateSyncStatus(any(), any()) }
+    }
+
+    @Test
+    fun `syncCoins should call remote repo when user is NOT Misafir`() = runTest {
+        // Given
+        val userName = "GümüşhaneRunner"
+        val coins = 1500
+        coEvery { mockRemoteRepo.updateUserCoins(userName, coins) } returns Result.success(Unit)
+
+        // When
+        syncManager.syncCoins(userName, coins)
+
+        // Then
+        coVerify(exactly = 1) { mockRemoteRepo.updateUserCoins(userName, coins) }
+    }
+
+    @Test
+    fun `syncCoins should NOT call remote repo when user is Misafir`() = runTest {
+        // When
+        syncManager.syncCoins("Misafir", 1000)
+
+        // Then
+        coVerify(exactly = 0) { mockRemoteRepo.updateUserCoins(any(), any()) }
     }
 }

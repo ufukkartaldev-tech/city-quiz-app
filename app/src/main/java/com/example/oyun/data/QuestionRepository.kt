@@ -10,10 +10,20 @@ class QuestionRepository @Inject constructor(
 ) {
     private var currentLevelQuestions: MutableList<Question> = mutableListOf()
     private var currentQuestionIndex = -1
+    private var currentCategory: String = "GENERAL"
 
-    fun loadQuestionsForLevel(level: Int) {
+    fun loadQuestionsForLevel(level: Int, category: String? = null) {
+        val cat = category ?: currentCategory
+        currentCategory = cat
+        
         // Kütüphaneciden soruları alır, karıştırır ve bir kenara koyar.
-        currentLevelQuestions = questionManager.getQuestionsForLevel(level).shuffled().toMutableList()
+        val questions = if (category != null) {
+            questionManager.getQuestionsForLevel(cat, level)
+        } else {
+            questionManager.getQuestionsForGlobalLevel(level)
+        }
+        
+        currentLevelQuestions = questions.shuffled().toMutableList()
         currentQuestionIndex = -1 // Sayacı sıfırlar
     }
 
@@ -28,8 +38,13 @@ class QuestionRepository @Inject constructor(
         }
     }
 
-    fun hasQuestionsForLevel(level: Int): Boolean {
-        return questionManager.getQuestionsForLevel(level).isNotEmpty()
+    fun hasQuestionsForLevel(level: Int, category: String? = null): Boolean {
+        val cat = category ?: currentCategory
+        return if (category != null) {
+            questionManager.hasQuestionsForLevel(cat, level)
+        } else {
+            questionManager.getQuestionsForGlobalLevel(level).isNotEmpty()
+        }
     }
 
     fun getRandomJokerQuestion(): JokerQuestion? {

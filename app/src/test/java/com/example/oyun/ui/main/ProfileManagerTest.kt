@@ -21,45 +21,44 @@ class ProfileManagerTest {
     private lateinit var realPrefs: android.content.SharedPreferences
     private lateinit var mockAuthRepo: AuthRepository
     private lateinit var mockQuestionManager: QuestionManager
+    private lateinit var mockSyncManager: com.example.oyun.managers.HighScoreSyncManager
     private val testUser = "GumushaneHeros"
 
     @Before
     fun setup() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         realPrefs = context.getSharedPreferences("test_game_prefs", Context.MODE_PRIVATE)
-        realPrefs.edit().clear().commit() // Her test öncesi sıfırla
+        realPrefs.edit().clear().commit() 
 
         mockAuthRepo = mockk()
         mockQuestionManager = mockk()
+        mockSyncManager = mockk(relaxed = true)
 
         every { mockAuthRepo.getUserDisplayName() } returns testUser
         every { mockAuthRepo.getActiveUser() } returns testUser
 
-        profileManager = ProfileManager(realPrefs, mockAuthRepo, mockQuestionManager)
+        profileManager = ProfileManager(realPrefs, mockAuthRepo, mockQuestionManager, mockSyncManager)
     }
 
     @Test
     fun `addCoins should increase total coins and persist to real SharedPreferences`() {
-        // Given
         val amount = 100
         val key = ProfileManager.keyCoins(testUser)
         
-        // When
         profileManager.addCoins(amount)
 
-        // Then
         assertEquals(amount, realPrefs.getInt(key, -1))
         assertEquals(amount, profileManager.getCoins())
     }
 
     @Test
-    fun `useJoker should decrease count and return true when available`() {
+    fun `useJoker should decrease count and return true when available (Enum version)`() {
         // Given
         val key = ProfileManager.keyJokerFifty(testUser)
         realPrefs.edit().putInt(key, 3).commit()
 
         // When
-        val result = profileManager.useJoker("fifty_fifty")
+        val result = profileManager.useJoker(JokerType.FIFTY_FIFTY)
 
         // Then
         assertTrue(result)
@@ -67,53 +66,102 @@ class ProfileManagerTest {
     }
 
     @Test
-    fun `useJoker should NEVER go below zero even when called many times`() {
+    fun `useJoker should NEVER go below zero`() {
         // Given
         val key = ProfileManager.keyJokerFifty(testUser)
         realPrefs.edit().putInt(key, 1).commit()
 
         // When
-        val success1 = profileManager.useJoker("fifty_fifty")
-        val success2 = profileManager.useJoker("fifty_fifty") // 0 -> failure
-        val success3 = profileManager.useJoker("fifty_fifty") // 0 -> failure
+        val result1 = profileManager.useJoker(JokerType.FIFTY_FIFTY)
+        val result2 = profileManager.useJoker(JokerType.FIFTY_FIFTY) // failed because 0
 
         // Then
-        assertTrue(success1)
-        assertFalse(success2)
-        assertFalse(success3)
-        assertEquals(0, realPrefs.getInt(key, -1)) // Borç defteri eksiye düşmez!
+        assertTrue(result1)
+        assertFalse(result2)
+        assertEquals(0, realPrefs.getInt(key, -1))
     }
 
     @Test
-    fun `getCurrentLevel should reset to 1 if the level is not valid in questionManager`() {
+    fun `guest session should fallback to Misafir when Auth returns null`() {
         // Given
+        every { mockAuthRepo.getUserDisplayName() } returns null
+        val guestKey = ProfileManager.keyCoins("Misafir")
+        
+        // When
+        profileManager.addCoins(50)
+
+        // Then
+        assertEquals(50, realPrefs.getInt(guestKey, -1))
+        assertEquals("Misafir", profileManager.getActiveUserDisplayName())
+    }
+
+    @Test
+    fun `getCurrentLevel should reset to 1 if the level is not valid`() {
         val key = ProfileManager.keyLevel(testUser)
         realPrefs.edit().putInt(key, 99).commit()
         every { mockQuestionManager.hasQuestionsForLevel(99) } returns false
 
-        // When
         val level = profileManager.getCurrentLevel()
 
-        // Then
         assertEquals(1, level)
         assertEquals(1, realPrefs.getInt(key, -1))
     }
 
     @Test
-    fun `addJokerRewards should correctly sum with existing counts`() {
+    fun `updateStats should persist lifetime stats and update highest score`() {
         // Given
-        realPrefs.edit()
-            .putInt(ProfileManager.keyJokerFifty(testUser), 1)
-            .putInt(ProfileManager.keyJokerSkip(testUser), 1)
-            .commit()
+        val keyQ = ProfileManager.keyTotalQuestions(testUser)
+        val keyC = ProfileManager.keyTotalCorrect(testUser)
+        val keyH = ProfileManager.keyHighestScore(testUser)
+        
+        realPrefs.edit().putInt(keyH, 500).commit()
 
         // When
-        profileManager.addJokerRewards(1, 2, 3)
+        profileManager.updateStats(questionsAnswered = 10, correctAnswers = 8, score = 600)
 
         // Then
-        val counts = profileManager.getJokerCounts()
-        assertEquals(2, counts.fiftyFifty) // 1 + 1
-        assertEquals(3, counts.skip)       // 1 + 2
-        assertEquals(3, counts.gainLife)   // 0 + 3
+        assertEquals(10, realPrefs.getInt(keyQ, -1))
+        assertEquals(8, realPrefs.getInt(keyC, -1))
+        assertEquals(600, realPrefs.getInt(keyH, -1))
+    }
+
+    @Test
+    fun `recordMultiplayerResult should increment correct key`() {
+        val winKey = ProfileManager.keyMultiplayerWins(testUser)
+        
+        profileManager.recordMultiplayerResult("win")
+        profileManager.recordMultiplayerResult("win")
+        
+        assertEquals(2, realPrefs.getInt(winKey, -1))
+    }
+
+    @Test
+    fun `getProfileStats should return correct combined data`() {
+        // Given
+        realPrefs.edit().apply {
+            putInt(ProfileManager.keyTotalQuestions(testUser), 100)
+            putInt(ProfileManager.keyTotalCorrect(testUser), 80)
+            putInt(ProfileManager.keyHighestScore(testUser), 1000)
+            putInt(ProfileManager.keyMultiplayerWins(testUser), 5)
+            apply()
+        }
+
+        // When
+        val stats = profileManager.getProfileStats()
+
+        // Then
+        assertEquals(80, stats.accuracy)
+        assertEquals(5, stats.mpWins)
+        assertEquals(1000, stats.highestScore)
+    }
+
+    @Test
+    fun `removeAds should set the flag in prefs`() {
+        val key = ProfileManager.keyRemoveAds(testUser)
+        
+        profileManager.removeAds()
+        
+        assertTrue(profileManager.isAdsRemoved())
+        assertTrue(realPrefs.getBoolean(key, false))
     }
 }

@@ -14,7 +14,8 @@ import javax.inject.Singleton
 @Singleton
 class DailyTaskManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val prefs: SharedPreferences
+    private val prefs: SharedPreferences,
+    private val profileManager: ProfileManager
 ) {
 
     private var activeUser = "Misafir"
@@ -114,20 +115,12 @@ class DailyTaskManager @Inject constructor(
             // Joker ödülü ver
             val rewardAmount = reward.filter { it.isDigit() }.toIntOrNull() ?: 1
 
-            val kFifty = ProfileManager.keyJokerFifty(activeUser)
-            val kSkip = ProfileManager.keyJokerSkip(activeUser)
-            val kLife = ProfileManager.keyJokerLife(activeUser)
-
-            val curFifty = prefs.getInt(kFifty, 0)
-            val curSkip = prefs.getInt(kSkip, 0)
-            val curLife = prefs.getInt(kLife, 0)
-
-            prefs.edit().apply {
-                putInt(kFifty, curFifty + rewardAmount)
-                putInt(kSkip, curSkip + rewardAmount)
-                putInt(kLife, curLife + rewardAmount)
-                apply()
-            }
+            // Gümüşhane Usulü: Tekrarlayan koddan kaçın! ProfileManager'ın zırhlı fonksiyonunu kullan.
+            profileManager.addJokerRewards(
+                fiftyFifty = rewardAmount,
+                skip = rewardAmount,
+                gainLife = rewardAmount
+            )
 
             // Görev adını bul ve bildirim göster
             val task = baseDailyTasks.find { it.id == taskId }
@@ -135,7 +128,7 @@ class DailyTaskManager @Inject constructor(
                 Toast.makeText(context, "✅ Günlük görev tamamlandı: ${it.title}\n🎁 ${reward} kazandın!", Toast.LENGTH_LONG).show()
             }
 
-            Log.d("DailyTaskManager", "Görev $taskId tamamlandı, $rewardAmount joker verildi")
+            Log.d("DailyTaskManager", "Görev $taskId tamamlandı, $rewardAmount joker seti verildi")
         } catch (e: Exception) {
             Log.e("DailyTaskManager", "Görev tamamlanırken hata: ${e.message}")
         }

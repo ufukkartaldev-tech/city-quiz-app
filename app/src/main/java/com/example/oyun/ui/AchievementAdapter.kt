@@ -31,13 +31,17 @@ class AchievementAdapter(
             achievementTitle.text = achievement.title
             achievementDescription.text = achievement.description
             
-            // Kilidi açılmışsa farklı görünüm
+            // Kilidi açılmışsa farklı görünüm ✨🏆
             if (achievement.isUnlocked) {
-                root.alpha = 1.0f
+                cardLayout.alpha = 1.0f
                 achievementIcon.alpha = 1.0f
+                glowEffect.visibility = View.VISIBLE
+                achievementStatusImg.visibility = View.VISIBLE
             } else {
-                root.alpha = 0.5f
-                achievementIcon.alpha = 0.3f
+                cardLayout.alpha = 0.6f
+                achievementIcon.alpha = 0.4f
+                glowEffect.visibility = View.GONE
+                achievementStatusImg.visibility = View.GONE
             }
         }
     }

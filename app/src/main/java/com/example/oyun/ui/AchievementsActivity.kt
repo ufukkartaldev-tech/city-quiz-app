@@ -7,47 +7,41 @@ import com.example.oyun.databinding.ActivityAchievementsBinding
 import com.example.oyun.data.AchievementData
 import com.example.oyun.data.Achievement
 
+@dagger.hilt.android.AndroidEntryPoint
 class AchievementsActivity : AppCompatActivity() {
 
-    // KROKİ (BINDING) İÇİN MASADA BİR YER AÇIYORUZ
     private lateinit var binding: ActivityAchievementsBinding
-
     private lateinit var achievementAdapter: AchievementAdapter
-    private var activeUser = "Misafir"
+
+    @javax.inject.Inject
+    lateinit var profileManager: com.example.oyun.ui.main.ProfileManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // DÜKKÂNI ESKİ USUL DEĞİL, YENİ KROKİYLE AÇIYORUZ
         binding = ActivityAchievementsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE)
-        activeUser = prefs.getString("last_active_user", "Misafir") ?: "Misafir"
-
-        // ARTIK findViewById'a GEREK YOK!
+        setupUI()
         setupRecyclerView()
         loadAchievements()
+    }
 
-        // Toolbar navigation icon
-        binding.toolbar.setNavigationOnClickListener {
-            finish()
-        }
+    private fun setupUI() {
+        binding.btnBack.setOnClickListener { finish() }
     }
 
     private fun setupRecyclerView() {
         achievementAdapter = AchievementAdapter(emptyList())
-        // RecyclerView'ı krokiden çağırıyoruz
         binding.achievementsRecyclerView.adapter = achievementAdapter
         binding.achievementsRecyclerView.layoutManager = LinearLayoutManager(this)
     }
 
     private fun loadAchievements() {
-        val prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE)
+        val user = profileManager.getActiveUserDisplayName()
+        val prefs = profileManager.getPrefs()
 
-        // Tüm başarımları al ve kilit durumlarını kontrol et
         val achievementsWithStatus = AchievementData.achievements.map { achievement ->
-            val isUnlocked = prefs.getBoolean("profile_${activeUser}_achievement_${achievement.id}", false)
+            val isUnlocked = prefs.getBoolean("profile_${user}_achievement_${achievement.id}", false)
             achievement.copy(isUnlocked = isUnlocked)
         }
 

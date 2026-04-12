@@ -66,4 +66,9 @@ class RoomManager(
         val field = if (isHost) "hostFinished" else "guestFinished"
         db.collection("rooms").document(roomId).update(field, true)
     }
+
+    fun abandonRoom() {
+        // "Dükkânı kapatıp kaçma, odayı temizle!" 🦾🧹
+        db.collection("rooms").document(roomId).delete()
+    }
 }

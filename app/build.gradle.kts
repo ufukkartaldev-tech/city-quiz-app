@@ -118,6 +118,9 @@ dependencies {
     // 📱 ADMOB REKLAMLARI İÇİN
     implementation("com.google.android.gms:play-services-ads:22.6.0")
 
+    // ✨ LOTTIE ANIMATIONS
+    implementation("com.airbnb.android:lottie:6.1.0")
+
     // --- TEST KÜTÜPHANELERİ ---
     testImplementation("junit:junit:4.13.2")
     testImplementation("io.mockk:mockk:1.13.8") // MockK - Kotlin için mocking

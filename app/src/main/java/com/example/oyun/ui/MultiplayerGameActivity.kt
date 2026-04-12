@@ -1,22 +1,33 @@
 package com.example.oyun.ui
 
-import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.oyun.R
 import com.example.oyun.data.GameRoom
 import com.example.oyun.databinding.ActivityMultiplayerGameBinding
+import com.example.oyun.ui.main.ProfileManager
 import com.example.oyun.ui.multiplayer.*
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+@AndroidEntryPoint
 class MultiplayerGameActivity : AppCompatActivity() {
 
+    @Inject lateinit var profileManager: ProfileManager
+    @Inject lateinit var achievementManager: com.example.oyun.managers.AchievementManager
+    
     private lateinit var binding: ActivityMultiplayerGameBinding
     private lateinit var uiManager: MultiplayerUIManager
     private lateinit var timer: MultiplayerTimer
     private lateinit var roomManager: RoomManager
     private lateinit var gameOverDialog: GameOverDialogManager
+    private val handler = Handler(Looper.getMainLooper())
+    private var nextQuestionRunnable: Runnable? = null
 
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
@@ -27,6 +38,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
     private var isHost: Boolean = false
     private var currentQuestionIndex = 0
     private var isGameFinishedForMe = false
+    private var lastSelectedIndex = -1
     
     // Soruları başlangıçta karıştır ve sakla (her iki oyuncu için aynı sıra)
     // Seed ile initialize edilecek
@@ -97,13 +109,42 @@ class MultiplayerGameActivity : AppCompatActivity() {
         handleGameState(room)
         checkAndShowEmoji(room)
         
+        // Rakip bitirdi mi? (Ben bitirmeden önce o bitirdiyse gaza getir/bilgi ver) 🦾
+        val opponentFinished = if (isHost) room.guestFinished else room.hostFinished
+        if (opponentFinished && !isGameFinishedForMe) {
+            uiManager.showOpponentFinishedLabel()
+        }
+        
         // Show room code if waiting and private
         if (room.status == "WAITING" && room.isPrivate && !room.roomCode.isNullOrEmpty()) {
-            binding.roomCodeText.visibility = android.view.View.VISIBLE
-            binding.roomCodeText.text = "Oda Kodu: ${room.roomCode}"
+            binding.roomCodeLayout.visibility = android.view.View.VISIBLE
+            binding.roomCodeText.text = room.roomCode
+            
+            // Tıklama olayları 🦾
+            binding.btnCopyCode.setOnClickListener {
+                copyToClipboard(room.roomCode!!)
+            }
+            binding.btnShareCode.setOnClickListener {
+                shareRoomCode(room.roomCode!!)
+            }
         } else {
-            binding.roomCodeText.visibility = android.view.View.GONE
+            binding.roomCodeLayout.visibility = android.view.View.GONE
         }
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        val clip = android.content.ClipData.newPlainText("Oda Kodu", text)
+        clipboard.setPrimaryClip(clip)
+        Toast.makeText(this, "Kod kopyalandı! 📋", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun shareRoomCode(code: String) {
+        val intent = android.content.Intent(android.content.Intent.ACTION_SEND)
+        intent.type = "text/plain"
+        val message = "Hadi gel kapışalım! Oda Kodum: $code\nŞehir Bilgi Yarışması 🎮"
+        intent.putExtra(android.content.Intent.EXTRA_TEXT, message)
+        startActivity(android.content.Intent.createChooser(intent, "Kodu Paylaş"))
     }
 
     private fun checkAndShowEmoji(room: GameRoom) {
@@ -135,6 +176,9 @@ class MultiplayerGameActivity : AppCompatActivity() {
     }
 
     private fun showEmojiAnimation(emoji: String) {
+        // Eski animasyonu iptal et ki çakışmasın 🦾🛡️
+        binding.emojiOverlayText.animate().cancel()
+        
         binding.emojiOverlayText.text = emoji
         binding.emojiOverlayText.visibility = android.view.View.VISIBLE
         binding.emojiOverlayText.alpha = 0f
@@ -196,7 +240,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
                     areQuestionsInitialized = true
                 }
 
-                if (shouldStartGame()) {
+                if (shouldStartGame() && areQuestionsInitialized) {
                     loadQuestion(0)
                 }
                 
@@ -231,6 +275,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
     }
 
     private fun checkAnswer(selectedIndex: Int) {
+        lastSelectedIndex = selectedIndex
         timer.cancel()
         uiManager.setAnswerButtonsEnabled(false)
 
@@ -241,11 +286,14 @@ class MultiplayerGameActivity : AppCompatActivity() {
         displayAnswerFeedback(isCorrect, score)
         roomManager.updateScore(score)
 
-        // Hızlıca sonraki soruya geç
-        binding.root.postDelayed({
-            currentQuestionIndex++
-            loadQuestion(currentQuestionIndex)
-        }, ANSWER_FEEDBACK_DELAY)
+        // Hızlıca sonraki soruya geç (Güvenli şekilde 🦾)
+        nextQuestionRunnable = Runnable {
+            if (!isFinishing) {
+                currentQuestionIndex++
+                loadQuestion(currentQuestionIndex)
+            }
+        }
+        handler.postDelayed(nextQuestionRunnable!!, ANSWER_FEEDBACK_DELAY)
     }
 
     private fun calculateScore(isCorrect: Boolean): Int {
@@ -257,10 +305,13 @@ class MultiplayerGameActivity : AppCompatActivity() {
     }
 
     private fun displayAnswerFeedback(isCorrect: Boolean, score: Int) {
+        val currentQuestion = questions[currentQuestionIndex]
         if (isCorrect) {
-            uiManager.showCorrectAnswer(score)
+            uiManager.showCorrectAnswer(currentQuestion.correctAnswerIndex, score)
         } else {
-            uiManager.showWrongAnswer()
+            // Hangi butonu tıkladığımızı veya sürenin dolduğunu (-1) yöneten index'i MultiplayerGameActivity'de takip ediyoruz
+            val selectedIndex = lastSelectedIndex // Bunu sınıf düzeyinde tanımlayalım
+            uiManager.showWrongAnswer(selectedIndex, currentQuestion.correctAnswerIndex)
         }
     }
 
@@ -270,13 +321,21 @@ class MultiplayerGameActivity : AppCompatActivity() {
         roomManager.markAsFinished()
     }
 
+    private var isRewardHandled = false
+
     private fun showGameOver(room: GameRoom) {
-        if (!isFinishing) {
-            gameOverDialog.showGameOverDialog(room) {
+        if (!isFinishing && !isRewardHandled) {
+            isRewardHandled = true
+            gameOverDialog.showGameOverDialog(room, userId) { reward, resultType ->
+                profileManager.addCoins(reward)
+                profileManager.recordMultiplayerResult(resultType)
+                achievementManager.updateGameStats()
                 finish()
             }
         }
     }
+
+
 
     private fun handleRoomError(errorMessage: String) {
         Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
@@ -286,6 +345,14 @@ class MultiplayerGameActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         timer.cancel()
+        nextQuestionRunnable?.let { handler.removeCallbacks(it) }
+        
+        // "Gümüşhane Esnafı dükkânı açık bırakmaz!" 🦾🧹
+        // Eğer oyun doğal yollarla bitmediyse (GameOver dialoguna gelinmediyse) odayı temizle
+        if (!isGameFinishedForMe) {
+            roomManager.abandonRoom()
+        }
+        
         roomManager.stopListening()
     }
 

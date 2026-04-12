@@ -27,7 +27,8 @@ data class QuestionCategory(
 
 @HiltViewModel
 class CategoryViewModel @Inject constructor(
-    private val hybridRepository: HybridQuestionRepository
+    private val hybridRepository: HybridQuestionRepository,
+    private val profileManager: com.example.oyun.ui.main.ProfileManager
 ) : ViewModel() {
 
     private val _categories = MutableStateFlow<List<QuestionCategory>>(emptyList())
@@ -37,13 +38,14 @@ class CategoryViewModel @Inject constructor(
     val categoryStats: StateFlow<Map<String, Int>> = _categoryStats.asStateFlow()
 
     /**
-     * Kategorileri yükler
+     * Kategorileri yükler 🦾
      */
     fun loadCategories() {
         viewModelScope.launch {
             try {
                 // Tüm soruları al
                 val allQuestions = hybridRepository.getAllQuestions()
+                val currentLevel = profileManager.getCurrentLevel()
                 
                 // Her kategorideki soru sayısını hesapla
                 val stats = allQuestions.groupBy { it.category }
@@ -52,69 +54,24 @@ class CategoryViewModel @Inject constructor(
                 _categoryStats.value = stats
                 
                 // Kategori listesini oluştur
-                // Kategorileri grupla ve oluştur
                 val trCities = listOf("İstanbul", "Ankara", "İzmir", "Antalya", "Konya", "Gaziantep", "Denizli", "Bursa", "Adana")
                 val worldCities = listOf("Paris", "Londra", "Tokyo", "Berlin", "Roma", "New York", "Moskova", "Madrid", "Atina", "Seul", "Pekin")
                 val historyThemes = listOf("Antik", "Efes", "Pompeii", "Piramit", "Kapadokya", "Müze", "Saray", "Tarih")
                 
-                val trCount = allQuestions.count { q -> trCities.any { it in q.category } }
-                val worldCount = allQuestions.count { q -> worldCities.any { it in q.category } }
-                val historyCount = allQuestions.count { q -> historyThemes.any { it in q.category } }
-                val generalCount = allQuestions.size - (trCount + worldCount + historyCount)
+                val trCount = allQuestions.count { it.category == "TR_CITIES" }
+                val worldCount = allQuestions.count { it.category == "WORLD_CITIES" }
+                val historyCount = allQuestions.count { it.category == "HISTORY_ANTIQUE" }
+                val artCount = allQuestions.count { it.category == "CULTURE_ART" }
+                val sportsCount = allQuestions.count { it.category == "SPORTS_GEEK" }
+                val generalCount = allQuestions.count { it.category == "GENERAL" }
 
                 val categoryList = listOf(
-                    QuestionCategory(
-                        code = "TR_CITIES",
-                        name = "Türkiye Şehirleri",
-                        description = "7 bölge, 81 il ve eşsiz kültürel mirasımız.",
-                        icon = "🇹🇷",
-                        color = 0xFFFF1744.toInt(), // Vibrant Red
-                        questionCount = trCount
-                    ),
-                    QuestionCategory(
-                        code = "WORLD_CITIES",
-                        name = "Dünya Başkentleri",
-                        description = "Kıtalar arası yolculuğa çıkmaya hazır mısın?",
-                        icon = "🌍",
-                        color = 0xFF2979FF.toInt(), // Vibrant Blue
-                        questionCount = worldCount
-                    ),
-                    QuestionCategory(
-                        code = "HISTORY_ANTIQUE",
-                        name = "Antik Kentler",
-                        description = "Tarihin tozlu sayfalarında bir keşif gezisi.",
-                        icon = "🏛️",
-                        color = 0xFFFF9100.toInt(), // Vibrant Orange
-                        questionCount = historyCount
-                    ),
-                    QuestionCategory(
-                        code = "GENERAL",
-                        name = "Genel Kültür",
-                        description = "Her telden, her yerden karışık sorular.",
-                        icon = "📚",
-                        color = 0xFF00E676.toInt(), // Vibrant Green
-                        questionCount = generalCount
-                    ),
-                    QuestionCategory(
-                        code = "CULTURE_ART",
-                        name = "Sanat ve Kültür",
-                        description = "Resimden müziğe, heykelden sinemaya.",
-                        icon = "🎨",
-                        color = 0xFFD500F9.toInt(), // Vibrant Purple
-                        questionCount = 10,
-                        isLocked = true,
-                        requiredLevel = 10
-                    ),
-                    QuestionCategory(
-                        code = "SPORTS_GEEK",
-                        name = "Spor Dünyası",
-                        description = "Rekorlar, şampiyonlar ve efsane anlar.",
-                        icon = "🏆",
-                        color = 0xFF00B0FF.toInt(), // Cyan
-                        questionCount = 15,
-                        isLocked = true,
-                        requiredLevel = 15
-                    )
+                    createCategory("TR_CITIES", "Türkiye Şehirleri", "7 bölge, 81 il ve eşsiz kültürel mirasımız.", "🇹🇷", 0xFFFF1744.toInt(), trCount),
+                    createCategory("WORLD_CITIES", "Dünya Başkentleri", "Kıtalar arası yolculuğa çıkmaya hazır mısın?", "🌍", 0xFF2979FF.toInt(), worldCount),
+                    createCategory("HISTORY_ANTIQUE", "Antik Kentler", "Tarihin tozlu sayfalarında bir keşif gezisi.", "🏛️", 0xFFFF9100.toInt(), historyCount),
+                    createCategory("GENERAL", "Genel Kültür", "Her telden, her yerden karışık sorular.", "📚", 0xFF00E676.toInt(), generalCount),
+                    createCategory("CULTURE_ART", "Sanat ve Kültür", "Resimden müziğe, heykelden sinemaya.", "🎨", 0xFFD500F9.toInt(), artCount, requiredLevel = 10),
+                    createCategory("SPORTS_GEEK", "Spor Dünyası", "Rekorlar, şampiyonlar ve efsane anlar.", "🏆", 0xFF00B0FF.toInt(), sportsCount, requiredLevel = 15)
                 )
                 
                 _categories.value = categoryList
@@ -124,6 +81,34 @@ class CategoryViewModel @Inject constructor(
                 _categories.value = emptyList()
             }
         }
+    }
+
+    /**
+     * Kategori oluştururken kilit durumunu otomatik hesaplar 🦾🔐
+     */
+    private fun createCategory(
+        code: String, 
+        name: String, 
+        desc: String, 
+        icon: String, 
+        color: Int, 
+        count: Int, 
+        requiredLevel: Int = 1
+    ): QuestionCategory {
+        // Eğer Seviye yeterliyse VEYA Market'ten paketi almışsa kilit açılır 🗝️
+        val isUnlockedByLevel = profileManager.getCurrentLevel() >= requiredLevel
+        val isUnlockedByPurchase = profileManager.isPackUnlocked(code)
+        
+        return QuestionCategory(
+            code = code,
+            name = name,
+            description = desc,
+            icon = icon,
+            color = color,
+            questionCount = count,
+            isLocked = !isUnlockedByLevel && !isUnlockedByPurchase,
+            requiredLevel = requiredLevel
+        )
     }
 
     /**

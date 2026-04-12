@@ -15,6 +15,50 @@ class HighScoreRemoteRepository @Inject constructor(
 
     companion object {
         private const val COLLECTION_HIGHSCORES = "highscores"
+        private const val COLLECTION_PROFILES = "profiles"
+    }
+
+    data class CoinRecord(val userName: String, val coins: Int)
+
+    suspend fun getTopCoinLeaderboard(limit: Int = 50): Result<List<CoinRecord>> {
+        return try {
+            val querySnapshot = firestore.collection(COLLECTION_PROFILES)
+                .orderBy("coins", Query.Direction.DESCENDING)
+                .limit(limit.toLong())
+                .get()
+                .await()
+
+            val records = querySnapshot.documents.mapNotNull { doc ->
+                val name = doc.id
+                val coins = (doc.getLong("coins") ?: 0).toInt()
+                CoinRecord(name, coins)
+            }
+            Result.success(records)
+        } catch (e: Exception) {
+            Log.e("HighScoreRemoteRepo", "Coin leaderboard fetch failed: ${e.message}")
+            Result.failure(e)
+        }
+    }
+
+    suspend fun updateUserCoins(userName: String, coins: Int): Result<Unit> {
+        return try {
+            if (userName == "Misafir") return Result.success(Unit)
+            
+            val data = hashMapOf(
+                "coins" to coins,
+                "lastUpdated" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+            )
+
+            firestore.collection(COLLECTION_PROFILES)
+                .document(userName)
+                .set(data, com.google.firebase.firestore.SetOptions.merge())
+                .await()
+
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Log.e("HighScoreRemoteRepo", "Coin update failed: ${e.message}")
+            Result.failure(e)
+        }
     }
 
     suspend fun uploadHighScore(highScore: HighScore): Result<Unit> {

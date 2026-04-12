@@ -37,6 +37,7 @@ class HybridQuestionRepository @Inject constructor(
         private const val TAG = "HybridQuestionRepo"
         private const val FIRESTORE_SYNC_LEVEL = 20 // 20. seviyeden sonrası Firestore'dan
         private const val SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000L // 24 saat
+        private const val JSON_SEED_VERSION = 3 // JSON güncellendiğinde bu sayıyı artır
     }
     
     private val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -73,19 +74,26 @@ class HybridQuestionRepository @Inject constructor(
     }
 
     /**
-     * Eğer veritabanı boşsa JSON'dan soruları Room'a yükler
+     * Eğer veritabanı boşsa veya JSON versiyonu eskiyse JSON'dan soruları Room'a yükler
      */
     private suspend fun seedDatabaseIfNeeded() {
+        val prefs = context.getSharedPreferences("quiz_prefs", Context.MODE_PRIVATE)
+        val lastSeededVersion = prefs.getInt("json_seed_version", 0)
         val count = cachedQuestionDao.getQuestionCount()
-        if (count == 0) {
-            Log.d(TAG, "🌱 Veritabanı boş, JSON'dan seedleme başlatılıyor...")
+
+        if (count == 0 || lastSeededVersion < JSON_SEED_VERSION) {
+            Log.d(TAG, "🌱 Veritabanı seedleme başlatılıyor (Versiyon: $JSON_SEED_VERSION)...")
             val jsonWrappedQuestions = loadQuestionsFromJson()
             
             if (jsonWrappedQuestions.isNotEmpty()) {
+                if (lastSeededVersion < JSON_SEED_VERSION) {
+                    cachedQuestionDao.deleteAllQuestions() // Eski verileri temizle
+                    Log.d(TAG, "🧹 Eski veriler temizlendi")
+                }
                 val cachedQuestions = jsonWrappedQuestions.flatMap { levelWrapper ->
                     levelWrapper.questions.mapIndexed { index, q ->
                         CachedQuestion(
-                            id = (levelWrapper.level * 1000) + index, // Benzersiz ID üret
+                            id = (levelWrapper.level * 1000) + index + (if(q.theme == "TR_CITIES") 0 else if(q.theme == "WORLD_CITIES") 100 else 200), // More unique IDs
                             questionText = q.questionText,
                             optionA = q.options.getOrNull(0) ?: "",
                             optionB = q.options.getOrNull(1) ?: "",
@@ -94,12 +102,15 @@ class HybridQuestionRepository @Inject constructor(
                             correctAnswer = q.options.getOrNull(q.correctAnswerIndex) ?: "",
                             imageName = q.imageName,
                             level = levelWrapper.level,
-                            category = q.theme ?: "GENEL",
-                            difficulty = "KOLAY", // Zorluk düşürüldü
+                            category = q.theme ?: "GENERAL",
+                            difficulty = "KOLAY",
                             explanation = "",
                             tags = "[]",
+                            isFavorite = false,
+                            lastAnsweredAt = 0L,
+                            answerCorrectnessCount = 0,
                             points = 10,
-                            timeLimit = levelWrapper.timeLimitSeconds + 10, // Süre 10 saniye artırıldı
+                            timeLimit = levelWrapper.timeLimitSeconds + 10,
                             isVerified = true,
                             authorId = "system",
                             createdAt = System.currentTimeMillis(),
@@ -109,8 +120,9 @@ class HybridQuestionRepository @Inject constructor(
                     }
                 }
                 
-                cachedQuestionDao.insertQuestions(cachedQuestions)
-                Log.d(TAG, "✅ ${cachedQuestions.size} soru SQL'e başarıyla taşındı.")
+                cachedQuestionDao.insertAll(cachedQuestions)
+                prefs.edit().putInt("json_seed_version", JSON_SEED_VERSION).apply()
+                Log.d(TAG, "✨ ${cachedQuestions.size} soru başarıyla veritabanına kaydedildi")
             }
         } else {
             Log.d(TAG, "ℹ️ SQL veritabanında zaten $count soru var, seedleme atlandı.")
