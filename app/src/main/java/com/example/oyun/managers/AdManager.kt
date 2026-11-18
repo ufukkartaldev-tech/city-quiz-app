@@ -25,10 +25,10 @@ class AdManager @Inject constructor(
         private const val TEST_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712"
         private const val TEST_REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
 
-        // Gerçek ID'ler
-        private const val PROD_BANNER_ID = "ca-app-pub-1334433458655438/1398319482"
-        private const val PROD_INTERSTITIAL_ID = "ca-app-pub-1334433458655438/7748121326"
-        private const val PROD_REWARDED_ID = "ca-app-pub-1334433458655438/6975640297"
+        // Gerçek ID'ler (BuildConfig / local.properties üzerinden okunur)
+        private val PROD_BANNER_ID = com.example.oyun.BuildConfig.ADMOB_BANNER_ID
+        private val PROD_INTERSTITIAL_ID = com.example.oyun.BuildConfig.ADMOB_INTERSTITIAL_ID
+        private val PROD_REWARDED_ID = com.example.oyun.BuildConfig.ADMOB_REWARDED_ID
 
         // Build tipine göre otomatik seçim
         val BANNER_AD_UNIT_ID: String
@@ -178,6 +178,7 @@ class AdManager @Inject constructor(
             }
         } else {
             Log.w("AdManager", "Rewarded ad not ready")
+            onAdClosed()
         }
     }
 

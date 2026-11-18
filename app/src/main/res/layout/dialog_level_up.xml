@@ -17,7 +17,7 @@
         android:padding="24dp">
 
         <!-- Confetti Lottie Background -->
-        <com.airbnb.android.lottie.LottieAnimationView
+        <com.airbnb.lottie.LottieAnimationView
             android:id="@+id/lottieLevelUp"
             android:layout_width="match_parent"
             android:layout_height="200dp"

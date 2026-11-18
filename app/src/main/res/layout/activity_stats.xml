@@ -9,7 +9,7 @@
     tools:context=".ui.StatsActivity">
 
     <!-- Glowing Background decoration -->
-    <com.airbnb.android.lottie.LottieAnimationView
+    <com.airbnb.lottie.LottieAnimationView
         android:layout_width="match_parent"
         android:layout_height="300dp"
         app:lottie_rawRes="@raw/wheel_glow"
@@ -24,7 +24,9 @@
         android:background="@android:color/transparent"
         app:elevation="0dp">
 
-        <include layout="@layout/layout_neon_header" />
+        <include
+            android:id="@+id/header"
+            layout="@layout/layout_neon_header" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView

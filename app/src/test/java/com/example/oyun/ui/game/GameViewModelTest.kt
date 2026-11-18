@@ -7,6 +7,7 @@ import com.example.oyun.managers.AchievementManager
 import com.example.oyun.managers.ComboManager
 import com.example.oyun.managers.DailyTaskManager
 import com.example.oyun.managers.SoundManager
+import com.example.oyun.ui.main.ProfileManager
 import io.mockk.*
 import org.junit.Assert.*
 import org.junit.Before
@@ -20,6 +21,7 @@ class GameViewModelTest {
     private lateinit var mockDailyTaskManager: DailyTaskManager
     private lateinit var mockSoundManager: SoundManager
     private lateinit var mockComboManager: ComboManager
+    private lateinit var mockProfileManager: ProfileManager
     private lateinit var mockPrefs: SharedPreferences
     private lateinit var mockEditor: SharedPreferences.Editor
 
@@ -32,8 +34,14 @@ class GameViewModelTest {
         mockDailyTaskManager = mockk(relaxed = true)
         mockSoundManager = mockk(relaxed = true)
         mockComboManager = mockk(relaxed = true)
+        mockProfileManager = mockk(relaxed = true)
         mockPrefs = mockk(relaxed = true)
         mockEditor = mockk(relaxed = true)
+
+        every { mockProfileManager.getActiveUserDisplayName() } returns testUser
+        every { mockProfileManager.getJokerCounts() } returns com.example.oyun.ui.main.ProfileManager.JokerCounts(3, 3, 3)
+        every { mockProfileManager.useJoker(any()) } returns true
+        every { mockComboManager.calculateScore(any(), any(), any()) } returns 10
 
         every { mockPrefs.edit() } returns mockEditor
         every { mockEditor.putInt(any(), any()) } returns mockEditor
@@ -46,6 +54,7 @@ class GameViewModelTest {
             mockDailyTaskManager,
             mockSoundManager,
             mockComboManager,
+            mockProfileManager,
             mockPrefs
         )
     }
@@ -96,11 +105,14 @@ class GameViewModelTest {
     @Test
     fun `level up should happen after 10 correct answers`() {
         viewModel.startGame(1)
-        every { mockRepository.hasQuestionsForLevel(2) } returns true
+        every { mockRepository.hasQuestionsForLevel(2, any()) } returns true
         every { mockComboManager.calculateScore(any(), any(), any()) } returns 10
 
         // When
-        repeat(10) { viewModel.handleAnswer(isCorrect = true, timeSpentSec = 10) }
+        repeat(10) {
+            viewModel.loadNextQuestion()
+            viewModel.handleAnswer(isCorrect = true, timeSpentSec = 10)
+        }
 
         // Then
         assertEquals(2, viewModel.uiState.value.currentLevel)
@@ -109,9 +121,7 @@ class GameViewModelTest {
 
     @Test
     fun `joker skip should increment progress`() {
-        every { mockPrefs.getInt("profile_${testUser}_joker_skip_count", 0) } returns 1
         viewModel.startGame(1)
-        
         viewModel.useSkipJoker()
 
         assertEquals(1, viewModel.uiState.value.questionsAnsweredInLevel)

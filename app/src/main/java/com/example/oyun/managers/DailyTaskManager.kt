@@ -20,8 +20,13 @@ class DailyTaskManager @Inject constructor(
 
     private var activeUser = "Misafir"
 
+    // Günlük görevler (her gün aynı görevler)
+    private val baseDailyTasks: List<DailyTask> by lazy {
+        DailyTaskData.dailyTasks
+    }
+
     init {
-        activeUser = prefs.getString("last_active_user", "Misafir") ?: "Misafir"
+        activeUser = prefs.getString("last_active_user", null) ?: profileManager.getActiveUser()
         checkDailyReset()
     }
 
@@ -32,11 +37,6 @@ class DailyTaskManager @Inject constructor(
         fun keyCompleted(user: String, taskId: Int) = "daily_${user}_${taskId}_completed"
     }
 
-    // Günlük görevler (her gün aynı görevler)
-    private val baseDailyTasks: List<DailyTask> by lazy {
-        DailyTaskData.dailyTasks
-    }
-
     // Günlük reset kontrolü
     private fun checkDailyReset() {
         val today = System.currentTimeMillis() / (1000 * 60 * 60 * 24)
@@ -44,19 +44,20 @@ class DailyTaskManager @Inject constructor(
 
         if (today != lastReset) {
             resetDailyTasks()
-            prefs.edit().putLong(LAST_RESET_DATE_KEY, today).apply()
+            prefs.edit().putLong(LAST_RESET_DATE_KEY, today).commit()
         }
     }
 
     // Günlük görevleri sıfırla - Null safe
     private fun resetDailyTasks() {
         try {
+            activeUser = prefs.getString("last_active_user", null) ?: profileManager.getActiveUser()
             val editor = prefs.edit()
             baseDailyTasks.forEach { task ->
                 editor.putInt(keyProgress(activeUser, task.id), 0)
                 editor.putBoolean(keyCompleted(activeUser, task.id), false)
             }
-            editor.apply()
+            editor.commit()
             Log.d("DailyTaskManager", "Günlük görevler sıfırlandı")
         } catch (e: Exception) {
             Log.e("DailyTaskManager", "Görevler sıfırlanırken hata: ${e.message}")

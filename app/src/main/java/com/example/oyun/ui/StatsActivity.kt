@@ -28,7 +28,7 @@ class StatsActivity : AppCompatActivity() {
     }
 
     private fun setupUI() {
-        binding.btnBack.setOnClickListener { finish() }
+        binding.header.btnBack.setOnClickListener { finish() }
         binding.tvUserName.text = profileManager.getActiveUserDisplayName()
     }
 

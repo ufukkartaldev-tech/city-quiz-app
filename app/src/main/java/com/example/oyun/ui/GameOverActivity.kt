@@ -11,6 +11,8 @@ import com.example.oyun.data.remote.AuthRepository
 import com.example.oyun.data.remote.FirebaseSyncService
 import com.example.oyun.databinding.ActivityGameOverBinding
 import com.example.oyun.managers.GambleManager
+import com.example.oyun.R
+import com.example.oyun.ui.main.JokerType
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -48,20 +50,6 @@ class GameOverActivity : AppCompatActivity() {
         val correctAnswers = intent.getIntExtra("correct_answers", 0)
         val totalQuestions = intent.getIntExtra("total_questions", 0)
         val level = intent.getIntExtra("level", 1)
-        
-        // Stats güncelle 📈
-        profileManager.updateStats(totalQuestions, correctAnswers, score)
-        
-        // Başarımları kontrol et 🏆
-        achievementManager.updateGameStats()
-        val gameWon = intent.getBooleanExtra("game_won", false)
-        
-        // Joker bilgilerini al
-        val jokerFiftyFifty = intent.getIntExtra("joker_fiftyfifty", 0)
-        val jokerSkip = intent.getIntExtra("joker_skip", 0)
-        val jokerGainLife = intent.getIntExtra("joker_gainlife", 0)
-
-        val accuracy = if (totalQuestions > 0) (correctAnswers * 100) / totalQuestions else 0
         val coinsEarned = score / 10 // Puanın %10'u kadar altın
 
         binding.scoreText.text = "$score"
@@ -69,11 +57,40 @@ class GameOverActivity : AppCompatActivity() {
         binding.correctAnswersText.text = "$correctAnswers"
         binding.totalQuestionsText.text = "$totalQuestions"
         binding.levelText.text = "$level"
-        
-        saveHighScore(score, correctAnswers, totalQuestions, level)
-        
-        // Joker, seviye ve altın bilgilerini kaydet
-        saveGameProgress(level, jokerFiftyFifty, jokerSkip, jokerGainLife, coinsEarned)
+
+        if (savedInstanceState == null) {
+            currentCoinsEarned = coinsEarned
+
+            // Stats güncelle 📈
+            profileManager.updateStats(totalQuestions, correctAnswers, score)
+            
+            // Başarımları kontrol et 🏆
+            achievementManager.updateGameStats()
+            
+            // Joker bilgilerini al
+            val jokerFiftyFifty = intent.getIntExtra("joker_fiftyfifty", 0)
+            val jokerSkip = intent.getIntExtra("joker_skip", 0)
+            val jokerGainLife = intent.getIntExtra("joker_gainlife", 0)
+
+            saveHighScore(score, correctAnswers, totalQuestions, level)
+            
+            // Joker, seviye ve altın bilgilerini kaydet
+            saveGameProgress(level, jokerFiftyFifty, jokerSkip, jokerGainLife, coinsEarned)
+        } else {
+            currentCoinsEarned = savedInstanceState.getInt("KEY_COINS_EARNED", coinsEarned)
+            isGambled = savedInstanceState.getBoolean("KEY_IS_GAMBLED", false)
+            if (isGambled) {
+                binding.btnDoubleOrNothing.isEnabled = false
+                binding.btnDoubleOrNothing.alpha = 0.5f
+                if (currentCoinsEarned > 0) {
+                    binding.tvCoinsEarned.text = "+$currentCoinsEarned Altın (KATLANDI! 🔥)"
+                    binding.tvCoinsEarned.setTextColor(android.graphics.Color.GREEN)
+                } else {
+                    binding.tvCoinsEarned.text = "0 Altın (Kaybettin! 💀)"
+                    binding.tvCoinsEarned.setTextColor(android.graphics.Color.RED)
+                }
+            }
+        }
 
         binding.retryButton.setOnClickListener {
             val intent = Intent(this, GameActivity::class.java)
@@ -89,8 +106,6 @@ class GameOverActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
-
-        currentCoinsEarned = coinsEarned
 
         // Giriş Animasyonları 🦾🎭
         val entryAnim = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up_bounce)
@@ -171,5 +186,11 @@ class GameOverActivity : AppCompatActivity() {
         profileManager.setJokerCount(JokerType.FIFTY_FIFTY, jokerFiftyFifty)
         profileManager.setJokerCount(JokerType.SKIP, jokerSkip)
         profileManager.setJokerCount(JokerType.GAIN_LIFE, jokerGainLife)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("KEY_COINS_EARNED", currentCoinsEarned)
+        outState.putBoolean("KEY_IS_GAMBLED", isGambled)
     }
 }

@@ -1,5 +1,7 @@
 package com.example.oyun.ui.shop
 
+import com.example.oyun.managers.ShopManager
+import com.example.oyun.ui.main.JokerType
 import com.example.oyun.ui.main.ProfileManager
 import io.mockk.*
 import org.junit.Assert.*
@@ -9,51 +11,49 @@ import org.junit.Test
 class ShopViewModelTest {
 
     private lateinit var viewModel: ShopViewModel
+    private lateinit var mockShopManager: ShopManager
     private lateinit var mockProfileManager: ProfileManager
 
     @Before
     fun setup() {
+        mockShopManager = mockk(relaxed = true)
         mockProfileManager = mockk(relaxed = true)
-        viewModel = ShopViewModel(mockProfileManager)
+        every { mockProfileManager.getCoins() } returns 500
+        viewModel = ShopViewModel(mockShopManager, mockProfileManager)
     }
 
     @Test
     fun `buyJoker should update coins and result success on successful purchase`() {
         // Given
-        val itemName = "Test Item"
-        val price = 100
-        every { mockProfileManager.spendCoins(price) } returns true
+        every { mockShopManager.buyJoker(JokerType.FIFTY_FIFTY) } returns true
         every { mockProfileManager.getCoins() } returns 500
 
         // When
-        viewModel.buyJoker(itemName, price, 1, 0, 0)
+        viewModel.buyJoker(JokerType.FIFTY_FIFTY)
 
         // Then
         assertEquals(500, viewModel.coins.value)
         assertTrue(viewModel.purchaseEvent.value is ShopViewModel.PurchaseResult.Success)
-        assertEquals(itemName, (viewModel.purchaseEvent.value as ShopViewModel.PurchaseResult.Success).itemName)
-        verify { mockProfileManager.addJokerRewards(1, 0, 0) }
+        assertEquals("50/50 Jokeri", (viewModel.purchaseEvent.value as ShopViewModel.PurchaseResult.Success).itemName)
+        verify { mockShopManager.buyJoker(JokerType.FIFTY_FIFTY) }
     }
 
     @Test
     fun `buyJoker should update result error on failed purchase`() {
         // Given
-        val price = 1000
-        every { mockProfileManager.spendCoins(price) } returns false
+        every { mockShopManager.buyJoker(JokerType.GAIN_LIFE) } returns false
 
         // When
-        viewModel.buyJoker("Expensive Item", price, 0, 0, 1)
+        viewModel.buyJoker(JokerType.GAIN_LIFE)
 
         // Then
         assertTrue(viewModel.purchaseEvent.value is ShopViewModel.PurchaseResult.Error)
-        verify(exactly = 0) { mockProfileManager.addJokerRewards(any(), any(), any()) }
     }
 
     @Test
     fun `buyMysteryBox should deduct 300 coins and trigger random reward`() {
         // Given
         val boxPrice = 300
-        every { mockProfileManager.getCoins() } returns 500
         every { mockProfileManager.spendCoins(boxPrice) } returns true
 
         // When
@@ -67,7 +67,8 @@ class ShopViewModelTest {
     @Test
     fun `clearEvent should reset purchaseEvent to null`() {
         // Given
-        viewModel.buyJoker("Item", 0, 1, 1, 1)
+        every { mockShopManager.buyJoker(JokerType.FIFTY_FIFTY) } returns true
+        viewModel.buyJoker(JokerType.FIFTY_FIFTY)
         assertNotNull(viewModel.purchaseEvent.value)
 
         // When

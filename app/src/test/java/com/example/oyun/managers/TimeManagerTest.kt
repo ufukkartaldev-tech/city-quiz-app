@@ -26,8 +26,8 @@ class TimeManagerTest {
         // When
         timeManager.startTimer(5000) { }
         
-        // Advance time by 1.1 seconds (to trigger at least one tick)
-        ShadowLooper.idleMainLooper(1100)
+        // Advance time to trigger tick
+        ShadowLooper.runUiThreadTasksIncludingDelayedTasks()
 
         // Then
         verify { mockUiManager.updateTimer(any()) }

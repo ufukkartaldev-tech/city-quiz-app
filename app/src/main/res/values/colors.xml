@@ -14,6 +14,9 @@
     <color name="glass_stroke">#FFFFFF</color>
     <color name="glass_stroke_highlight">#E1E4E8</color>
     <color name="glass_dark">#0D000000</color>
+    <color name="bg_glass">#1AFFFFFF</color>
+    <color name="bg_dark_gradient_end">#0F172A</color>
+    <color name="white_20">#33FFFFFF</color>
 
     <!-- Neon Accents -->
     <color name="neon_blue">#0091EA</color> 

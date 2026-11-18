@@ -2,6 +2,7 @@ package com.example.oyun.data.remote
 
 import android.util.Log
 import com.example.oyun.data.HighScore
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import kotlinx.coroutines.tasks.await
@@ -10,11 +11,12 @@ import javax.inject.Singleton
 
 @Singleton
 class HighScoreRemoteRepository @Inject constructor(
-    private val firestore: FirebaseFirestore
+    private val firestore: FirebaseFirestore,
+    private val auth: FirebaseAuth? = null
 ) {
 
     companion object {
-        private const val COLLECTION_HIGHSCORES = "highscores"
+        private const val COLLECTION_HIGHSCORES = "high_scores"
         private const val COLLECTION_PROFILES = "profiles"
     }
 
@@ -29,7 +31,7 @@ class HighScoreRemoteRepository @Inject constructor(
                 .await()
 
             val records = querySnapshot.documents.mapNotNull { doc ->
-                val name = doc.id
+                val name = doc.getString("userName") ?: doc.id
                 val coins = (doc.getLong("coins") ?: 0).toInt()
                 CoinRecord(name, coins)
             }
@@ -43,14 +45,17 @@ class HighScoreRemoteRepository @Inject constructor(
     suspend fun updateUserCoins(userName: String, coins: Int): Result<Unit> {
         return try {
             if (userName == "Misafir") return Result.success(Unit)
+            val uid = auth?.currentUser?.uid ?: userName
             
             val data = hashMapOf(
+                "userId" to uid,
+                "userName" to userName,
                 "coins" to coins,
                 "lastUpdated" to com.google.firebase.firestore.FieldValue.serverTimestamp()
             )
 
             firestore.collection(COLLECTION_PROFILES)
-                .document(userName)
+                .document(uid)
                 .set(data, com.google.firebase.firestore.SetOptions.merge())
                 .await()
 
@@ -63,7 +68,9 @@ class HighScoreRemoteRepository @Inject constructor(
 
     suspend fun uploadHighScore(highScore: HighScore): Result<Unit> {
         return try {
+            val uid = auth?.currentUser?.uid ?: highScore.userName
             val data = hashMapOf(
+                "userId" to uid,
                 "userName" to highScore.userName,
                 "score" to highScore.score,
                 "correctAnswers" to highScore.correctAnswers,
@@ -73,7 +80,7 @@ class HighScoreRemoteRepository @Inject constructor(
             )
 
             firestore.collection(COLLECTION_HIGHSCORES)
-                .document(highScore.userName + "_" + highScore.timestamp)
+                .document("${uid}_${highScore.timestamp}")
                 .set(data)
                 .await()
 

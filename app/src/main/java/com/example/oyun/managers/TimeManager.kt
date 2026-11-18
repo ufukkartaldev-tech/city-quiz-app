@@ -11,6 +11,7 @@ class TimeManager(private val uiManager: UIManager) {
         remainingTime = durationInMillis
         isPaused = false
         timer?.cancel()
+        uiManager.updateTimer((durationInMillis / 1000).toInt())
 
         timer = object : CountDownTimer(durationInMillis, 1000) {
             override fun onTick(millisUntilFinished: Long) {

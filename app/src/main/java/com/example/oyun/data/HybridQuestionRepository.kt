@@ -106,9 +106,6 @@ class HybridQuestionRepository @Inject constructor(
                             difficulty = "KOLAY",
                             explanation = "",
                             tags = "[]",
-                            isFavorite = false,
-                            lastAnsweredAt = 0L,
-                            answerCorrectnessCount = 0,
                             points = 10,
                             timeLimit = levelWrapper.timeLimitSeconds + 10,
                             isVerified = true,
@@ -120,7 +117,7 @@ class HybridQuestionRepository @Inject constructor(
                     }
                 }
                 
-                cachedQuestionDao.insertAll(cachedQuestions)
+                cachedQuestionDao.insertQuestions(cachedQuestions)
                 prefs.edit().putInt("json_seed_version", JSON_SEED_VERSION).apply()
                 Log.d(TAG, "✨ ${cachedQuestions.size} soru başarıyla veritabanına kaydedildi")
             }

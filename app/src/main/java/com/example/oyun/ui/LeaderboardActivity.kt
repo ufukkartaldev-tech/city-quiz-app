@@ -58,17 +58,12 @@ class LeaderboardActivity : AppCompatActivity() {
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
-
-        binding.swipeRefresh.setOnRefreshListener {
-            viewModel.loadLeaderboard(binding.tabLayout.selectedTabPosition)
-        }
     }
 
     private fun observeViewModel() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
-                    binding.swipeRefresh.isRefreshing = false
                     when (state) {
                         is LeaderboardViewModel.LeaderboardState.Loading -> {
                             binding.progressBar.visibility = View.VISIBLE

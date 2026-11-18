@@ -7,6 +7,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.oyun.R
 import com.example.oyun.data.GameRoom
 import com.example.oyun.databinding.ActivityMultiplayerMenuBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -150,7 +151,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
         val userId = auth.currentUser?.uid ?: return
         val userName = auth.currentUser?.displayName ?: "Oyuncu"
         
-        val roomId = db.collection("rooms").document().id
+        val roomId = db.collection("game_rooms").document().id
         val roomCode = if (isPrivate) Random.nextInt(100000, 999999).toString() else null
         val seed = System.currentTimeMillis() // Her iki oyuncu da aynı seed'i kullanacak
 
@@ -164,7 +165,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
             questionSeed = seed
         )
 
-        db.collection("rooms").document(roomId).set(room)
+        db.collection("game_rooms").document(roomId).set(room)
             .addOnSuccessListener {
                 startGame(roomId, isHost = true)
             }
@@ -176,7 +177,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
     private fun joinRandomRoom() {
         val userId = auth.currentUser?.uid ?: return
         
-        db.collection("rooms")
+        db.collection("game_rooms")
             .whereEqualTo("status", "WAITING")
             .whereEqualTo("isPrivate", false)
             .orderBy("roomId", Query.Direction.ASCENDING)
@@ -201,7 +202,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
     }
 
     private fun joinRoomByCode(code: String) {
-        db.collection("rooms")
+        db.collection("game_rooms")
             .whereEqualTo("roomCode", code)
             .whereEqualTo("status", "WAITING")
             .limit(1)
@@ -222,7 +223,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
     private fun joinRoomSafe(roomId: String) {
         val userId = auth.currentUser?.uid ?: return
         val userName = auth.currentUser?.displayName ?: "Misafir"
-        val roomRef = db.collection("rooms").document(roomId)
+        val roomRef = db.collection("game_rooms").document(roomId)
 
         db.runTransaction { transaction ->
             val snapshot = transaction.get(roomRef)

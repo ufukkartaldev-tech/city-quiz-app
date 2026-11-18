@@ -226,6 +226,12 @@ class GameViewModel @Inject constructor(
         _uiState.update { it.copy(jokerInventory = it.jokerInventory.copy(gainLife = it.jokerInventory.gainLife + 1)) }
     }
 
+    fun addLife() {
+        soundManager.playLevelUp()
+        _uiState.update { it.copy(lives = (it.lives + 1).coerceAtMost(maxLives)) }
+        saveGameState()
+    }
+
     private fun saveGameState() {
         val state = _uiState.value
         prefs.edit().apply {

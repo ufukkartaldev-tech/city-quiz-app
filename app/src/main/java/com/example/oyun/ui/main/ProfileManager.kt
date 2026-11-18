@@ -17,6 +17,8 @@ enum class JokerType {
     GAIN_LIFE 
 }
 
+typealias JokerCounts = ProfileManager.JokerCounts
+
 /**
  * Profil, seviye ve kaynak yönetimini sağlayan sınıf
  * Gümüşhane ilkelerine dayalı "Zırhlı" (Armored) tasarım.
@@ -37,6 +39,7 @@ class ProfileManager(
         fun keyScore(user: String) = "${PKG}${user}_score"
         fun keyLives(user: String) = "${PKG}${user}_lives"
         fun keyQuestionsAnswered(user: String) = "${PKG}${user}_questions_answered"
+        fun keyTotalQuestionsAnswered(user: String) = "${PKG}${user}_total_questions_answered"
         fun keyTotalQuestions(user: String) = "${PKG}${user}_lifetime_questions"
         fun keyTotalCorrect(user: String) = "${PKG}${user}_lifetime_correct"
         fun keyHighestScore(user: String) = "${PKG}${user}_highest_score"
@@ -54,6 +57,8 @@ class ProfileManager(
         fun keyJokerLife(user: String) = "${PKG}${user}_joker_life"
     }
 
+    fun getPrefs(): SharedPreferences = prefs
+
     fun isAdsRemoved(): Boolean {
         return prefs.getBoolean(keyRemoveAds(getActiveUser()), false)
     }
@@ -66,7 +71,7 @@ class ProfileManager(
      * Kullanıcı adını güvenli bir şekilde alır.
      * Eğer kullanıcı yoksa veya boşsa "Misafir" (Anonim) döner.
      */
-    private fun getActiveUser(): String {
+    fun getActiveUser(): String {
         val user = authRepository.getUserDisplayName()
         return if (user.isNullOrEmpty()) "Misafir" else user
     }

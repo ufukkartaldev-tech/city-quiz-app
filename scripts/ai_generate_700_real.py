@@ -16,8 +16,10 @@ except ImportError:
     print("pip install google-generativeai")
     exit(1)
 
-# API Key
-API_KEY = "AIzaSyDgvbD3gzCHty0l4-m75JHv31OlinAZSgc"
+# API Key from environment variable
+API_KEY = os.getenv("GEMINI_API_KEY")
+if not API_KEY:
+    raise ValueError("GEMINI_API_KEY environment variable is missing. Please set it before running this script.")
 genai.configure(api_key=API_KEY)
 
 # Model

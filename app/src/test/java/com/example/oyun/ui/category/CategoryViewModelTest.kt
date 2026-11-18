@@ -2,6 +2,7 @@ package com.example.oyun.ui.category
 
 import com.example.oyun.data.HybridQuestion
 import com.example.oyun.data.HybridQuestionRepository
+import com.example.oyun.ui.main.ProfileManager
 import io.mockk.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -94,15 +95,17 @@ class CategoryViewModelTest {
         // Then
         val art = viewModel.categories.value.find { it.code == "CULTURE_ART" }
         assertFalse(art?.isLocked ?: true) // Level low but pack purchased! 💎
+    }
+
     @Test
     fun `loadCategories should calculate correct counts for each category`() = runTest {
         // Given
         val questions = listOf(
-            createMockQuestion("İstanbul"), // TR_CITIES
-            createMockQuestion("Paris"),    // WORLD_CITIES
-            createMockQuestion("Efes"),     // HISTORY_ANTIQUE
-            createMockQuestion("Random"),    // GENERAL
-            createMockQuestion("Ankara")    // TR_CITIES
+            createMockQuestion("TR_CITIES"),
+            createMockQuestion("WORLD_CITIES"),
+            createMockQuestion("HISTORY_ANTIQUE"),
+            createMockQuestion("GENERAL"),
+            createMockQuestion("TR_CITIES")
         )
         coEvery { mockRepository.getAllQuestions() } returns questions
         every { mockProfileManager.getCurrentLevel() } returns 1

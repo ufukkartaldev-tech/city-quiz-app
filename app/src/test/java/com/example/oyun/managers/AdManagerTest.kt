@@ -1,14 +1,12 @@
 package com.example.oyun.managers
 
 import android.content.Context
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.rewarded.RewardedAd
+import com.example.oyun.ui.main.ProfileManager
 import io.mockk.*
+import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import com.google.common.truth.Truth.assertThat
+import javax.inject.Provider
 
 /**
  * Unit tests for AdManager
@@ -18,78 +16,53 @@ class AdManagerTest {
 
     private lateinit var adManager: AdManager
     private lateinit var mockContext: Context
+    private lateinit var mockProfileManager: ProfileManager
+    private lateinit var mockProfileProvider: Provider<ProfileManager>
 
     @Before
     fun setup() {
+        mockkStatic(com.google.android.gms.ads.MobileAds::class)
+        every { com.google.android.gms.ads.MobileAds.initialize(any(), any()) } just Runs
+        mockkConstructor(com.google.android.gms.ads.AdRequest.Builder::class)
+        every { anyConstructed<com.google.android.gms.ads.AdRequest.Builder>().build() } returns mockk(relaxed = true)
+        mockkStatic(com.google.android.gms.ads.interstitial.InterstitialAd::class)
+        mockkStatic(com.google.android.gms.ads.rewarded.RewardedAd::class)
+        every { com.google.android.gms.ads.interstitial.InterstitialAd.load(any(), any(), any<com.google.android.gms.ads.AdRequest>(), any()) } just Runs
+        every { com.google.android.gms.ads.rewarded.RewardedAd.load(any(), any(), any<com.google.android.gms.ads.AdRequest>(), any()) } just Runs
+        every { com.google.android.gms.ads.rewarded.RewardedAd.load(any(), any(), any<com.google.android.gms.ads.admanager.AdManagerAdRequest>(), any()) } just Runs
         mockContext = mockk(relaxed = true)
-        adManager = AdManager(mockContext)
-    }
-
-    @Test
-    fun `loadInterstitialAd should request ad load`() {
-        // Given - AdManager is initialized
-
-        // When
-        adManager.loadInterstitialAd()
-
-        // Then
-        // Verify that ad loading was initiated
-        // Note: This is a basic test. In real scenarios, you'd mock the AdLoader
-        assertThat(adManager).isNotNull()
-    }
-
-    @Test
-    fun `loadRewardedAd should request ad load`() {
-        // Given - AdManager is initialized
-
-        // When
-        adManager.loadRewardedAd()
-
-        // Then
-        assertThat(adManager).isNotNull()
-    }
-
-    @Test
-    fun `showInterstitialAd should not crash when ad not loaded`() {
-        // Given - No ad loaded
-
-        // When
-        val result = adManager.showInterstitialAd(mockk(relaxed = true)) {}
-
-        // Then
-        assertThat(result).isFalse() // Should return false when ad not ready
-    }
-
-    @Test
-    fun `showRewardedAd should not crash when ad not loaded`() {
-        // Given - No ad loaded
-
-        // When
-        val result = adManager.showRewardedAd(mockk(relaxed = true)) {}
-
-        // Then
-        assertThat(result).isFalse() // Should return false when ad not ready
+        mockProfileManager = mockk(relaxed = true)
+        mockProfileProvider = Provider { mockProfileManager }
+        adManager = AdManager(mockContext, mockProfileProvider)
     }
 
     @Test
     fun `isInterstitialAdReady should return false initially`() {
-        // Given - Fresh AdManager
-
-        // When
-        val isReady = adManager.isInterstitialAdReady()
-
-        // Then
-        assertThat(isReady).isFalse()
+        assertFalse(adManager.isInterstitialAdReady())
     }
 
     @Test
     fun `isRewardedAdReady should return false initially`() {
-        // Given - Fresh AdManager
+        assertFalse(adManager.isRewardedAdReady())
+    }
 
-        // When
-        val isReady = adManager.isRewardedAdReady()
+    @Test
+    fun `showInterstitialAd should trigger callback when ad not loaded`() {
+        var closed = false
+        adManager.showInterstitialAd(mockk(relaxed = true)) {
+            closed = true
+        }
+        assertTrue(closed)
+    }
 
-        // Then
-        assertThat(isReady).isFalse()
+    @Test
+    fun `showRewardedAd should trigger closed callback when ad not loaded`() {
+        var closed = false
+        var rewarded = false
+        adManager.showRewardedAd(mockk(relaxed = true), onRewarded = { rewarded = true }) {
+            closed = true
+        }
+        assertFalse(rewarded)
+        assertTrue(closed)
     }
 }

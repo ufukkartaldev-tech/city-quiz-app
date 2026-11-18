@@ -9,10 +9,10 @@ data class HighScore(
     val id: Int = 0,
     val userName: String,
     val score: Int,
-    val correctAnswers: Int,
-    val totalQuestions: Int,
-    val level: Int,
-    val timestamp: Long,
+    val correctAnswers: Int = 0,
+    val totalQuestions: Int = 0,
+    val level: Int = 1,
+    val timestamp: Long = System.currentTimeMillis(),
     val isSynced: Boolean = false
 )
 

@@ -63,14 +63,14 @@ service cloud.firestore {
         // Sadece kendi arkadaş listesini okuyabilir
         allow read: if isSignedIn() && isOwner(userId);
         
-        // Arkadaş ekleme (sadece arkadaşlık kabul edildiğinde)
-        allow create: if isSignedIn() && isOwner(userId);
+        // Arkadaş ekleme (kendi listesine veya arkadaşlık kabulünde karşılıklı ekleme)
+        allow create: if isSignedIn() && (isOwner(userId) || request.auth.uid == friendId);
         
         // Arkadaş güncelleme (online status vs.)
-        allow update: if isSignedIn() && isOwner(userId);
+        allow update: if isSignedIn() && (isOwner(userId) || request.auth.uid == friendId);
         
         // Arkadaş silme (unfriend)
-        allow delete: if isSignedIn() && isOwner(userId);
+        allow delete: if isSignedIn() && (isOwner(userId) || request.auth.uid == friendId);
       }
       
       // ============================================
@@ -83,6 +83,21 @@ service cloud.firestore {
         // Sadece kendi istatistiklerini yazabilir
         allow write: if isSignedIn() && isOwner(userId);
       }
+    }
+    
+    // ============================================
+    // PROFILES COLLECTION (Coins / Stats Leaderboard)
+    // ============================================
+    match /profiles/{userId} {
+      // Herkes profilleri okuyabilir (leaderboard için)
+      allow read: if isSignedIn();
+      
+      // Sadece kendi profilini oluşturabilir veya güncelleyebilir
+      allow create, update: if isSignedIn() && 
+                               (isOwner(userId) || request.auth.uid == request.resource.data.userId);
+      
+      // Profil silme yasak
+      allow delete: if false;
     }
     
     // ============================================
@@ -147,25 +162,25 @@ service cloud.firestore {
       
       // Oda oluşturma
       allow create: if isSignedIn() &&
-                       request.auth.uid == request.resource.data.hostUid &&
-                       request.resource.data.status == 'WAITING' &&
-                       request.resource.data.players.size() == 1 &&
-                       request.resource.data.players[0] == request.auth.uid;
+                       (request.auth.uid == request.resource.data.hostId || request.auth.uid == request.resource.data.hostUid) &&
+                       request.resource.data.status == 'WAITING';
       
-      // Oda güncelleme (oyuncu katılma, oyun başlatma)
+      // Oda güncelleme (oyuncu katılma, skor/emoji güncelleme, oyunu bitirme)
       allow update: if isSignedIn() &&
                        (
-                         // Host oyunu başlatabilir
-                         (request.auth.uid == resource.data.hostUid) ||
-                         // Oyuncu katılabilir (oda WAITING durumundaysa)
-                         (resource.data.status == 'WAITING' && 
-                          resource.data.players.size() < 2 &&
-                          !resource.data.players.hasAny([request.auth.uid]))
+                         // Host odayı güncelleyebilir
+                         (request.auth.uid == resource.data.hostId || request.auth.uid == resource.data.hostUid) ||
+                         // Oyuncu odaya katılabilir (WAITING durumunda)
+                         (resource.data.status == 'WAITING' && (resource.data.guestId == null || resource.data.guestId == '')) ||
+                         // Odadaki misafir oyuncu skor veya emoji güncelleyebilir
+                         (request.auth.uid == resource.data.guestId)
                        );
       
-      // Oda silme (sadece host)
+      // Oda silme (host veya odadaki oyuncu)
       allow delete: if isSignedIn() && 
-                       request.auth.uid == resource.data.hostUid;
+                       (request.auth.uid == resource.data.hostId || 
+                        request.auth.uid == resource.data.hostUid || 
+                        request.auth.uid == resource.data.guestId);
     }
     
     // ============================================

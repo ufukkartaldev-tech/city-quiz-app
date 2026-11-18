@@ -23,7 +23,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var consentManager: ConsentManager
-    private lateinit var profileManager: ProfileManager
+    @Inject
+    lateinit var profileManager: ProfileManager
     private lateinit var rewardedAdHandler: RewardedAdHandler
 
     @Inject
@@ -68,12 +69,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initializeManagers() {
-        profileManager = ProfileManager(
-            prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE),
-            authRepository = authRepository,
-            questionManager = questionManager
-        )
-
         rewardedAdHandler = RewardedAdHandler(
             context = this,
             adManager = adManager,

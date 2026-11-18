@@ -1,5 +1,6 @@
 package com.example.oyun.ui
 
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
@@ -348,8 +349,8 @@ class MultiplayerGameActivity : AppCompatActivity() {
         nextQuestionRunnable?.let { handler.removeCallbacks(it) }
         
         // "Gümüşhane Esnafı dükkânı açık bırakmaz!" 🦾🧹
-        // Eğer oyun doğal yollarla bitmediyse (GameOver dialoguna gelinmediyse) odayı temizle
-        if (!isGameFinishedForMe) {
+        // Eğer oyun doğal yollarla bitmediyse (GameOver dialoguna gelinmediyse) ve ekran döndürülmüyorsa odayı temizle
+        if (!isChangingConfigurations && !isGameFinishedForMe) {
             roomManager.abandonRoom()
         }
         

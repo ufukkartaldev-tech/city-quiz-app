@@ -3,6 +3,7 @@ package com.example.oyun.ui.main
 import android.content.SharedPreferences
 import com.example.oyun.data.QuestionManager
 import com.example.oyun.data.remote.AuthRepository
+import com.example.oyun.managers.HighScoreSyncManager
 import io.mockk.*
 import org.junit.Assert.*
 import org.junit.Before
@@ -15,6 +16,7 @@ class ProfileManagerCoinTest {
     private lateinit var mockEditor: SharedPreferences.Editor
     private lateinit var mockAuthRepo: AuthRepository
     private lateinit var mockQuestionManager: QuestionManager
+    private lateinit var mockSyncManager: HighScoreSyncManager
 
     private val testUser = "TestUser"
 
@@ -24,6 +26,7 @@ class ProfileManagerCoinTest {
         mockEditor = mockk(relaxed = true)
         mockAuthRepo = mockk()
         mockQuestionManager = mockk()
+        mockSyncManager = mockk(relaxed = true)
 
         every { mockPrefs.edit() } returns mockEditor
         every { mockEditor.putInt(any(), any()) } returns mockEditor
@@ -32,7 +35,7 @@ class ProfileManagerCoinTest {
         every { mockAuthRepo.getActiveUser() } returns testUser
         every { mockAuthRepo.getUserDisplayName() } returns testUser
 
-        profileManager = ProfileManager(mockPrefs, mockAuthRepo, mockQuestionManager)
+        profileManager = ProfileManager(mockPrefs, mockAuthRepo, mockQuestionManager, mockSyncManager)
     }
 
     @Test
@@ -125,9 +128,9 @@ class ProfileManagerCoinTest {
     @Test
     fun `getJokerCounts should return correct counts from preferences`() {
         // Given
-        every { mockPrefs.getInt("profile_${testUser}_joker_fiftyfifty_count", 0) } returns 2
-        every { mockPrefs.getInt("profile_${testUser}_joker_skip_count", 0) } returns 3
-        every { mockPrefs.getInt("profile_${testUser}_joker_gainlife_count", 0) } returns 1
+        every { mockPrefs.getInt(ProfileManager.keyJokerFifty(testUser), 0) } returns 2
+        every { mockPrefs.getInt(ProfileManager.keyJokerSkip(testUser), 0) } returns 3
+        every { mockPrefs.getInt(ProfileManager.keyJokerLife(testUser), 0) } returns 1
 
         // When
         val result = profileManager.getJokerCounts()
@@ -141,17 +144,17 @@ class ProfileManagerCoinTest {
     @Test
     fun `addJokerRewards should increment joker counts and save to preferences`() {
         // Given
-        every { mockPrefs.getInt("profile_${testUser}_joker_fiftyfifty_count", 0) } returns 1
-        every { mockPrefs.getInt("profile_${testUser}_joker_skip_count", 0) } returns 1
-        every { mockPrefs.getInt("profile_${testUser}_joker_gainlife_count", 0) } returns 0
+        every { mockPrefs.getInt(ProfileManager.keyJokerFifty(testUser), 0) } returns 1
+        every { mockPrefs.getInt(ProfileManager.keyJokerSkip(testUser), 0) } returns 1
+        every { mockPrefs.getInt(ProfileManager.keyJokerLife(testUser), 0) } returns 0
 
         // When
         profileManager.addJokerRewards(1, 1, 1)
 
         // Then
-        verify { mockEditor.putInt("profile_${testUser}_joker_fiftyfifty_count", 2) }
-        verify { mockEditor.putInt("profile_${testUser}_joker_skip_count", 2) }
-        verify { mockEditor.putInt("profile_${testUser}_joker_gainlife_count", 1) }
+        verify { mockEditor.putInt(ProfileManager.keyJokerFifty(testUser), 2) }
+        verify { mockEditor.putInt(ProfileManager.keyJokerSkip(testUser), 2) }
+        verify { mockEditor.putInt(ProfileManager.keyJokerLife(testUser), 1) }
         verify(atLeast = 1) { mockEditor.apply() }
     }
 }

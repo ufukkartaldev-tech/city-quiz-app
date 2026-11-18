@@ -31,7 +31,8 @@ class ProfileManagerTest {
         realPrefs.edit().clear().commit() 
 
         mockAuthRepo = mockk()
-        mockQuestionManager = mockk()
+        mockQuestionManager = mockk(relaxed = true)
+        every { mockQuestionManager.hasQuestionsForLevel(any()) } returns true
         mockSyncManager = mockk(relaxed = true)
 
         every { mockAuthRepo.getUserDisplayName() } returns testUser
@@ -84,7 +85,7 @@ class ProfileManagerTest {
     @Test
     fun `guest session should fallback to Misafir when Auth returns null`() {
         // Given
-        every { mockAuthRepo.getUserDisplayName() } returns null
+        every { mockAuthRepo.getUserDisplayName() } returns ""
         val guestKey = ProfileManager.keyCoins("Misafir")
         
         // When

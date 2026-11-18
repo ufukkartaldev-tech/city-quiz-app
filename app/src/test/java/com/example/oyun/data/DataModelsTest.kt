@@ -51,7 +51,7 @@ class DataModelsTest {
         val requiredIds = listOf(
             "first_game", "first_level", "questions_25", "questions_100",
             "streak_5", "level_no_joker", "reach_level_5", "reach_level_8",
-            "games_10", "perfect_game"
+            "games_10", "perfect_game", "mp_first_win", "mp_wins_10"
         )
         
         assertTrue(ids.containsAll(requiredIds))

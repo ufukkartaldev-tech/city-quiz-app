@@ -15,6 +15,10 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import android.content.SharedPreferences
+import com.example.oyun.ui.game.GameViewModel
+import com.example.oyun.managers.SoundManager
+import com.example.oyun.managers.ComboManager
+import com.example.oyun.ui.main.ProfileManager
 
 /**
  * GameViewModel için unit testler
@@ -32,6 +36,9 @@ class GameViewModelTest {
     private lateinit var mockRepository: QuestionRepository
     private lateinit var mockAchievementManager: AchievementManager
     private lateinit var mockDailyTaskManager: DailyTaskManager
+    private lateinit var mockSoundManager: SoundManager
+    private lateinit var mockComboManager: ComboManager
+    private lateinit var mockProfileManager: ProfileManager
     private lateinit var mockPrefs: SharedPreferences
     private lateinit var mockEditor: SharedPreferences.Editor
 
@@ -43,8 +50,16 @@ class GameViewModelTest {
         mockRepository = mockk(relaxed = true)
         mockAchievementManager = mockk(relaxed = true)
         mockDailyTaskManager = mockk(relaxed = true)
+        mockSoundManager = mockk(relaxed = true)
+        mockComboManager = mockk(relaxed = true)
+        mockProfileManager = mockk(relaxed = true)
         mockPrefs = mockk(relaxed = true)
         mockEditor = mockk(relaxed = true)
+
+        every { mockProfileManager.getActiveUserDisplayName() } returns "TestUser"
+        every { mockProfileManager.getJokerCounts() } returns com.example.oyun.ui.main.ProfileManager.JokerCounts(3, 3, 3)
+        every { mockProfileManager.useJoker(any()) } returns true
+        every { mockComboManager.calculateScore(any(), any(), any()) } returns 10
 
         // SharedPreferences mock davranışları
         every { mockPrefs.edit() } returns mockEditor
@@ -57,6 +72,9 @@ class GameViewModelTest {
             mockRepository,
             mockAchievementManager,
             mockDailyTaskManager,
+            mockSoundManager,
+            mockComboManager,
+            mockProfileManager,
             mockPrefs
         )
     }
@@ -85,7 +103,7 @@ class GameViewModelTest {
         val state = viewModel.uiState.value
         assertThat(state.currentLevel).isEqualTo(1)
         assertThat(state.score).isEqualTo(0)
-        assertThat(state.lives).isEqualTo(3)
+        assertThat(state.lives).isEqualTo(5)
         assertThat(state.questionsAnsweredInLevel).isEqualTo(0)
         assertThat(state.isLoading).isFalse()
         verify { mockRepository.loadQuestionsForLevel(startLevel) }
@@ -112,7 +130,7 @@ class GameViewModelTest {
         // Then
         val state = viewModel.uiState.value
         assertThat(state.score).isEqualTo(initialScore + 10)
-        assertThat(state.lives).isEqualTo(3)
+        assertThat(state.lives).isEqualTo(5)
         assertThat(state.questionsAnsweredInLevel).isEqualTo(1)
         verify { mockDailyTaskManager.onCorrectAnswer() }
     }
@@ -153,10 +171,11 @@ class GameViewModelTest {
         viewModel.startGame(1)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // When - 3 yanlış cevap ver
-        viewModel.handleAnswer(isCorrect = false)
-        viewModel.handleAnswer(isCorrect = false)
-        viewModel.handleAnswer(isCorrect = false)
+        // When - 5 yanlış cevap ver (5 can)
+        repeat(5) {
+            viewModel.handleAnswer(isCorrect = false)
+            viewModel.loadNextQuestion()
+        }
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Then
@@ -167,7 +186,7 @@ class GameViewModelTest {
     @Test
     fun `useFiftyFiftyJoker should decrease joker count`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_joker_fiftyfifty_count", 0) } returns 3
+        every { mockProfileManager.getJokerCounts() } returns com.example.oyun.ui.main.ProfileManager.JokerCounts(3, 3, 3)
         viewModel.startGame(1)
         testDispatcher.scheduler.advanceUntilIdle()
 
@@ -184,7 +203,7 @@ class GameViewModelTest {
     @Test
     fun `useSkipJoker should skip question and increase answered count`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_joker_skip_count", 0) } returns 2
+        every { mockProfileManager.getJokerCounts() } returns com.example.oyun.ui.main.ProfileManager.JokerCounts(2, 2, 2)
         val testQuestion = Question(
             questionText = "Test?",
             options = listOf("A", "B", "C", "D"),

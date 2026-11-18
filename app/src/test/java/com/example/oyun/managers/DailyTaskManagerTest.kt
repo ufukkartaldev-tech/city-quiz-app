@@ -1,7 +1,7 @@
 package com.example.oyun.managers
 
 import android.content.Context
-import androidx.test.core.`app`.ApplicationProvider
+import androidx.test.core.app.ApplicationProvider
 import com.example.oyun.data.QuestionManager
 import com.example.oyun.data.remote.AuthRepository
 import com.example.oyun.ui.main.ProfileManager

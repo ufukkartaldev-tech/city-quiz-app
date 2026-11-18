@@ -31,7 +31,7 @@
         <!-- AdMob için gerekli meta-data -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-1334433458655438~8781985482" />
+            android:value="${admobAppId}" />
 
         <!-- AD_SERVICES_CONFIG çakışmasını çözmek için -->
         <property

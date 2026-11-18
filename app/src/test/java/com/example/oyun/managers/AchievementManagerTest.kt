@@ -110,7 +110,7 @@ class AchievementManagerTest {
     @Test
     fun `checkQuestionsMilestone should unlock questions_100 achievement`() {
         // Given
-        every { mockPrefs.getInt("profile_TestUser_total_correct", 0) } returns 100
+        every { mockPrefs.getInt("profile_TestUser_lifetime_correct", 0) } returns 100
 
         // When
         achievementManager.checkQuestionsMilestone()

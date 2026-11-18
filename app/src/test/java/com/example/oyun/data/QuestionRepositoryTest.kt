@@ -24,7 +24,7 @@ class QuestionRepositoryTest {
             Question(questionText = "Q1", options = emptyList(), correctAnswerIndex = 0),
             Question(questionText = "Q2", options = emptyList(), correctAnswerIndex = 0)
         )
-        every { mockQuestionManager.getQuestionsForLevel(1) } returns questions
+        every { mockQuestionManager.getQuestionsForGlobalLevel(1) } returns questions
 
         // When
         repository.loadQuestionsForLevel(1)
@@ -41,8 +41,8 @@ class QuestionRepositoryTest {
     @Test
     fun `hasQuestionsForLevel should return correct boolean`() {
         // Given
-        every { mockQuestionManager.getQuestionsForLevel(1) } returns listOf(mockk())
-        every { mockQuestionManager.getQuestionsForLevel(2) } returns emptyList()
+        every { mockQuestionManager.getQuestionsForGlobalLevel(1) } returns listOf(mockk())
+        every { mockQuestionManager.getQuestionsForGlobalLevel(2) } returns emptyList()
 
         // When & Then
         assertTrue(repository.hasQuestionsForLevel(1))

@@ -17,7 +17,7 @@ class RoomManagerTest {
     fun setup() {
         mockDb = mockk(relaxed = true)
         mockDocRef = mockk(relaxed = true)
-        every { mockDb.collection("rooms").document(roomId) } returns mockDocRef
+        every { mockDb.collection("game_rooms").document(roomId) } returns mockDocRef
     }
 
     @Test

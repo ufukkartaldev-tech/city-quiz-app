@@ -11,18 +11,20 @@ class LevelRewardManagerTest {
     private lateinit var rewardManager: LevelRewardManager
     private lateinit var mockPrefs: SharedPreferences
     private lateinit var mockEditor: SharedPreferences.Editor
+    private lateinit var mockAuthRepository: com.example.oyun.data.remote.AuthRepository
     private val testUser = "TDD_Player"
 
     @Before
     fun setup() {
         mockPrefs = mockk(relaxed = true)
         mockEditor = mockk(relaxed = true)
+        mockAuthRepository = mockk(relaxed = true)
+        every { mockAuthRepository.getActiveUser() } returns testUser
         every { mockPrefs.edit() } returns mockEditor
         every { mockEditor.putBoolean(any(), any()) } returns mockEditor
         every { mockEditor.apply() } just Runs
         
-        // Sınıf henüz yok, birazdan oluşturacağız
-        rewardManager = LevelRewardManager(mockPrefs, testUser)
+        rewardManager = LevelRewardManager(mockPrefs, mockAuthRepository)
     }
 
     @Test

@@ -6,10 +6,12 @@ import android.os.CountDownTimer
 import android.view.animation.DecelerateInterpolator
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.oyun.R
 import com.example.oyun.data.QuestionManager
 import com.example.oyun.data.remote.AuthRepository
 import com.example.oyun.databinding.ActivityLuckyWheelBinding
 import com.example.oyun.ui.main.ProfileManager
+import com.airbnb.lottie.LottieAnimationView
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
 import javax.inject.Inject
@@ -18,7 +20,8 @@ import javax.inject.Inject
 class LuckyWheelActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLuckyWheelBinding
-    private lateinit var profileManager: ProfileManager
+    @Inject
+    lateinit var profileManager: ProfileManager
 
     @Inject
     lateinit var questionManager: QuestionManager
@@ -44,19 +47,13 @@ class LuckyWheelActivity : AppCompatActivity() {
         binding = ActivityLuckyWheelBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        profileManager = ProfileManager(
-            prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE),
-            authRepository = authRepository,
-            questionManager = questionManager
-        )
-
         setupUI()
         checkSpinAvailability()
         playEntryAnimations()
     }
 
     private fun setupUI() {
-        binding.btnBack.setOnClickListener { finish() }
+        binding.header.btnBack.setOnClickListener { finish() }
         
         binding.btnSpin.setOnClickListener {
             if (!isSpinning) {
@@ -137,7 +134,7 @@ class LuckyWheelActivity : AppCompatActivity() {
         // Saat yönünde (clockwise) dönüş için derece hesapla
         val targetDegree = (randomRotations * 360f) + (targetIndex * degreesPerItem)
 
-        binding.wheelContainer.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.shake))
+        binding.wheelMainContainer.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.shake))
 
         binding.wheelRotatingContent.animate()
             .rotationBy(targetDegree)

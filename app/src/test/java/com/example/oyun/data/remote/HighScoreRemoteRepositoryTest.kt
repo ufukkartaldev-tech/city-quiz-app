@@ -34,17 +34,9 @@ class HighScoreRemoteRepositoryTest {
         val score = HighScore(userName = "Hero", score = 500)
         val mockCollection = mockk<CollectionReference>()
         val mockDocRef = mockk<DocumentReference>()
-        val mockTask = mockk<Task<Void>>()
-
         every { mockFirestore.collection(any()) } returns mockCollection
         every { mockCollection.document(any()) } returns mockDocRef
-        every { mockDocRef.set(any()) } returns mockTask
-        
-        // Task'ı "başarılı" gösteriyoruz
-        every { mockTask.isComplete } returns true
-        every { mockTask.isSuccessful } returns true
-        every { mockTask.exception } returns null
-        every { mockTask.result } returns null
+        every { mockDocRef.set(any()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
 
         // When
         val result = repository.uploadHighScore(score)
@@ -60,16 +52,10 @@ class HighScoreRemoteRepositoryTest {
         val score = HighScore(userName = "Unlucky", score = 10)
         val mockCollection = mockk<CollectionReference>()
         val mockDocRef = mockk<DocumentReference>()
-        val mockTask = mockk<Task<Void>>()
 
         every { mockFirestore.collection(any()) } returns mockCollection
         every { mockCollection.document(any()) } returns mockDocRef
-        every { mockDocRef.set(any()) } returns mockTask
-        
-        // Task "başarısız"
-        every { mockTask.isComplete } returns true
-        every { mockTask.isSuccessful } returns false
-        every { mockTask.exception } returns Exception("Firestore Down")
+        every { mockDocRef.set(any()) } returns com.google.android.gms.tasks.Tasks.forException(Exception("Firestore Down"))
 
         // When
         val result = repository.uploadHighScore(score)

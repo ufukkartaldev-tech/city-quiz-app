@@ -11,9 +11,9 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 
 /**
  * FriendsRepository Unit Tests
@@ -145,7 +145,7 @@ class FriendsRepositoryTest {
         every { mockUserDoc.getString("username") } returns "testuser"
         every { mockUserDoc.getString("photoUrl") } returns "photo.jpg"
         
-        val mockUserDocRef = mockk<DocumentReference>()
+        val mockUserDocRef = mockk<DocumentReference>(relaxed = true)
         every { mockUsersCollection.document(testUserId) } returns mockUserDocRef
         every { mockUserDocRef.get() } returns Tasks.forResult(mockUserDoc)
 
@@ -163,7 +163,7 @@ class FriendsRepositoryTest {
         val mockFriendDoc = mockk<DocumentSnapshot>()
         every { mockFriendDoc.exists() } returns false
         val mockFriendDocRef = mockk<DocumentReference>()
-        every { mockUsersCollection.document(testUserId).collection("friends").document(testFriendId) } returns mockFriendDocRef
+        every { mockUserDocRef.collection("friends").document(testFriendId) } returns mockFriendDocRef
         every { mockFriendDocRef.get() } returns Tasks.forResult(mockFriendDoc)
 
         // Mock request creation
@@ -248,8 +248,8 @@ class FriendsRepositoryTest {
         val mockUserDoc1 = createMockUserDocumentSnapshot(testUserId, "user1")
         val mockUserDoc2 = createMockUserDocumentSnapshot(testFriendId, "friend1")
         
-        val mockUserDocRef1 = mockk<DocumentReference>()
-        val mockUserDocRef2 = mockk<DocumentReference>()
+        val mockUserDocRef1 = mockk<DocumentReference>(relaxed = true)
+        val mockUserDocRef2 = mockk<DocumentReference>(relaxed = true)
         every { mockUsersCollection.document(testUserId) } returns mockUserDocRef1
         every { mockUsersCollection.document(testFriendId) } returns mockUserDocRef2
         every { mockUserDocRef1.get() } returns Tasks.forResult(mockUserDoc1)

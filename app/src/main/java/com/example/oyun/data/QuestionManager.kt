@@ -101,6 +101,10 @@ class QuestionManager @Inject constructor(
         return questionsByCategoryAndLevel[category]?.get(level)?.isNotEmpty() == true
     }
 
+    fun hasQuestionsForLevel(level: Int): Boolean {
+        return questionsByCategoryAndLevel.values.any { it[level]?.isNotEmpty() == true }
+    }
+
     fun getRandomJokerQuestion(): JokerQuestion? {
         return allJokerQuestions.randomOrNull()
     }

@@ -113,8 +113,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideHighScoreRemoteRepository(firestore: FirebaseFirestore): HighScoreRemoteRepository {
-        return HighScoreRemoteRepository(firestore)
+    fun provideHighScoreRemoteRepository(firestore: FirebaseFirestore, auth: FirebaseAuth): HighScoreRemoteRepository {
+        return HighScoreRemoteRepository(firestore, auth)
     }
 
     @Provides

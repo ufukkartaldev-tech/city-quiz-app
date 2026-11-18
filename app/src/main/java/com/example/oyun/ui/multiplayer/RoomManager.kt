@@ -21,7 +21,7 @@ class RoomManager(
     private var roomListener: ListenerRegistration? = null
 
     fun startListening() {
-        val roomRef = db.collection("rooms").document(roomId)
+        val roomRef = db.collection("game_rooms").document(roomId)
         
         roomListener = roomRef.addSnapshotListener { snapshot, error ->
             if (error != null) {
@@ -52,23 +52,23 @@ class RoomManager(
             field to com.google.firebase.firestore.FieldValue.increment(scoreToAdd.toLong())
         )
         
-        db.collection("rooms").document(roomId).update(updates)
+        db.collection("game_rooms").document(roomId).update(updates)
     }
 
     fun sendEmoji(emoji: String) {
         val update = hashMapOf<String, Any>(
             "lastEmoji" to "${userId}|${emoji}|${System.currentTimeMillis()}"
         )
-        db.collection("rooms").document(roomId).update(update)
+        db.collection("game_rooms").document(roomId).update(update)
     }
 
     fun markAsFinished() {
         val field = if (isHost) "hostFinished" else "guestFinished"
-        db.collection("rooms").document(roomId).update(field, true)
+        db.collection("game_rooms").document(roomId).update(field, true)
     }
 
     fun abandonRoom() {
         // "Dükkânı kapatıp kaçma, odayı temizle!" 🦾🧹
-        db.collection("rooms").document(roomId).delete()
+        db.collection("game_rooms").document(roomId).delete()
     }
 }
