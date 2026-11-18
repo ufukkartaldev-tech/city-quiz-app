@@ -128,6 +128,72 @@ class FriendsRepository @Inject constructor(
             Result.failure(e)
         }
     }
+
+    /**
+     * Kullanıcı adı veya e-posta sorgusu ile arkadaşlık isteği gönder
+     */
+    suspend fun sendFriendRequestByQuery(query: String): Result<String> {
+        return try {
+            val trimmed = query.trim()
+            if (trimmed.isEmpty()) {
+                return Result.failure(IllegalArgumentException("Kullanıcı adı veya e-posta boş olamaz"))
+            }
+
+            val currentUser = auth.currentUser ?: return Result.failure(IllegalStateException("Not logged in"))
+            val currentUid = currentUser.uid
+
+            // 1. Username ile tam eşleşme
+            var userDoc = usersCollection
+                .whereEqualTo("username", trimmed)
+                .limit(1)
+                .get()
+                .await()
+                .documents
+                .firstOrNull()
+
+            // 2. Email ile tam eşleşme
+            if (userDoc == null) {
+                userDoc = usersCollection
+                    .whereEqualTo("email", trimmed)
+                    .limit(1)
+                    .get()
+                    .await()
+                    .documents
+                    .firstOrNull()
+            }
+
+            // 3. Prefix search (eğer tam eşleşmediyse)
+            if (userDoc == null) {
+                userDoc = usersCollection
+                    .whereGreaterThanOrEqualTo("username", trimmed)
+                    .whereLessThanOrEqualTo("username", trimmed + "\uf8ff")
+                    .limit(1)
+                    .get()
+                    .await()
+                    .documents
+                    .firstOrNull()
+            }
+
+            if (userDoc == null) {
+                return Result.failure(NoSuchElementException("Kullanıcı bulunamadı: $trimmed"))
+            }
+
+            val targetUid = userDoc.id
+            if (targetUid == currentUid) {
+                return Result.failure(IllegalArgumentException("Kendinize arkadaşlık isteği gönderemezsiniz"))
+            }
+
+            val targetUsername = userDoc.getString("username") ?: trimmed
+            val sendResult = sendFriendRequest(targetUid)
+            if (sendResult.isSuccess) {
+                Result.success(targetUsername)
+            } else {
+                Result.failure(sendResult.exceptionOrNull() ?: Exception("İstek gönderilemedi"))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
     
     /**
      * Gelen arkadaşlık isteklerini dinle (real-time)
