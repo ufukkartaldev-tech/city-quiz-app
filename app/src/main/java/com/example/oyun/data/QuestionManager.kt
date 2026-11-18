@@ -108,6 +108,20 @@ class QuestionManager @Inject constructor(
     fun getRandomJokerQuestion(): JokerQuestion? {
         return allJokerQuestions.randomOrNull()
     }
+
+    /**
+     * Tüm şehir sorularını çok oyunculu soru formatında döner.
+     */
+    fun getAllMultiplayerQuestions(): List<MultiplayerQuestion> {
+        if (!::questionsByCategoryAndLevel.isInitialized) return emptyList()
+        return questionsByCategoryAndLevel.values.flatMap { it.values.flatten() }.map { q ->
+            MultiplayerQuestion(
+                questionText = q.questionText,
+                options = q.options,
+                correctAnswerIndex = q.correctAnswerIndex
+            )
+        }
+    }
 }
 
 // JSON verisini Uygulama Soru formatına çeviren yardımcı fonksiyon

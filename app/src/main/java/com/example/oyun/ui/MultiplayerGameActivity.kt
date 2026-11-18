@@ -21,6 +21,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
 
     @Inject lateinit var profileManager: ProfileManager
     @Inject lateinit var achievementManager: com.example.oyun.managers.AchievementManager
+    @Inject lateinit var questionManager: com.example.oyun.data.QuestionManager
     
     private lateinit var binding: ActivityMultiplayerGameBinding
     private lateinit var uiManager: MultiplayerUIManager
@@ -236,8 +237,16 @@ class MultiplayerGameActivity : AppCompatActivity() {
             "PLAYING" -> {
                 // Soruları seed ile initialize et (sadece bir kere)
                 if (!areQuestionsInitialized) {
-                    val random = java.util.Random(room.questionSeed)
-                    questions = MultiplayerQuestions.questionSet.map { it.shuffled(random) }
+                    val availableQuestions = try {
+                        questionManager.getAllMultiplayerQuestions()
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
+                    questions = MultiplayerQuestions.getQuestionsForGame(
+                        seed = room.questionSeed,
+                        count = 10,
+                        sourceQuestions = availableQuestions
+                    )
                     areQuestionsInitialized = true
                 }
 

@@ -50,4 +50,8 @@ class QuestionRepository @Inject constructor(
     fun getRandomJokerQuestion(): JokerQuestion? {
         return questionManager.getRandomJokerQuestion()
     }
+
+    fun getAllMultiplayerQuestions(): List<MultiplayerQuestion> {
+        return questionManager.getAllMultiplayerQuestions()
+    }
 }
