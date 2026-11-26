@@ -4,14 +4,18 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.oyun.R
 import com.example.oyun.data.GameRoom
 import com.example.oyun.databinding.ActivityMultiplayerGameBinding
 import com.example.oyun.ui.main.ProfileManager
 import com.example.oyun.ui.multiplayer.*
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -22,16 +26,16 @@ class MultiplayerGameActivity : AppCompatActivity() {
     @Inject lateinit var profileManager: ProfileManager
     @Inject lateinit var achievementManager: com.example.oyun.managers.AchievementManager
     @Inject lateinit var questionManager: com.example.oyun.data.QuestionManager
+
+    private val viewModel: MultiplayerViewModel by viewModels()
     
     private lateinit var binding: ActivityMultiplayerGameBinding
     private lateinit var uiManager: MultiplayerUIManager
     private lateinit var timer: MultiplayerTimer
-    private lateinit var roomManager: RoomManager
     private lateinit var gameOverDialog: GameOverDialogManager
     private val handler = Handler(Looper.getMainLooper())
     private var nextQuestionRunnable: Runnable? = null
 
-    private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
     private val userId: String
         get() = auth.currentUser?.uid ?: ""
@@ -56,7 +60,25 @@ class MultiplayerGameActivity : AppCompatActivity() {
 
         initializeManagers()
         setupClickListeners()
-        roomManager.startListening()
+        observeViewModel()
+        viewModel.startListening(roomId)
+    }
+
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.roomState.collect { room ->
+                        room?.let { handleRoomUpdate(it) }
+                    }
+                }
+                launch {
+                    viewModel.errorEvents.collect { errorMessage ->
+                        handleRoomError(errorMessage)
+                    }
+                }
+            }
+        }
     }
 
     private fun validateIntent(): Boolean {
@@ -79,15 +101,6 @@ class MultiplayerGameActivity : AppCompatActivity() {
             binding = binding,
             timePerQuestion = TIME_PER_QUESTION,
             onTimeUp = ::handleTimeUp
-        )
-        
-        roomManager = RoomManager(
-            db = db,
-            roomId = roomId,
-            userId = userId,
-            isHost = isHost,
-            onRoomUpdate = ::handleRoomUpdate,
-            onError = ::handleRoomError
         )
     }
 
@@ -172,7 +185,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
         androidx.appcompat.app.AlertDialog.Builder(this)
             .setTitle("Bir Emoji Seç")
             .setItems(emojis) { _, which ->
-                roomManager.sendEmoji(emojis[which])
+                viewModel.sendEmoji(roomId, userId, emojis[which])
             }
             .show()
     }
@@ -294,7 +307,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
         val score = calculateScore(isCorrect)
 
         displayAnswerFeedback(isCorrect, score)
-        roomManager.updateScore(score)
+        viewModel.updateScore(roomId, isHost, score)
 
         // Hızlıca sonraki soruya geç (Güvenli şekilde 🦾)
         nextQuestionRunnable = Runnable {
@@ -328,7 +341,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
     private fun finishGameForMe() {
         isGameFinishedForMe = true
         uiManager.showGameFinished()
-        roomManager.markAsFinished()
+        viewModel.markAsFinished(roomId, isHost)
     }
 
     private var isRewardHandled = false
@@ -360,10 +373,10 @@ class MultiplayerGameActivity : AppCompatActivity() {
         // "Gümüşhane Esnafı dükkânı açık bırakmaz!" 🦾🧹
         // Eğer oyun doğal yollarla bitmediyse (GameOver dialoguna gelinmediyse) ve ekran döndürülmüyorsa odayı temizle
         if (!isChangingConfigurations && !isGameFinishedForMe) {
-            roomManager.abandonRoom()
+            viewModel.abandonRoom(roomId)
         }
         
-        roomManager.stopListening()
+        viewModel.stopListening()
     }
 
     private data class PlayerScores(

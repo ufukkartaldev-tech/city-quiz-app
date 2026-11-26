@@ -1,30 +1,34 @@
 package com.example.oyun.ui.multiplayer
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
-import com.example.oyun.data.Question
-import com.google.firebase.firestore.*
-import io.mockk.*
+import com.example.oyun.data.GameRoom
+import com.google.firebase.firestore.CollectionReference
+import com.google.firebase.firestore.DocumentReference
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.EventListener
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.ListenerRegistration
+import io.mockk.clearAllMocks
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.slot
+import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.*
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 
-/**
- * MultiplayerViewModel Unit Tests
- * 
- * Test Coverage:
- * - Game room creation
- * - Player matching
- * - Real-time sync
- * - Score updates
- * - Game state management
- */
 @ExperimentalCoroutinesApi
 class MultiplayerViewModelTest {
 
@@ -34,6 +38,7 @@ class MultiplayerViewModelTest {
     private lateinit var viewModel: MultiplayerViewModel
     private lateinit var mockFirestore: FirebaseFirestore
     private lateinit var mockGameRoomsCollection: CollectionReference
+    private lateinit var mockDocRef: DocumentReference
     private val testDispatcher = StandardTestDispatcher()
 
     private val testUserId = "test_user_123"
@@ -42,13 +47,15 @@ class MultiplayerViewModelTest {
     @Before
     fun setup() {
         Dispatchers.setMain(testDispatcher)
-        
+
         mockFirestore = mockk(relaxed = true)
         mockGameRoomsCollection = mockk(relaxed = true)
-        
-        every { mockFirestore.collection("game_rooms") } returns mockGameRoomsCollection
+        mockDocRef = mockk(relaxed = true)
 
-        viewModel = MultiplayerViewModel(mockFirestore, testUserId)
+        every { mockFirestore.collection("game_rooms") } returns mockGameRoomsCollection
+        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
+
+        viewModel = MultiplayerViewModel(mockFirestore)
     }
 
     @After
@@ -57,191 +64,122 @@ class MultiplayerViewModelTest {
         clearAllMocks()
     }
 
-    // ============================================
-    // GAME ROOM CREATION TESTS
-    // ============================================
-
     @Test
-    fun `createGameRoom should create room with host`() = runTest {
-        // Given
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockDocRef.id } returns testRoomId
-        every { mockGameRoomsCollection.add(any()) } returns com.google.android.gms.tasks.Tasks.forResult(mockDocRef)
+    fun `updateScore as host should increment hostScore field`() {
+        viewModel.updateScore(testRoomId, isHost = true, scoreToAdd = 10)
 
-        // When
-        viewModel.createGameRoom()
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockGameRoomsCollection.add(match<Map<String, Any>> {
-            it["hostUid"] == testUserId &&
-            it["status"] == "WAITING" &&
-            (it["players"] as? List<*>)?.size == 1
-        }) }
+        verify {
+            mockDocRef.update(match<Map<String, Any>> {
+                it["hostScore"] is FieldValue
+            })
+        }
     }
 
     @Test
-    fun `createGameRoom should set initial game state`() = runTest {
-        // Given
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockDocRef.id } returns testRoomId
-        every { mockGameRoomsCollection.add(any()) } returns com.google.android.gms.tasks.Tasks.forResult(mockDocRef)
+    fun `updateScore as guest should increment guestScore field`() {
+        viewModel.updateScore(testRoomId, isHost = false, scoreToAdd = 15)
 
-        // When
-        viewModel.createGameRoom()
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockGameRoomsCollection.add(match<Map<String, Any>> {
-            it["currentQuestionIndex"] == 0 &&
-            it["hostScore"] == 0 &&
-            it["guestScore"] == 0
-        }) }
-    }
-
-    // ============================================
-    // PLAYER MATCHING TESTS
-    // ============================================
-
-    @Test
-    fun `joinGameRoom should add player to room`() = runTest {
-        // Given
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.update(any<Map<String, Any>>()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
-
-        // When
-        viewModel.joinGameRoom(testRoomId)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockDocRef.update(match<Map<String, Any>> {
-            it.containsKey("players")
-        }) }
+        verify {
+            mockDocRef.update(match<Map<String, Any>> {
+                it["guestScore"] is FieldValue
+            })
+        }
     }
 
     @Test
-    fun `joinGameRoom should update status to PLAYING when 2 players`() = runTest {
-        // Given
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.update(any<Map<String, Any>>()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
+    fun `updateScore with non-positive score should not call firestore`() {
+        viewModel.updateScore(testRoomId, isHost = true, scoreToAdd = 0)
 
-        // When
-        viewModel.joinGameRoom(testRoomId)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockDocRef.update(match<Map<String, Any>> {
-            it["status"] == "PLAYING"
-        }) }
-    }
-
-    // ============================================
-    // SCORE UPDATE TESTS
-    // ============================================
-
-    @Test
-    fun `updateScore should update host score when host answers`() = runTest {
-        // Given
-        val isHost = true
-        val newScore = 100
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.update(any<String>(), any()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
-
-        // When
-        viewModel.updateScore(testRoomId, isHost, newScore)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockDocRef.update("hostScore", newScore) }
+        verify(exactly = 0) { mockDocRef.update(any<Map<String, Any>>()) }
     }
 
     @Test
-    fun `updateScore should update guest score when guest answers`() = runTest {
-        // Given
-        val isHost = false
-        val newScore = 150
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.update(any<String>(), any()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
+    fun `sendEmoji should format lastEmoji message correctly`() {
+        viewModel.sendEmoji(testRoomId, testUserId, "👏")
 
-        // When
-        viewModel.updateScore(testRoomId, isHost, newScore)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockDocRef.update("guestScore", newScore) }
-    }
-
-    // ============================================
-    // GAME STATE TESTS
-    // ============================================
-
-    @Test
-    fun `nextQuestion should increment question index`() = runTest {
-        // Given
-        val currentIndex = 5
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.update(any<String>(), any()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
-
-        // When
-        viewModel.nextQuestion(testRoomId, currentIndex)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockDocRef.update("currentQuestionIndex", currentIndex + 1) }
+        verify {
+            mockDocRef.update(match<Map<String, Any>> {
+                val lastEmoji = it["lastEmoji"] as? String ?: ""
+                lastEmoji.startsWith("$testUserId|👏|")
+            })
+        }
     }
 
     @Test
-    fun `endGame should update status to FINISHED`() = runTest {
-        // Given
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.update(any<String>(), any()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
+    fun `markAsFinished should update hostFinished or guestFinished`() {
+        viewModel.markAsFinished(testRoomId, isHost = true)
+        verify { mockDocRef.update("hostFinished", true) }
 
-        // When
-        viewModel.endGame(testRoomId)
-        testDispatcher.scheduler.advanceUntilIdle()
-
-        // Then
-        verify { mockDocRef.update("status", "FINISHED") }
-    }
-
-    // ============================================
-    // REAL-TIME SYNC TESTS
-    // ============================================
-
-    @Test
-    fun `observeGameRoom should listen to room changes`() = runTest {
-        // Given
-        val mockDocRef = mockk<DocumentReference>()
-        val mockListenerRegistration = mockk<ListenerRegistration>(relaxed = true)
-        
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.addSnapshotListener(any()) } returns mockListenerRegistration
-
-        // When
-        viewModel.observeGameRoom(testRoomId)
-
-        // Then
-        verify { mockDocRef.addSnapshotListener(any()) }
+        viewModel.markAsFinished(testRoomId, isHost = false)
+        verify { mockDocRef.update("guestFinished", true) }
     }
 
     @Test
-    fun `leaveGameRoom should remove player from room`() = runTest {
-        // Given
-        val mockDocRef = mockk<DocumentReference>()
-        every { mockGameRoomsCollection.document(testRoomId) } returns mockDocRef
-        every { mockDocRef.update(any<Map<String, Any>>()) } returns com.google.android.gms.tasks.Tasks.forResult(null)
+    fun `abandonRoom should delete room document`() {
+        viewModel.abandonRoom(testRoomId)
 
-        // When
-        viewModel.leaveGameRoom(testRoomId)
+        verify { mockDocRef.delete() }
+    }
+
+    @Test
+    fun `startListening should update roomState when snapshot exists`() = runTest {
+        val listenerSlot = slot<EventListener<DocumentSnapshot>>()
+        val mockRegistration = mockk<ListenerRegistration>(relaxed = true)
+        every { mockDocRef.addSnapshotListener(capture(listenerSlot)) } returns mockRegistration
+
+        val expectedRoom = GameRoom(roomId = testRoomId, hostId = testUserId, hostScore = 100)
+        val mockSnapshot = mockk<DocumentSnapshot>()
+        every { mockSnapshot.exists() } returns true
+        every { mockSnapshot.toObject(GameRoom::class.java) } returns expectedRoom
+
+        viewModel.startListening(testRoomId)
+        listenerSlot.captured.onEvent(mockSnapshot, null)
+
+        assertEquals(expectedRoom, viewModel.roomState.value)
+    }
+
+    @Test
+    fun `startListening should emit error when snapshot does not exist`() = runTest {
+        val listenerSlot = slot<EventListener<DocumentSnapshot>>()
+        val mockRegistration = mockk<ListenerRegistration>(relaxed = true)
+        every { mockDocRef.addSnapshotListener(capture(listenerSlot)) } returns mockRegistration
+
+        val mockSnapshot = mockk<DocumentSnapshot>()
+        every { mockSnapshot.exists() } returns false
+
+        var emittedError: String? = null
+        val job = launch {
+            emittedError = viewModel.errorEvents.first()
+        }
         testDispatcher.scheduler.advanceUntilIdle()
 
-        // Then
-        verify { mockDocRef.update(any<Map<String, Any>>()) }
+        viewModel.startListening(testRoomId)
+        listenerSlot.captured.onEvent(mockSnapshot, null)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals("Rakip oyundan ayrıldı.", emittedError)
+        job.cancel()
+    }
+
+    @Test
+    fun `startListening should emit error when firestore returns error`() = runTest {
+        val listenerSlot = slot<EventListener<DocumentSnapshot>>()
+        val mockRegistration = mockk<ListenerRegistration>(relaxed = true)
+        every { mockDocRef.addSnapshotListener(capture(listenerSlot)) } returns mockRegistration
+
+        val mockException = mockk<FirebaseFirestoreException>()
+
+        var emittedError: String? = null
+        val job = launch {
+            emittedError = viewModel.errorEvents.first()
+        }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.startListening(testRoomId)
+        listenerSlot.captured.onEvent(null, mockException)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals("Bağlantı kesildi!", emittedError)
+        job.cancel()
     }
 }
