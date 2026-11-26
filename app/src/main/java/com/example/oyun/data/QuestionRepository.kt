@@ -1,13 +1,18 @@
 package com.example.oyun.data
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 import javax.inject.Singleton
 
 // BU SINIF, VERİ İLE OYUN MANTIĞI ARASINDAKİ KÖPRÜDÜR.
 @Singleton
 class QuestionRepository @Inject constructor(
-    private val questionManager: QuestionManager // Depocu, sadece kütüphaneciyi tanır.
+    private val questionManager: QuestionManager, // Depocu, sadece kütüphaneciyi tanır.
+    private val hybridQuestionRepository: HybridQuestionRepository?
 ) {
+    constructor(questionManager: QuestionManager) : this(questionManager, null)
+
     private var currentLevelQuestions: MutableList<Question> = mutableListOf()
     private var currentQuestionIndex = -1
     private var currentCategory: String = "GENERAL"
@@ -16,11 +21,16 @@ class QuestionRepository @Inject constructor(
         val cat = category ?: currentCategory
         currentCategory = cat
         
-        // Kütüphaneciden soruları alır, karıştırır ve bir kenara koyar.
-        val questions = if (category != null) {
+        // Kütüphaneciden soruları alır; yoksa Room/Firestore hibrit deposundan getirir.
+        val localQuestions = if (category != null) {
             questionManager.getQuestionsForLevel(cat, level)
         } else {
             questionManager.getQuestionsForGlobalLevel(level)
+        }
+        val questions = if (localQuestions.isNotEmpty()) {
+            localQuestions
+        } else {
+            loadHybridQuestionsForLevel(level, category)
         }
         
         currentLevelQuestions = questions.shuffled().toMutableList()
@@ -40,11 +50,37 @@ class QuestionRepository @Inject constructor(
 
     fun hasQuestionsForLevel(level: Int, category: String? = null): Boolean {
         val cat = category ?: currentCategory
-        return if (category != null) {
+        val hasLocal = if (category != null) {
             questionManager.hasQuestionsForLevel(cat, level)
         } else {
             questionManager.getQuestionsForGlobalLevel(level).isNotEmpty()
         }
+        if (hasLocal) return true
+        return loadHybridQuestionsForLevel(level, category).isNotEmpty()
+    }
+
+    private fun loadHybridQuestionsForLevel(level: Int, category: String?): List<Question> {
+        val hybridRepo = hybridQuestionRepository ?: return emptyList()
+        return runBlocking(Dispatchers.IO) {
+            val hybridQuestions = hybridRepo.getQuestionsForLevel(level)
+            val filtered = if (category != null) {
+                hybridQuestions.filter { it.category == category }
+            } else {
+                hybridQuestions
+            }
+            filtered.map { it.toQuestion() }
+        }
+    }
+
+    private fun HybridQuestion.toQuestion(): Question {
+        val options = listOf(optionA, optionB, optionC, optionD)
+        val correctIndex = options.indexOf(correctAnswer).coerceAtLeast(0)
+        return Question(
+            questionText = questionText,
+            options = options,
+            correctAnswerIndex = correctIndex,
+            theme = category
+        )
     }
 
     fun getRandomJokerQuestion(): JokerQuestion? {

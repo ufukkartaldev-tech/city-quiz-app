@@ -215,6 +215,7 @@ class HybridQuestionRepository @Inject constructor(
      * SQL'den belirli bir level için soruları getirir
      */
     suspend fun getQuestionsForLevel(level: Int): List<HybridQuestion> {
+        if (!isInitialized) initialize()
         return withContext(Dispatchers.IO) {
             try {
                 val cachedQuestions = cachedQuestionDao.getQuestionsByLevel(level)
@@ -240,6 +241,7 @@ class HybridQuestionRepository @Inject constructor(
      * Tüm soruları SQL'den getirir
      */
     suspend fun getAllQuestions(): List<HybridQuestion> {
+        if (!isInitialized) initialize()
         return withContext(Dispatchers.IO) {
             cachedQuestionDao.getAllQuestions().map { it.toHybridQuestion() }
         }
@@ -249,6 +251,7 @@ class HybridQuestionRepository @Inject constructor(
      * Belirli bir kategorideki soruları SQL'den getirir
      */
     suspend fun getQuestionsByCategory(category: String): List<HybridQuestion> {
+        if (!isInitialized) initialize()
         return withContext(Dispatchers.IO) {
             cachedQuestionDao.getQuestionsByCategory(category).map { it.toHybridQuestion() }
         }
