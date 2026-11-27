@@ -37,7 +37,7 @@ class HybridQuestionRepository @Inject constructor(
         private const val TAG = "HybridQuestionRepo"
         private const val FIRESTORE_SYNC_LEVEL = 20 // 20. seviyeden sonrası Firestore'dan
         private const val SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000L // 24 saat
-        private const val JSON_SEED_VERSION = 3 // JSON güncellendiğinde bu sayıyı artır
+        private const val JSON_SEED_VERSION = 4 // JSON güncellendiğinde bu sayıyı artır
     }
     
     private val coroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -93,7 +93,7 @@ class HybridQuestionRepository @Inject constructor(
                 val cachedQuestions = jsonWrappedQuestions.flatMap { levelWrapper ->
                     levelWrapper.questions.mapIndexed { index, q ->
                         CachedQuestion(
-                            id = (levelWrapper.level * 1000) + index + (if(q.theme == "TR_CITIES") 0 else if(q.theme == "WORLD_CITIES") 100 else 200), // More unique IDs
+                            id = (levelWrapper.level * 1000) + index,
                             questionText = q.questionText,
                             optionA = q.options.getOrNull(0) ?: "",
                             optionB = q.options.getOrNull(1) ?: "",

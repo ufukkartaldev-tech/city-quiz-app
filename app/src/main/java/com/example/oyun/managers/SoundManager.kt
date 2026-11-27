@@ -37,12 +37,10 @@ class SoundManager @Inject constructor(@ApplicationContext private val context: 
                 // Mevcut ses dosyalarını yükle
                 soundMap[R.raw.correct_answer_sound] = pool.load(context, R.raw.correct_answer_sound, 1)
                 soundMap[R.raw.wrong_answer_sound] = pool.load(context, R.raw.wrong_answer_sound, 1)
-                
-                // TODO: res/raw içine bu dosyalar atıldığında aktif olur 💿🛡️⏳
-                // soundMap[R.raw.level_up_sound] = pool.load(context, R.raw.level_up_sound, 1)
-                // soundMap[R.raw.button_click] = pool.load(context, R.raw.button_click, 1)
-                // soundMap[R.raw.buy_sound] = pool.load(context, R.raw.buy_sound, 1)
-                // soundMap[R.raw.coin_collect] = pool.load(context, R.raw.coin_collect, 1)
+                soundMap[R.raw.level_up_sound] = pool.load(context, R.raw.level_up_sound, 1)
+                soundMap[R.raw.button_click] = pool.load(context, R.raw.button_click, 1)
+                soundMap[R.raw.buy_sound] = pool.load(context, R.raw.buy_sound, 1)
+                soundMap[R.raw.coin_collect] = pool.load(context, R.raw.coin_collect, 1)
                 
                 Log.d("SoundManager", "Ses dosyaları başarıyla yüklendi.")
             } catch (e: Exception) {
@@ -75,9 +73,7 @@ class SoundManager @Inject constructor(@ApplicationContext private val context: 
     }
 
     fun playLevelUp() {
-        // Şimdilik doğru cevap sesini (belki biraz farklı parametreyle) kullanabiliriz veya sessiz geçebiliriz
-        // Eğer level_up.mp3 eklenirse burayı güncelle
-        playSound(R.raw.correct_answer_sound) 
+        playSound(R.raw.level_up_sound)
     }
 
     fun playGameOver() {
@@ -85,20 +81,19 @@ class SoundManager @Inject constructor(@ApplicationContext private val context: 
     }
     
     fun playJokerUse() {
-        // Joker sesi olarak şimdilik 'correct' sesi, ama belki ilerde değişir
-         playSound(R.raw.correct_answer_sound)
+        playSound(R.raw.correct_answer_sound)
     }
     
     fun playButtonClick() {
-        // playSound(R.raw.button_click)
+        playSound(R.raw.button_click)
     }
 
     fun playBuySuccess() {
-        // playSound(R.raw.buy_sound)
+        playSound(R.raw.buy_sound)
     }
 
     fun playCoinEarn() {
-        // playSound(R.raw.coin_collect)
+        playSound(R.raw.coin_collect)
     }
 
     fun release() {

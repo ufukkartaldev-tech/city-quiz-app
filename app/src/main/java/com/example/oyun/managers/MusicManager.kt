@@ -20,11 +20,11 @@ class MusicManager @Inject constructor(@ApplicationContext private val context: 
         set(value) = prefs.edit().putBoolean("music_enabled", value).apply()
 
     fun playMenuMusic() {
-        // startMusic(R.raw.menu_background_music) // Dosya eklendiğinde aç
+        startMusic(R.raw.menu_background_music)
     }
 
     fun playGameMusic() {
-        // startMusic(R.raw.game_background_music) // Dosya eklendiğinde aç
+        startMusic(R.raw.game_background_music)
     }
 
     private fun startMusic(resourceId: Int) {
