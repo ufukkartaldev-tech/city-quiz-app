@@ -26,6 +26,7 @@ data class GameUiState(
     val currentLevel: Int = 1,
     val questionsAnsweredInLevel: Int = 0,
     val totalQuestionsAnsweredGame: Int = 0,
+    val correctAnswersCount: Int = 0,
     val jokerInventory: JokerInventory = JokerInventory(0, 0, 0),
     val isLoading: Boolean = false,
     val isAnswered: Boolean = false
@@ -71,6 +72,7 @@ class GameViewModel @Inject constructor(
         val initialLives = if (isNewGame) 5 else prefs.getInt(ProfileManager.keyLives(activeUser), 5)
         val initialQuestionsAnswered = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyQuestionsAnswered(activeUser), 0)
         val initialTotalQuestionsAnsweredGame = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyTotalQuestionsAnswered(activeUser), 0)
+        val initialCorrectAnswersCount = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyCorrectAnswers(activeUser), 0)
         
         correctAnswerStreak = 0
         usedJokersInThisLevel = false
@@ -82,6 +84,7 @@ class GameViewModel @Inject constructor(
                 lives = initialLives,
                 questionsAnsweredInLevel = initialQuestionsAnswered,
                 totalQuestionsAnsweredGame = initialTotalQuestionsAnsweredGame,
+                correctAnswersCount = initialCorrectAnswersCount,
                 jokerInventory = initialJokers,
                 isLoading = true
             )
@@ -129,6 +132,7 @@ class GameViewModel @Inject constructor(
         var newLives = _uiState.value.lives
         var newQuestionsAnswered = _uiState.value.questionsAnsweredInLevel
         var newTotalQuestionsAnsweredGame = _uiState.value.totalQuestionsAnsweredGame + 1
+        var newCorrectAnswersCount = _uiState.value.correctAnswersCount
 
         if (isCorrect) {
             soundManager.playCorrectAnswer()
@@ -136,6 +140,7 @@ class GameViewModel @Inject constructor(
             val addedScore = comboManager.calculateScore(10, correctAnswerStreak, timeSpentSec)
             newScore += addedScore
             newQuestionsAnswered++
+            newCorrectAnswersCount++
             achievementManager.checkStreakAchievement(correctAnswerStreak)
             dailyTaskManager.onCorrectAnswer()
         } else {
@@ -149,7 +154,8 @@ class GameViewModel @Inject constructor(
                 score = newScore,
                 lives = newLives,
                 questionsAnsweredInLevel = newQuestionsAnswered,
-                totalQuestionsAnsweredGame = newTotalQuestionsAnsweredGame
+                totalQuestionsAnsweredGame = newTotalQuestionsAnsweredGame,
+                correctAnswersCount = newCorrectAnswersCount
             )
         }
         
@@ -250,6 +256,7 @@ class GameViewModel @Inject constructor(
             putInt(ProfileManager.keyLives(activeUser), state.lives)
             putInt(ProfileManager.keyQuestionsAnswered(activeUser), state.questionsAnsweredInLevel)
             putInt(ProfileManager.keyTotalQuestionsAnswered(activeUser), state.totalQuestionsAnsweredGame)
+            putInt(ProfileManager.keyCorrectAnswers(activeUser), state.correctAnswersCount)
             apply()
         }
     }

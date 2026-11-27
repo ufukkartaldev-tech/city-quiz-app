@@ -40,6 +40,7 @@ class ProfileManager(
         fun keyLives(user: String) = "${PKG}${user}_lives"
         fun keyQuestionsAnswered(user: String) = "${PKG}${user}_questions_answered"
         fun keyTotalQuestionsAnswered(user: String) = "${PKG}${user}_total_questions_answered"
+        fun keyCorrectAnswers(user: String) = "${PKG}${user}_correct_answers"
         fun keyTotalQuestions(user: String) = "${PKG}${user}_lifetime_questions"
         fun keyTotalCorrect(user: String) = "${PKG}${user}_lifetime_correct"
         fun keyHighestScore(user: String) = "${PKG}${user}_highest_score"

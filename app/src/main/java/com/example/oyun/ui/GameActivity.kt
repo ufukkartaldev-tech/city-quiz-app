@@ -176,7 +176,7 @@ class GameActivity : AppCompatActivity() {
         
         val intent = Intent(this, GameOverActivity::class.java).apply {
             putExtra("score", uiState.score)
-            putExtra("correct_answers", uiState.score / 10)
+            putExtra("correct_answers", uiState.correctAnswersCount)
             putExtra("total_questions", uiState.totalQuestionsAnsweredGame)
             putExtra("level", uiState.currentLevel)
             // Joker bilgilerini de gönder

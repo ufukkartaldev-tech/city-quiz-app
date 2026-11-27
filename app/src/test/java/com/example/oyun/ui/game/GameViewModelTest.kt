@@ -141,4 +141,24 @@ class GameViewModelTest {
 
         assertEquals(1, viewModel.uiState.value.questionsAnsweredInLevel)
     }
+
+    @Test
+    fun `correctAnswersCount should reflect actual correct answers separately from combo bonus score`() {
+        every { mockComboManager.calculateScore(10, 1, 5) } returns 60
+        every { mockComboManager.calculateScore(10, 2, 5) } returns 80
+
+        viewModel.startGame(1, isNewGame = true)
+        viewModel.handleAnswer(isCorrect = true, timeSpentSec = 5)
+        viewModel.loadNextQuestion()
+        viewModel.handleAnswer(isCorrect = true, timeSpentSec = 5)
+        viewModel.loadNextQuestion()
+        viewModel.handleAnswer(isCorrect = false, timeSpentSec = 10)
+        viewModel.loadNextQuestion()
+        viewModel.useSkipJoker()
+
+        val state = viewModel.uiState.value
+        assertEquals(140, state.score)
+        assertEquals(2, state.correctAnswersCount)
+        assertNotEquals(state.score / 10, state.correctAnswersCount)
+    }
 }
