@@ -37,6 +37,11 @@ class GameOverActivity : AppCompatActivity() {
     @Inject
     lateinit var achievementManager: com.example.oyun.managers.AchievementManager
 
+    @Inject
+    lateinit var adManager: com.example.oyun.managers.AdManager
+
+    private var bannerAdView: com.google.android.gms.ads.AdView? = null
+
     private var currentCoinsEarned = 0
     private var isGambled = false
 
@@ -45,6 +50,8 @@ class GameOverActivity : AppCompatActivity() {
 
         binding = ActivityGameOverBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        setupBannerAd()
 
         val score = intent.getIntExtra("score", 0)
         val correctAnswers = intent.getIntExtra("correct_answers", 0)
@@ -186,6 +193,20 @@ class GameOverActivity : AppCompatActivity() {
         profileManager.setJokerCount(JokerType.FIFTY_FIFTY, jokerFiftyFifty)
         profileManager.setJokerCount(JokerType.SKIP, jokerSkip)
         profileManager.setJokerCount(JokerType.GAIN_LIFE, jokerGainLife)
+    }
+
+    private fun setupBannerAd() {
+        binding.adContainer.removeAllViews()
+        bannerAdView?.destroy()
+        bannerAdView = adManager.createBannerAdView()?.also { adView ->
+            binding.adContainer.addView(adView)
+        }
+    }
+
+    override fun onDestroy() {
+        bannerAdView?.destroy()
+        bannerAdView = null
+        super.onDestroy()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

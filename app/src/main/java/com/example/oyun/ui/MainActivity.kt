@@ -35,6 +35,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var adManager: AdManager
     @Inject
     lateinit var musicManager: com.example.oyun.managers.MusicManager
+    private var bannerAdView: com.google.android.gms.ads.AdView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Dark mode ve dil ayarlarını yükle
@@ -80,7 +81,10 @@ class MainActivity : AppCompatActivity() {
 
         consentManager = ConsentManager(
             context = this,
-            onConsentComplete = ::setupUI
+            onConsentComplete = {
+                adManager.initializeAds()
+                setupUI()
+            }
         )
     }
 
@@ -103,8 +107,23 @@ class MainActivity : AppCompatActivity() {
     private fun setupUI() {
         updateWelcomeMessage()
         setupNavigationButtons()
+        setupBannerAd()
         playEntryAnimations()
         Log.d(TAG, "Uygulama başlatıldı.")
+    }
+
+    private fun setupBannerAd() {
+        binding.adContainer.removeAllViews()
+        bannerAdView?.destroy()
+        bannerAdView = adManager.createBannerAdView()?.also { adView ->
+            binding.adContainer.addView(adView)
+        }
+    }
+
+    override fun onDestroy() {
+        bannerAdView?.destroy()
+        bannerAdView = null
+        super.onDestroy()
     }
 
     private fun playEntryAnimations() {

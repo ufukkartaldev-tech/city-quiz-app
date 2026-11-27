@@ -35,6 +35,11 @@ class ConsentManager(
             },
             { error ->
                 Log.w(TAG, "Consent info update error: ${error.errorCode} ${error.message}")
+                if (consentInformation.canRequestAds()) {
+                    initializeMobileAds()
+                } else {
+                    completeConsent()
+                }
             }
         )
     }
@@ -47,20 +52,26 @@ class ConsentManager(
                 Log.w(TAG, "Consent form error: ${loadAndShowError.errorCode} ${loadAndShowError.message}")
             }
 
-            // Rıza durumu ne olursa olsun reklamları başlat
+            // Rıza durumu ne olursa olsun devam et
             if (consentInformation.canRequestAds()) {
                 initializeMobileAds()
+            } else {
+                completeConsent()
             }
         }
     }
 
     private fun initializeMobileAds() {
-        if (isMobileAdsInitialized) return
-        isMobileAdsInitialized = true
+        if (!isMobileAdsInitialized) {
+            isMobileAdsInitialized = true
+            MobileAds.initialize(context) {}
+            Log.d(TAG, "Mobile Ads initialized")
+        }
+        completeConsent()
+    }
 
-        MobileAds.initialize(context) {}
+    private fun completeConsent() {
         onConsentComplete()
-        Log.d(TAG, "Mobile Ads initialized")
     }
 
     companion object {

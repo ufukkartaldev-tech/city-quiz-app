@@ -41,6 +41,9 @@ class GameActivity : AppCompatActivity() {
     lateinit var levelRewardManager: com.example.oyun.managers.LevelRewardManager
     @Inject
     lateinit var profileManager: com.example.oyun.ui.main.ProfileManager
+    @Inject
+    lateinit var adManager: com.example.oyun.managers.AdManager
+    private var bannerAdView: com.google.android.gms.ads.AdView? = null
 
     private val gameViewModel: GameViewModel by viewModels()
 
@@ -52,6 +55,7 @@ class GameActivity : AppCompatActivity() {
         initializeManagers()
         setupJokerButtons()
         setupObservers()
+        setupBannerAd()
 
         if (savedInstanceState == null) {
             val startLevel = intent.getIntExtra("LEVEL", 1)
@@ -158,6 +162,14 @@ class GameActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupBannerAd() {
+        binding.adContainer.removeAllViews()
+        bannerAdView?.destroy()
+        bannerAdView = adManager.createBannerAdView()?.also { adView ->
+            binding.adContainer.addView(adView)
+        }
+    }
+
     private fun navigateToGameOver() {
         timerManager.stopTimer()
         val uiState = gameViewModel.uiState.value
@@ -173,11 +185,15 @@ class GameActivity : AppCompatActivity() {
             putExtra("joker_gainlife", uiState.jokerInventory.gainLife)
         }
         
-        startActivity(intent)
-        finish()
+        adManager.showInterstitialAd(this) {
+            startActivity(intent)
+            finish()
+        }
     }
     
     override fun onDestroy() {
+        bannerAdView?.destroy()
+        bannerAdView = null
         super.onDestroy()
         timerManager.stopTimer()
     }

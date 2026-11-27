@@ -44,15 +44,21 @@ class AdManager @Inject constructor(
     private var interstitialAd: InterstitialAd? = null
     private var rewardedAd: RewardedAd? = null
     private var bannerAdView: AdView? = null
+    private var isInitialized = false
 
-    init {
-        // AdMob'u başlat
+    fun initializeAds() {
+        if (isInitialized) return
+        isInitialized = true
+
+        // AdMob'u başlat (GDPR rızası sonrası çağrılır)
         MobileAds.initialize(context) { initializationStatus ->
             Log.d("AdManager", "AdMob initialized: $initializationStatus")
         }
 
         // Reklamları önceden yükle
-        loadInterstitialAd()
+        if (!profileManager.get().isAdsRemoved()) {
+            loadInterstitialAd()
+        }
         loadRewardedAd()
     }
 
