@@ -157,4 +157,17 @@ class ProfileManagerCoinTest {
         verify { mockEditor.putInt(ProfileManager.keyJokerLife(testUser), 1) }
         verify(atLeast = 1) { mockEditor.apply() }
     }
+
+    @Test
+    fun `addCoins should continue syncing subsequent calls after a failed sync`() {
+        every { mockPrefs.getInt("profile_${testUser}_coins", 0) } returns 100
+        coEvery { mockSyncManager.syncCoins(testUser, 150) } throws RuntimeException("Network error")
+        coEvery { mockSyncManager.syncCoins(testUser, 125) } just Runs
+
+        profileManager.addCoins(50)
+        coVerify(timeout = 2000) { mockSyncManager.syncCoins(testUser, 150) }
+
+        profileManager.addCoins(25)
+        coVerify(timeout = 2000) { mockSyncManager.syncCoins(testUser, 125) }
+    }
 }

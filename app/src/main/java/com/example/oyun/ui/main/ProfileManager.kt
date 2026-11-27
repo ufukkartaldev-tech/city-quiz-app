@@ -1,11 +1,14 @@
 package com.example.oyun.ui.main
 
 import android.content.SharedPreferences
+import android.util.Log
 import com.example.oyun.data.QuestionManager
 import com.example.oyun.data.remote.AuthRepository
 import com.example.oyun.managers.HighScoreSyncManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 /**
@@ -30,7 +33,7 @@ class ProfileManager(
     private val syncManager: HighScoreSyncManager
 ) {
 
-    private val scope = CoroutineScope(Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     companion object {
         private const val PKG = "profile_"
@@ -111,7 +114,13 @@ class ProfileManager(
         
         // Sunucuya yedekle ☁️💎
         scope.launch {
-            syncManager.syncCoins(user, newAmount)
+            try {
+                syncManager.syncCoins(user, newAmount)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("ProfileManager", "Failed to sync coins for user $user", e)
+            }
         }
     }
 
