@@ -161,4 +161,51 @@ class GameViewModelTest {
         assertEquals(2, state.correctAnswersCount)
         assertNotEquals(state.score / 10, state.correctAnswersCount)
     }
+
+    @Test
+    fun `skip joker on non-last question should advance exactly one question`() {
+        val q1 = Question(questionText = "Q1", options = listOf("A", "B", "C", "D"), correctAnswerIndex = 0)
+        val q2 = Question(questionText = "Q2", options = listOf("A", "B", "C", "D"), correctAnswerIndex = 1)
+        every { mockRepository.getNextQuestion() } returnsMany listOf(q1, q2)
+
+        viewModel.startGame(1, isNewGame = true)
+        assertEquals("Q1", viewModel.uiState.value.currentQuestion?.questionText)
+
+        viewModel.useSkipJoker()
+
+        assertEquals(1, viewModel.uiState.value.currentLevel)
+        assertEquals(1, viewModel.uiState.value.questionsAnsweredInLevel)
+        assertEquals("Q2", viewModel.uiState.value.currentQuestion?.questionText)
+        verify(exactly = 2) { mockRepository.getNextQuestion() }
+    }
+
+    @Test
+    fun `skip joker on last question should level up without skipping first question of next level`() {
+        val level1Q = Question(questionText = "L1_Q10", options = listOf("A", "B", "C", "D"), correctAnswerIndex = 0)
+        val level2Q1 = Question(questionText = "L2_Q1", options = listOf("A", "B", "C", "D"), correctAnswerIndex = 1)
+        coEvery { mockRepository.hasQuestionsForLevel(2, any()) } returns true
+        every { mockRepository.getNextQuestion() } returnsMany listOf(
+            level1Q, level1Q, level1Q, level1Q, level1Q,
+            level1Q, level1Q, level1Q, level1Q, level1Q,
+            level2Q1
+        )
+
+        viewModel.startGame(1, isNewGame = true)
+        repeat(9) {
+            viewModel.handleAnswer(isCorrect = true, timeSpentSec = 5)
+            viewModel.loadNextQuestion()
+        }
+        assertEquals(9, viewModel.uiState.value.questionsAnsweredInLevel)
+
+        // Use skip joker on the 10th question
+        viewModel.useSkipJoker()
+
+        assertEquals(2, viewModel.uiState.value.currentLevel)
+        assertEquals(0, viewModel.uiState.value.questionsAnsweredInLevel)
+        assertNotNull(viewModel.levelUpEvent.value)
+
+        // Simulate GameActivity claiming level-up reward and loading next question
+        viewModel.loadNextQuestion()
+        assertEquals("L2_Q1", viewModel.uiState.value.currentQuestion?.questionText)
+    }
 }

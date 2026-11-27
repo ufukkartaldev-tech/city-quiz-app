@@ -12,6 +12,7 @@ import com.example.oyun.managers.ComboManager
 import com.example.oyun.ui.main.ProfileManager
 import com.example.oyun.ui.main.JokerType
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -60,6 +61,7 @@ class GameViewModel @Inject constructor(
     private val maxLives = 5
     private var activeUser: String = "Misafir"
     private var currentCategory: String? = null
+    private var transitionJob: Job? = null
 
     fun startGame(startLevel: Int, isNewGame: Boolean = true, category: String? = null) {
         activeUser = profileManager.getActiveUserDisplayName()
@@ -95,27 +97,33 @@ class GameViewModel @Inject constructor(
             saveGameState()
         }
 
-        viewModelScope.launch {
+        transitionJob?.cancel()
+        transitionJob = viewModelScope.launch {
             repository.loadQuestionsForLevel(startLevel, category)
             _uiState.update { it.copy(isLoading = false) }
-            loadNextQuestion()
+            loadNextQuestionInternal()
         }
     }
 
     fun loadNextQuestion() {
+        transitionJob?.cancel()
+        transitionJob = viewModelScope.launch {
+            loadNextQuestionInternal()
+        }
+    }
+
+    private suspend fun loadNextQuestionInternal() {
         val nextQuestion = repository.getNextQuestion()
         if (nextQuestion != null) {
             _uiState.update { it.copy(currentQuestion = nextQuestion, isAnswered = false) }
         } else {
             if (_uiState.value.lives > 0) {
                 val nextLevel = _uiState.value.currentLevel + 1
-                viewModelScope.launch {
-                    if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
-                        performLevelUp(nextLevel)
-                    } else {
-                        soundManager.playGameOver()
-                        _gameOverEvent.value = Event(Unit)
-                    }
+                if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
+                    performLevelUp(nextLevel)
+                } else {
+                    soundManager.playGameOver()
+                    _gameOverEvent.value = Event(Unit)
                 }
             } else {
                 soundManager.playGameOver()
@@ -165,22 +173,25 @@ class GameViewModel @Inject constructor(
             soundManager.playGameOver()
             _gameOverEvent.value = Event(Unit)
         } else {
-            checkLevelUp()
+            transitionJob?.cancel()
+            transitionJob = viewModelScope.launch {
+                checkAndPerformLevelUp()
+            }
         }
     }
 
-    private fun checkLevelUp() {
+    private suspend fun checkAndPerformLevelUp(): Boolean {
         if (_uiState.value.questionsAnsweredInLevel >= questionsPerLevel) {
             val nextLevel = _uiState.value.currentLevel + 1
-            viewModelScope.launch {
-                if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
-                    performLevelUp(nextLevel)
-                } else {
-                    soundManager.playGameOver()
-                    _gameOverEvent.value = Event(Unit)
-                }
+            if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
+                performLevelUp(nextLevel)
+                return true
+            } else {
+                soundManager.playGameOver()
+                _gameOverEvent.value = Event(Unit)
             }
         }
+        return false
     }
 
     private suspend fun performLevelUp(newLevel: Int) {
@@ -225,7 +236,13 @@ class GameViewModel @Inject constructor(
                 )
             }
             usedJokersInThisLevel = true
-            checkLevelUp()
+            transitionJob?.cancel()
+            transitionJob = viewModelScope.launch {
+                val leveledUp = checkAndPerformLevelUp()
+                if (!leveledUp) {
+                    loadNextQuestionInternal()
+                }
+            }
         }
     }
 

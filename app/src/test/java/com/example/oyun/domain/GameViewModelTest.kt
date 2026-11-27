@@ -175,8 +175,8 @@ class GameViewModelTest {
         repeat(5) {
             viewModel.handleAnswer(isCorrect = false)
             viewModel.loadNextQuestion()
+            testDispatcher.scheduler.advanceUntilIdle()
         }
-        testDispatcher.scheduler.advanceUntilIdle()
 
         // Then
         assertThat(viewModel.uiState.value.lives).isEqualTo(0)
@@ -221,7 +221,7 @@ class GameViewModelTest {
         val state = viewModel.uiState.value
         assertThat(state.jokerInventory.skip).isEqualTo(1)
         assertThat(state.questionsAnsweredInLevel).isEqualTo(1)
-        assertThat(state.isAnswered).isTrue()
+        assertThat(state.isAnswered).isFalse()
     }
 
     @Test

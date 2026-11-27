@@ -83,9 +83,8 @@ class JokerHandler(
         timerManager.stopTimer()
         gameViewModel.useSkipJoker()
         
-        // Kısa gecikme sonrası yeni soru yükle
+        // Kısa gecikme sonrası çift tıklama kilidini aç
         binding.root.postDelayed({
-            gameViewModel.loadNextQuestion()
             isProcessingSkip = false
             onComplete()
         }, 500)
