@@ -44,6 +44,11 @@ class GameStateObserver(
                         state.jokerInventory.gainLife
                     )
 
+                    if (state.isLoading) {
+                        uiManager.setInputsEnabled(false)
+                        return@collect
+                    }
+
                     // Yeni soru göster
                     state.currentQuestion?.let { question ->
                         if (!state.isAnswered) {

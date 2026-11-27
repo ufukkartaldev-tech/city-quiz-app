@@ -27,7 +27,7 @@ data class GameUiState(
     val questionsAnsweredInLevel: Int = 0,
     val totalQuestionsAnsweredGame: Int = 0,
     val jokerInventory: JokerInventory = JokerInventory(0, 0, 0),
-    val isLoading: Boolean = true,
+    val isLoading: Boolean = false,
     val isAnswered: Boolean = false
 )
 
@@ -178,6 +178,7 @@ class GameViewModel @Inject constructor(
     }
 
     private suspend fun performLevelUp(newLevel: Int) {
+        _uiState.update { it.copy(isLoading = true) }
         soundManager.playLevelUp()
         achievementManager.checkLevelCompletedNoJokers(!usedJokersInThisLevel)
         achievementManager.checkFirstLevel()
@@ -187,7 +188,8 @@ class GameViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 currentLevel = newLevel,
-                questionsAnsweredInLevel = 0
+                questionsAnsweredInLevel = 0,
+                isLoading = false
             )
         }
         

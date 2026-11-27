@@ -167,6 +167,15 @@ class UIManager(
         answerButtons.forEach { it.isEnabled = false }
     }
 
+    fun setInputsEnabled(enabled: Boolean) {
+        answerButtons.forEach { it.isEnabled = enabled }
+        if (!enabled) {
+            binding.jokerFiftyFifty.isEnabled = false
+            binding.jokerSkip.isEnabled = false
+            binding.jokerGainLife.isEnabled = false
+        }
+    }
+
     fun showLevelUpRitual(
         newLevel: Int,
         reward: com.example.oyun.managers.MilestoneReward?,
