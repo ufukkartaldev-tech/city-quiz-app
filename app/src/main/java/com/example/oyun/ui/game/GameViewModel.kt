@@ -2,6 +2,7 @@ package com.example.oyun.ui.game
 
 import android.content.SharedPreferences
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.oyun.data.Question
 import com.example.oyun.data.QuestionRepository
 import com.example.oyun.managers.AchievementManager
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class GameUiState(
@@ -70,7 +72,6 @@ class GameViewModel @Inject constructor(
         val initialQuestionsAnswered = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyQuestionsAnswered(activeUser), 0)
         val initialTotalQuestionsAnsweredGame = if (isNewGame) 0 else prefs.getInt(ProfileManager.keyTotalQuestionsAnswered(activeUser), 0)
         
-        repository.loadQuestionsForLevel(startLevel, category)
         correctAnswerStreak = 0
         usedJokersInThisLevel = false
 
@@ -82,7 +83,7 @@ class GameViewModel @Inject constructor(
                 questionsAnsweredInLevel = initialQuestionsAnswered,
                 totalQuestionsAnsweredGame = initialTotalQuestionsAnsweredGame,
                 jokerInventory = initialJokers,
-                isLoading = false
+                isLoading = true
             )
         }
         
@@ -90,8 +91,12 @@ class GameViewModel @Inject constructor(
             prefs.edit().putInt(ProfileManager.keyLevel(activeUser), startLevel).apply()
             saveGameState()
         }
-        
-        loadNextQuestion()
+
+        viewModelScope.launch {
+            repository.loadQuestionsForLevel(startLevel, category)
+            _uiState.update { it.copy(isLoading = false) }
+            loadNextQuestion()
+        }
     }
 
     fun loadNextQuestion() {
@@ -101,11 +106,13 @@ class GameViewModel @Inject constructor(
         } else {
             if (_uiState.value.lives > 0) {
                 val nextLevel = _uiState.value.currentLevel + 1
-                if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
-                    performLevelUp(nextLevel)
-                } else {
-                    soundManager.playGameOver()
-                    _gameOverEvent.value = Event(Unit)
+                viewModelScope.launch {
+                    if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
+                        performLevelUp(nextLevel)
+                    } else {
+                        soundManager.playGameOver()
+                        _gameOverEvent.value = Event(Unit)
+                    }
                 }
             } else {
                 soundManager.playGameOver()
@@ -159,16 +166,18 @@ class GameViewModel @Inject constructor(
     private fun checkLevelUp() {
         if (_uiState.value.questionsAnsweredInLevel >= questionsPerLevel) {
             val nextLevel = _uiState.value.currentLevel + 1
-            if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
-                performLevelUp(nextLevel)
-            } else {
-                soundManager.playGameOver()
-                _gameOverEvent.value = Event(Unit)
+            viewModelScope.launch {
+                if (repository.hasQuestionsForLevel(nextLevel, currentCategory)) {
+                    performLevelUp(nextLevel)
+                } else {
+                    soundManager.playGameOver()
+                    _gameOverEvent.value = Event(Unit)
+                }
             }
         }
     }
 
-    private fun performLevelUp(newLevel: Int) {
+    private suspend fun performLevelUp(newLevel: Int) {
         soundManager.playLevelUp()
         achievementManager.checkLevelCompletedNoJokers(!usedJokersInThisLevel)
         achievementManager.checkFirstLevel()

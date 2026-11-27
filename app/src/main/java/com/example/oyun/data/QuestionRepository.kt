@@ -1,7 +1,7 @@
 package com.example.oyun.data
 
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -17,7 +17,7 @@ class QuestionRepository @Inject constructor(
     private var currentQuestionIndex = -1
     private var currentCategory: String = "GENERAL"
 
-    fun loadQuestionsForLevel(level: Int, category: String? = null) {
+    suspend fun loadQuestionsForLevel(level: Int, category: String? = null) {
         val cat = category ?: currentCategory
         currentCategory = cat
         
@@ -48,7 +48,7 @@ class QuestionRepository @Inject constructor(
         }
     }
 
-    fun hasQuestionsForLevel(level: Int, category: String? = null): Boolean {
+    suspend fun hasQuestionsForLevel(level: Int, category: String? = null): Boolean {
         val cat = category ?: currentCategory
         val hasLocal = if (category != null) {
             questionManager.hasQuestionsForLevel(cat, level)
@@ -59,9 +59,9 @@ class QuestionRepository @Inject constructor(
         return loadHybridQuestionsForLevel(level, category).isNotEmpty()
     }
 
-    private fun loadHybridQuestionsForLevel(level: Int, category: String?): List<Question> {
+    private suspend fun loadHybridQuestionsForLevel(level: Int, category: String?): List<Question> {
         val hybridRepo = hybridQuestionRepository ?: return emptyList()
-        return runBlocking(Dispatchers.IO) {
+        return withContext(Dispatchers.IO) {
             val hybridQuestions = hybridRepo.getQuestionsForLevel(level)
             val filtered = if (category != null) {
                 hybridQuestions.filter { it.category == category }

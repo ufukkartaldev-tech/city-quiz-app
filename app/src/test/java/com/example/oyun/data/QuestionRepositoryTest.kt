@@ -3,6 +3,7 @@ package com.example.oyun.data
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
@@ -21,7 +22,7 @@ class QuestionRepositoryTest {
     }
 
     @Test
-    fun `loadQuestionsForLevel should fetch and shuffle questions`() {
+    fun `loadQuestionsForLevel should fetch and shuffle questions`() = runTest {
         // Given
         val questions = listOf(
             Question(questionText = "Q1", options = emptyList(), correctAnswerIndex = 0),
@@ -42,7 +43,7 @@ class QuestionRepositoryTest {
     }
 
     @Test
-    fun `hasQuestionsForLevel should return correct boolean`() {
+    fun `hasQuestionsForLevel should return correct boolean`() = runTest {
         // Given
         every { mockQuestionManager.getQuestionsForGlobalLevel(1) } returns listOf(mockk())
         every { mockQuestionManager.getQuestionsForGlobalLevel(2) } returns emptyList()
@@ -54,7 +55,7 @@ class QuestionRepositoryTest {
     }
 
     @Test
-    fun `loadQuestionsForLevel should fall back to HybridQuestionRepository when local is empty`() {
+    fun `loadQuestionsForLevel should fall back to HybridQuestionRepository when local is empty`() = runTest {
         // Given
         every { mockQuestionManager.getQuestionsForGlobalLevel(20) } returns emptyList()
         coEvery { mockHybridRepository.getQuestionsForLevel(20) } returns listOf(
@@ -83,7 +84,7 @@ class QuestionRepositoryTest {
     }
 
     @Test
-    fun `hasQuestionsForLevel should return true when HybridQuestionRepository has questions`() {
+    fun `hasQuestionsForLevel should return true when HybridQuestionRepository has questions`() = runTest {
         // Given
         every { mockQuestionManager.hasQuestionsForLevel("TR_CITIES", 20) } returns false
         coEvery { mockHybridRepository.getQuestionsForLevel(20) } returns listOf(

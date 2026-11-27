@@ -106,7 +106,7 @@ class GameViewModelTest {
         assertThat(state.lives).isEqualTo(5)
         assertThat(state.questionsAnsweredInLevel).isEqualTo(0)
         assertThat(state.isLoading).isFalse()
-        verify { mockRepository.loadQuestionsForLevel(startLevel) }
+        coVerify { mockRepository.loadQuestionsForLevel(startLevel) }
     }
 
     @Test

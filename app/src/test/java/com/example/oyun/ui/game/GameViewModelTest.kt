@@ -9,11 +9,20 @@ import com.example.oyun.managers.DailyTaskManager
 import com.example.oyun.managers.SoundManager
 import com.example.oyun.ui.main.ProfileManager
 import io.mockk.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class GameViewModelTest {
+
+    private val testDispatcher = UnconfinedTestDispatcher()
 
     private lateinit var viewModel: GameViewModel
     private lateinit var mockRepository: QuestionRepository
@@ -29,6 +38,7 @@ class GameViewModelTest {
 
     @Before
     fun setup() {
+        Dispatchers.setMain(testDispatcher)
         mockRepository = mockk(relaxed = true)
         mockAchievementManager = mockk(relaxed = true)
         mockDailyTaskManager = mockk(relaxed = true)
@@ -59,6 +69,11 @@ class GameViewModelTest {
         )
     }
 
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
     @Test
     fun `startGame should initialize state correctly for new game`() {
         viewModel.startGame(1, isNewGame = true)
@@ -66,7 +81,7 @@ class GameViewModelTest {
         assertEquals(1, state.currentLevel)
         assertEquals(0, state.score)
         assertEquals(5, state.lives)
-        verify { mockRepository.loadQuestionsForLevel(1) }
+        coVerify { mockRepository.loadQuestionsForLevel(1) }
     }
 
     @Test
@@ -105,7 +120,7 @@ class GameViewModelTest {
     @Test
     fun `level up should happen after 10 correct answers`() {
         viewModel.startGame(1)
-        every { mockRepository.hasQuestionsForLevel(2, any()) } returns true
+        coEvery { mockRepository.hasQuestionsForLevel(2, any()) } returns true
         every { mockComboManager.calculateScore(any(), any(), any()) } returns 10
 
         // When
