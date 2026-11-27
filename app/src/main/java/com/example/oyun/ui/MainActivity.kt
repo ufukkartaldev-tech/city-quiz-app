@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.lifecycleScope
 import com.example.oyun.R
 import com.example.oyun.data.QuestionManager
 import com.example.oyun.data.remote.AuthRepository
@@ -16,6 +17,8 @@ import com.example.oyun.ui.main.ProfileManager
 import com.example.oyun.ui.main.RewardedAdHandler
 import com.example.oyun.utils.setSafeOnClickListener
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -144,10 +147,11 @@ class MainActivity : AppCompatActivity() {
         
         cards.forEachIndexed { index, view ->
             view.visibility = android.view.View.INVISIBLE
-            view.postDelayed({
+            lifecycleScope.launch {
+                delay(index * 100L)
                 view.visibility = android.view.View.VISIBLE
                 view.startAnimation(anim)
-            }, index * 100L)
+            }
         }
     }
 

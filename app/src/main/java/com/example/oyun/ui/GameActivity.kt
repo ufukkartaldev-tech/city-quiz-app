@@ -78,6 +78,7 @@ class GameActivity : AppCompatActivity() {
         
         jokerHandler = JokerHandler(
             context = this,
+            lifecycleOwner = this,
             binding = binding,
             gameViewModel = gameViewModel,
             questionManager = questionManager,

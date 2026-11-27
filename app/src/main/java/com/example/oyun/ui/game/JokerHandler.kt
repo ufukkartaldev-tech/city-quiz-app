@@ -2,6 +2,8 @@ package com.example.oyun.ui.game
 
 import android.content.Context
 import android.widget.Toast
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.example.oyun.R
 import com.example.oyun.data.Question
 import com.example.oyun.data.QuestionManager
@@ -9,12 +11,15 @@ import com.example.oyun.databinding.ActivityGameBinding
 
 import com.example.oyun.managers.TimeManager
 import com.example.oyun.managers.UIManager
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Joker işlemlerini yöneten sınıf
  */
 class JokerHandler(
     private val context: Context,
+    private val lifecycleOwner: LifecycleOwner,
     private val binding: ActivityGameBinding,
     private val gameViewModel: GameViewModel,
     private val questionManager: QuestionManager,
@@ -56,9 +61,10 @@ class JokerHandler(
         }
         
         // 500ms sonra flag'i sıfırla
-        binding.root.postDelayed({
+        lifecycleOwner.lifecycleScope.launch {
+            delay(500)
             isProcessingFiftyFifty = false
-        }, 500)
+        }
     }
 
     /**
@@ -84,10 +90,11 @@ class JokerHandler(
         gameViewModel.useSkipJoker()
         
         // Kısa gecikme sonrası çift tıklama kilidini aç
-        binding.root.postDelayed({
+        lifecycleOwner.lifecycleScope.launch {
+            delay(500)
             isProcessingSkip = false
             onComplete()
-        }, 500)
+        }
     }
 
     /**
