@@ -53,7 +53,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="com.example.oyun" />
+                <data android:scheme="com.ufukkartal.cityquiz" />
             </intent-filter>
         </activity>
 
@@ -78,6 +78,14 @@
         <activity android:name="com.example.oyun.ui.LeaderboardActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name="com.example.oyun.ui.StatsActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name="com.example.oyun.ui.PrivacyPolicyActivity" android:exported="false" android:screenOrientation="portrait" />
+
+        <service
+            android:name="com.example.oyun.notifications.QuizFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
 
     </application>
 

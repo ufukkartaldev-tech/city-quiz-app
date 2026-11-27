@@ -15,7 +15,7 @@ plugins {
 
 android {
     namespace = "com.example.oyun"
-    compileSdk = 34
+    compileSdk = 35
 
     // Load local properties (AdMob keys, etc.)
     val localPropertiesFile = rootProject.file("local.properties")
@@ -30,9 +30,9 @@ android {
     val admobRewardedId = localProperties.getProperty("ADMOB_REWARDED_ID") ?: "ca-app-pub-3940256099942544/5224354917"
 
     defaultConfig {
-        applicationId = "com.example.oyun" // Firebase ile uyumlu ID (Play Store için değiştirin)
+        applicationId = "com.ufukkartal.cityquiz"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 3
         versionName = "1.2"
 
