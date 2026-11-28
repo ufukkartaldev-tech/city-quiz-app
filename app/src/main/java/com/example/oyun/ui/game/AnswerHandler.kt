@@ -19,11 +19,8 @@ class AnswerHandler(
      * Kullanıcının cevabını işler
      */
     fun processAnswer(isCorrect: Boolean) {
-        val remaining = timerManager.getRemainingTimeMs()
+        val timeSpentSec = timerManager.getElapsedTimeSec()
         timerManager.stopTimer()
-        
-        // Geçen süreyi saniye cinsinden hesapla (Toplam 30sn - Kalan)
-        val timeSpentSec = ((30000L - remaining) / 1000).toInt().coerceAtLeast(1)
         
         gameViewModel.handleAnswer(isCorrect, timeSpentSec)
         

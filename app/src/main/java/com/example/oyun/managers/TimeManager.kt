@@ -6,8 +6,14 @@ class TimeManager(private val uiManager: UIManager) {
     private var timer: CountDownTimer? = null
     private var isPaused = false
     private var remainingTime: Long = 0
+    private var totalDurationMs: Long = 0
 
     fun startTimer(durationInMillis: Long, onFinish: (Boolean) -> Unit) {
+        totalDurationMs = durationInMillis.coerceAtLeast(0L)
+        startInternal(totalDurationMs, onFinish)
+    }
+
+    private fun startInternal(durationInMillis: Long, onFinish: (Boolean) -> Unit) {
         remainingTime = durationInMillis
         isPaused = false
         timer?.cancel()
@@ -40,7 +46,7 @@ class TimeManager(private val uiManager: UIManager) {
 
     fun resumeTimer(onFinish: (Boolean) -> Unit) {
         if (isPaused && remainingTime > 0) {
-            startTimer(remainingTime, onFinish)
+            startInternal(remainingTime, onFinish)
         }
     }
 
@@ -48,7 +54,14 @@ class TimeManager(private val uiManager: UIManager) {
         timer?.cancel()
         isPaused = false
         remainingTime = 0
+        totalDurationMs = 0
     }
 
     fun getRemainingTimeMs(): Long = remainingTime
+
+    fun getElapsedTimeSec(): Int {
+        if (totalDurationMs <= 0L) return 1
+        val clampedRemaining = remainingTime.coerceIn(0L, totalDurationMs)
+        return ((totalDurationMs - clampedRemaining) / 1000L).toInt().coerceAtLeast(1)
+    }
 }
