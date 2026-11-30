@@ -6,6 +6,7 @@ import android.text.InputType
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.oyun.R
 import com.example.oyun.data.GameRoom
@@ -15,6 +16,8 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 @AndroidEntryPoint
@@ -47,10 +50,11 @@ class MultiplayerMenuActivity : AppCompatActivity() {
         
         views.forEachIndexed { index, view ->
             view.visibility = android.view.View.INVISIBLE
-            view.postDelayed({
+            lifecycleScope.launch {
+                delay(index * 100L)
                 view.visibility = android.view.View.VISIBLE
                 view.startAnimation(anim)
-            }, index * 100L)
+            }
         }
     }
 

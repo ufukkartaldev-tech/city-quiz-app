@@ -1,8 +1,6 @@
 package com.example.oyun.ui
 
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +13,8 @@ import com.example.oyun.databinding.ActivityMultiplayerGameBinding
 import com.example.oyun.ui.main.ProfileManager
 import com.example.oyun.ui.multiplayer.*
 import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 import dagger.hilt.android.AndroidEntryPoint
@@ -33,8 +33,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
     private lateinit var uiManager: MultiplayerUIManager
     private lateinit var timer: MultiplayerTimer
     private lateinit var gameOverDialog: GameOverDialogManager
-    private val handler = Handler(Looper.getMainLooper())
-    private var nextQuestionRunnable: Runnable? = null
+    private var nextQuestionJob: Job? = null
 
     private val auth = FirebaseAuth.getInstance()
     private val userId: String
@@ -311,14 +310,14 @@ class MultiplayerGameActivity : AppCompatActivity() {
         viewModel.updateScore(roomId, isHost, score)
 
         // Hızlıca sonraki soruya geç (Güvenli şekilde 🦾)
-        val runnable = Runnable {
+        nextQuestionJob?.cancel()
+        nextQuestionJob = lifecycleScope.launch {
+            delay(ANSWER_FEEDBACK_DELAY)
             if (!isFinishing) {
                 currentQuestionIndex++
                 loadQuestion(currentQuestionIndex)
             }
         }
-        nextQuestionRunnable = runnable
-        handler.postDelayed(runnable, ANSWER_FEEDBACK_DELAY)
     }
 
     private fun calculateScore(isCorrect: Boolean): Int {
@@ -370,7 +369,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         timer.cancel()
-        nextQuestionRunnable?.let { handler.removeCallbacks(it) }
+        nextQuestionJob?.cancel()
         
         // "Gümüşhane Esnafı dükkânı açık bırakmaz!" 🦾🧹
         // Eğer oyun doğal yollarla bitmediyse (GameOver dialoguna gelinmediyse) ve ekran döndürülmüyorsa odayı temizle
