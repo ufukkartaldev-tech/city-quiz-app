@@ -2191,7 +2191,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Asya'nın en büyük dağ sırası hangisidir?",
@@ -2203,7 +2203,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Afrika'nın en büyük çölü hangisidir?",
@@ -2215,7 +2215,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Avustralya'nın en büyük çölü hangisidir?",
@@ -2227,7 +2227,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Atilla kimdir?",
@@ -2311,7 +2311,7 @@
         ],
         "correctAnswerIndex": 3,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi sanat akımı, 1950'lerde Amerika Birleşik Devletleri'nde ortaya çıktı?",
@@ -2335,7 +2335,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "SPORTS_GEEK"
       },
       {
         "questionText": "Meksika'nın bir eyaleti olan ve Mayalar'ın tarihi merkezi olarak bilinen yer nedir?",
@@ -2347,7 +2347,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "HISTORY_ANTIQUE"
       },
       {
         "questionText": "Hangi spor dalında topun file üzerinden geçmesi puan kazandırır?",
@@ -2446,7 +2446,7 @@
         "theme": "GENERAL"
       },
       {
-        "questionText": "İtalya'nın başkenti hangi nehirdir?",
+        "questionText": "İtalya'nın başkenti Roma hangi nehrin kıyısındadır?",
         "options": [
           "Tiber Nehri",
           "Arno Nehri",
@@ -2455,7 +2455,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi coğrafyacı, 'Coğrafya' adlı eserini MÖ 7. yüzyılda yazmıştır?",
@@ -2569,7 +2569,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Afrika'nın en büyük gölü hangisidir?",
@@ -2581,7 +2581,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Güney Amerika'nın en büyük dağı hangisidir?",
@@ -2593,7 +2593,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya üzerindeki en uzun nehir hangisidir?",
@@ -2605,7 +2605,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Spartaküs kimdir?",
@@ -2689,7 +2689,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi dans türü, İspanya kökenlidir?",
@@ -2845,7 +2845,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "CULTURE_ART"
       },
       {
         "questionText": "İlk akıllı telefon markası hangisidir?",
@@ -2920,7 +2920,7 @@
         "theme": "CULTURE_ART"
       },
       {
-        "questionText": "Müzik tarihinde 'Klasik Dönem' hangi bestecilerle 대표 edilir?",
+        "questionText": "Müzik tarihinde 'Klasik Dönem' hangi bestecilerle temsil edilir?",
         "options": [
           "Bach, Mozart, Beethoven",
           "Mozart, Haydn, Beethoven",
@@ -2947,7 +2947,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Kuzey Amerika'nın en büyük dağ sırası hangisidir?",
@@ -2959,7 +2959,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Antarktika'nın en büyük nehri hangisidir?",
@@ -2971,7 +2971,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi şehir, dünyanın en kuzeyindeki büyük şehri olarak bilinir?",
@@ -3067,7 +3067,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi film yönetmeni, '2001: Bir Uzay Macerası' filmmini çekmiştir?",
@@ -3325,7 +3325,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük ada ülkesi hangisidir?",
@@ -3337,7 +3337,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük çöllerinden biri olan Gobi Çölü hangi ülkelerin sınırında yer alır?",
@@ -3349,7 +3349,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en derin okyanus çukuru hangisidir?",
@@ -3361,7 +3361,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Mısır Piramitleri ne zaman inşa edilmiştir?",
@@ -3433,7 +3433,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi yazar 'Alice Harikalar Diyarında' kitabının yazarıdır?",
@@ -3703,7 +3703,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Antarktika'nın en büyük dağı hangisidir?",
@@ -3715,7 +3715,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük adası hangisidir?",
@@ -3727,7 +3727,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük gölü hangisidir?",
@@ -3739,7 +3739,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "İlk Türk devleti hangisidir?",
@@ -3835,7 +3835,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi famous ressam, 'Starry Night' ve 'Sunflowers' gibi eserlerle tanınmıştır?",
@@ -3958,7 +3958,7 @@
         "theme": "GENERAL"
       },
       {
-        "questionText": "Hangi şehir, 'Şehri' olarak da bilinir?",
+        "questionText": "Hangi yer, kendi başına bir 'Şehir Devleti' olarak da bilinir?",
         "options": [
           "Paris",
           "Londra",
@@ -3967,7 +3967,7 @@
         ],
         "correctAnswerIndex": 3,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "İnsan vücudunda bulunan kemik sayısı kaçtır?",
@@ -4093,7 +4093,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük mercan resif sistemi hangisidir?",
@@ -4105,7 +4105,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük orman bölgesi hangisidir?",
@@ -4117,7 +4117,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Atatürk'ün doğum yeri neresidir?",
@@ -4189,7 +4189,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi besteci 'Bethoven'ın 5. Senfoni'sini bestelemiştir?",
@@ -4213,7 +4213,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Klasik Yunan mitolojisinde, Zeus'un kardeşi ve denizlerin tanrısı hangisidir?",
@@ -4333,7 +4333,7 @@
         ],
         "correctAnswerIndex": 3,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi ülkenin para birimi 'Peso' dur?",
@@ -4396,7 +4396,7 @@
         "theme": "GENERAL"
       },
       {
-        "questionText": "Hangi kavram, bir sistemin稳定liğini ve dengesini ölçen bir birim?",
+        "questionText": "Hangi kavram, bir sistemin kararlılığını ve dengesini ölçen bir birimdir?",
         "options": [
           "Homeostaz",
           "Entropi",
@@ -4420,7 +4420,7 @@
         "theme": "GENERAL"
       },
       {
-        "questionText": "Hangi sanat hareketi, 20. yüzyılın başlarında, geleneksel sanat 형식lerine karşı bir tepki olarak ortaya çıktı?",
+        "questionText": "Hangi sanat hareketi, 20. yüzyılın başlarında, geleneksel sanat biçimlerine karşı bir tepki olarak ortaya çıktı?",
         "options": [
           "Kübizm",
           "Empresyonizm",
@@ -4459,7 +4459,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük dağı hangisidir?",
@@ -4471,7 +4471,7 @@
         ],
         "correctAnswerIndex": 3,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük çöllerinden biri olan Gobi Çölü, hangi ülkelerin sınırında bulunur?",
@@ -4483,7 +4483,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük buzulları hangisidir?",
@@ -4495,7 +4495,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Çin Seddi ne zaman inşa edilmiştir?",
@@ -4591,7 +4591,7 @@
         ],
         "correctAnswerIndex": 1,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi edebi akım, 19. yüzyılda, özellikle Fransa'da, gerçekçi ve objektif bir şekilde yaşamı betimleme amacını taşıyordu?",
@@ -4606,7 +4606,7 @@
         "theme": "CULTURE_ART"
       },
       {
-        "questionText": "Hangi ünlü ressamın eserlerinde光 ve gölge efektleri üzerine yoğunlaştığı bilinmektedir?",
+        "questionText": "Hangi ünlü ressamın eserlerinde ışık ve gölge efektleri üzerine yoğunlaştığı bilinmektedir?",
         "options": [
           "Leonardo da Vinci",
           "Claude Monet",
@@ -4699,7 +4699,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Dünya üzerindeki en uzun nehrin adı nedir?",
@@ -4723,7 +4723,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Bilgisayarların beyni hangi parçadır?",
@@ -4837,7 +4837,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Asya'nın en büyük gölü hangisidir?",
@@ -4849,7 +4849,7 @@
         ],
         "correctAnswerIndex": 1,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Avrupa'nın en büyük dağ sırası hangisidir?",
@@ -4861,7 +4861,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük delta hangisidir?",
@@ -4873,7 +4873,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Vikingler hangi dönemde aktiflerdi?",
@@ -4945,7 +4945,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi ressam 'Guernica' eserinin yaratıcısıdır?",
@@ -5077,7 +5077,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "İtalya'nın başkenti neresidir?",
@@ -5089,7 +5089,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Dünya'nın en yüksek dağının adı nedir?",
@@ -5215,7 +5215,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Afrika'nın en uzun nehri hangisidir?",
@@ -5227,7 +5227,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Afrika'nın en büyük nehrinin adı nedir?",
@@ -5239,7 +5239,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Osmanlı Devleti'nin kurucusu kimdir?",
@@ -5335,7 +5335,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Antik Yunan'da tiyatro sanatının gelişmesinde önemli bir role sahip olan festival hangisidir?",
@@ -5593,7 +5593,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Güney Amerika'nın en yüksek dağı hangisidir?",
@@ -5605,7 +5605,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya üzerindeki en büyük mercan resif sistemine sahip olan ülke hangisidir?",
@@ -5617,7 +5617,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Antik Mısır'ın en ünlü firavunlarından biri kimdir?",
@@ -5845,7 +5845,7 @@
         ],
         "correctAnswerIndex": 1,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Brezilya'nın başkenti hangi şehir?",
@@ -5857,7 +5857,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "İlk uydu hangisidir?",
@@ -5884,7 +5884,7 @@
         "theme": "GENERAL"
       },
       {
-        "questionText": "Bir web sayfasının adresini表示 eden terim hangisidir?",
+        "questionText": "Bir web sayfasının adresini gösteren terim hangisidir?",
         "options": [
           "URL",
           "IP",
@@ -5959,7 +5959,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Asya'nın en uzun nehri hangisidir?",
@@ -5971,7 +5971,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi nehir, Güney Amerika'da And Dağları'ndan doğarak Brezilya'ya doğru akar ve Amazon Nehri'ne katılır?",
@@ -5983,7 +5983,7 @@
         ],
         "correctAnswerIndex": 3,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "İspanyol iç savaşı ne zaman gerçekleşmiştir?",
@@ -6067,7 +6067,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi ressam, 'Yıldızlı Gece' tablosunu yaratmıştır?",
@@ -6325,7 +6325,7 @@
         ],
         "correctAnswerIndex": 1,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Avrupa'nın en büyük dağı hangisidir?",
@@ -6337,7 +6337,7 @@
         ],
         "correctAnswerIndex": 1,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya üzerindeki en büyük tuzlu göl hangisidir?",
@@ -6349,7 +6349,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Roma İmparatorluğu'nun kurucusu kimdir?",
@@ -6577,7 +6577,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi sanatçı, 'Guernica' adlı ünlü eserini 1937'de yaratmıştır?",
@@ -6691,7 +6691,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en derin okyanusu hangisidir?",
@@ -6703,7 +6703,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Avrupa'nın en büyük adası hangisidir?",
@@ -6715,7 +6715,7 @@
         ],
         "correctAnswerIndex": 3,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Fransa Devrimi ne zaman gerçekleşmiştir?",
@@ -6787,7 +6787,7 @@
         ],
         "correctAnswerIndex": 1,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Çin Seddi hangi ülkede bulunur?",
@@ -6838,7 +6838,7 @@
         "theme": "CULTURE_ART"
       },
       {
-        "questionText": "Avusturya'nın başkenti Viyana'da bulunan ve world müzik mirasının önemli bir parçası olan bir saray hangisidir?",
+        "questionText": "Avusturya'nın başkenti Viyana'da bulunan ve dünya müzik mirasının önemli bir parçası olan saray hangisidir?",
         "options": [
           "Schönbrunn Sarayı",
           "Hofburg Sarayı",
@@ -6955,7 +6955,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "HISTORY_ANTIQUE"
       },
       {
         "questionText": "Bilgisayarların beyni olarak bilinen parça nedir?",
@@ -7057,7 +7057,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Kuzey Amerika'nın en büyük nehrinin adı nedir?",
@@ -7069,7 +7069,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya üzerindeki en yüksek şelale hangisidir?",
@@ -7081,7 +7081,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Çin Seddi ne zaman inşa edilmeye başlanmıştır?",
@@ -7165,7 +7165,7 @@
         ],
         "correctAnswerIndex": 3,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi heykeltıraş, 'Düşünen Adam' heykelini yaratmıştır?",
@@ -7180,7 +7180,7 @@
         "theme": "CULTURE_ART"
       },
       {
-        "questionText": "Çin'de inşa edilen ve世界'ın en uzun duvarı olan yapı hangisidir?",
+        "questionText": "Çin'de inşa edilen ve dünyanın en uzun duvarı olan yapı hangisidir?",
         "options": [
           "Büyük Çin Duvarı",
           "Terracotta Askerleri",
@@ -7189,7 +7189,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "HISTORY_ANTIQUE"
       },
       {
         "questionText": "Hinduizm'de, üç büyük tanrıdan biri olan ve yıkım tanrısı olarak bilinen tanrı kimdir?",
@@ -7309,7 +7309,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi kimyager, 1869'da periyodik tabloyu geliştirmiştir?",
@@ -7423,7 +7423,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük buzulu hangisidir?",
@@ -7435,7 +7435,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi dağ zinciri, Asya ve Avrupa'nın sınırını oluşturur?",
@@ -7447,7 +7447,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Viking Çağı ne zaman gerçekleşmiştir?",
@@ -7663,7 +7663,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Amerika Birleşik Devletleri'nin en büyük eyaleti hangisidir?",
@@ -7687,7 +7687,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "CULTURE_ART"
       },
       {
         "questionText": "En çok kullanılan programlama dili hangisidir?",
@@ -7789,7 +7789,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya'nın en büyük nehri hangisidir?",
@@ -7801,7 +7801,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Dünya üzerindeki en büyük delta hangisidir?",
@@ -7813,7 +7813,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "WORLD_CITIES"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Mısır'da piramitlerin inşa edildiği dönem hangisidir?",
@@ -7885,7 +7885,7 @@
         ],
         "correctAnswerIndex": 0,
         "imageName": "",
-        "theme": "CULTURE_ART"
+        "theme": "GENERAL"
       },
       {
         "questionText": "Hangi ünlü ressamın eseri 'Yıldızlı Gece' olarak bilinir?",
@@ -8029,10 +8029,10 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "SPORTS_GEEK"
       },
       {
-        "questionText": "Breziya'nın başkenti hangi şehirdir?",
+        "questionText": "Brezilya'nın başkenti hangi şehirdir?",
         "options": [
           "Rio de Janeiro",
           "Sao Paulo",
@@ -8041,7 +8041,7 @@
         ],
         "correctAnswerIndex": 2,
         "imageName": "",
-        "theme": "GENERAL"
+        "theme": "WORLD_CITIES"
       },
       {
         "questionText": "Hangi fizikçi, 'Kuantum Mekaniği' kavramını geliştirmiştir?",
