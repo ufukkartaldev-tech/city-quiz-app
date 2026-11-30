@@ -13,9 +13,11 @@ import com.example.oyun.ui.main.ProfileManager
 import com.example.oyun.ui.main.JokerType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -35,6 +37,11 @@ data class GameUiState(
 
 data class JokerInventory(val fiftyFifty: Int, val skip: Int, val gainLife: Int)
 
+sealed interface GameEvent {
+    data object GameOver : GameEvent
+    data class LevelUp(val newLevel: Int) : GameEvent
+}
+
 @HiltViewModel
 class GameViewModel @Inject constructor(
     private val repository: QuestionRepository,
@@ -49,11 +56,8 @@ class GameViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(GameUiState())
     val uiState: StateFlow<GameUiState> = _uiState.asStateFlow()
 
-    private val _gameOverEvent = MutableStateFlow<Event<Unit>?>(null)
-    val gameOverEvent: StateFlow<Event<Unit>?> = _gameOverEvent.asStateFlow()
-
-    private val _levelUpEvent = MutableStateFlow<Event<Int>?>(null)
-    val levelUpEvent: StateFlow<Event<Int>?> = _levelUpEvent.asStateFlow()
+    private val _events = Channel<GameEvent>(Channel.BUFFERED)
+    val events = _events.receiveAsFlow()
 
     private var correctAnswerStreak = 0
     private var usedJokersInThisLevel = false
@@ -123,11 +127,11 @@ class GameViewModel @Inject constructor(
                     performLevelUp(nextLevel)
                 } else {
                     soundManager.playGameOver()
-                    _gameOverEvent.value = Event(Unit)
+                    _events.send(GameEvent.GameOver)
                 }
             } else {
                 soundManager.playGameOver()
-                _gameOverEvent.value = Event(Unit)
+                _events.send(GameEvent.GameOver)
             }
         }
     }
@@ -171,7 +175,7 @@ class GameViewModel @Inject constructor(
 
         if (newLives <= 0) {
             soundManager.playGameOver()
-            _gameOverEvent.value = Event(Unit)
+            _events.trySend(GameEvent.GameOver)
         } else {
             transitionJob?.cancel()
             transitionJob = viewModelScope.launch {
@@ -188,7 +192,7 @@ class GameViewModel @Inject constructor(
                 return true
             } else {
                 soundManager.playGameOver()
-                _gameOverEvent.value = Event(Unit)
+                _events.send(GameEvent.GameOver)
             }
         }
         return false
@@ -212,7 +216,7 @@ class GameViewModel @Inject constructor(
         
         prefs.edit().putInt(ProfileManager.keyLevel(activeUser), newLevel).apply()
         saveGameState()
-        _levelUpEvent.value = Event(newLevel)
+        _events.send(GameEvent.LevelUp(newLevel))
     }
 
     fun useFiftyFiftyJoker() {
@@ -275,14 +279,6 @@ class GameViewModel @Inject constructor(
             putInt(ProfileManager.keyTotalQuestionsAnswered(activeUser), state.totalQuestionsAnsweredGame)
             putInt(ProfileManager.keyCorrectAnswers(activeUser), state.correctAnswersCount)
             apply()
-        }
-    }
-
-    class Event<out T>(private val content: T) {
-        private var hasBeenHandled = false
-        fun getContentIfNotHandled(): T? = if (hasBeenHandled) null else {
-            hasBeenHandled = true
-            content
         }
     }
 }

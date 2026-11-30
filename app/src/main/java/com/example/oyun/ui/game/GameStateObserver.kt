@@ -81,21 +81,10 @@ class GameStateObserver(
     private fun observeGameEvents() {
         lifecycleOwner.lifecycleScope.launch {
             lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                // Oyun bitti eventi
-                launch {
-                    gameViewModel.gameOverEvent.collect { event ->
-                        event?.getContentIfNotHandled()?.let {
-                            onGameOver()
-                        }
-                    }
-                }
-                
-                // Level atlama eventi
-                launch {
-                    gameViewModel.levelUpEvent.collect { event ->
-                        event?.getContentIfNotHandled()?.let { newLevel ->
-                            onLevelUp(newLevel)
-                        }
+                gameViewModel.events.collect { event ->
+                    when (event) {
+                        is GameEvent.GameOver -> onGameOver()
+                        is GameEvent.LevelUp -> onLevelUp(event.newLevel)
                     }
                 }
             }

@@ -11,8 +11,10 @@ import com.example.oyun.ui.main.ProfileManager
 import io.mockk.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.*
@@ -118,7 +120,7 @@ class GameViewModelTest {
     }
 
     @Test
-    fun `level up should happen after 10 correct answers`() {
+    fun `level up should happen after 10 correct answers`() = runTest {
         viewModel.startGame(1)
         coEvery { mockRepository.hasQuestionsForLevel(2, any()) } returns true
         every { mockComboManager.calculateScore(any(), any(), any()) } returns 10
@@ -131,7 +133,7 @@ class GameViewModelTest {
 
         // Then
         assertEquals(2, viewModel.uiState.value.currentLevel)
-        assertNotNull(viewModel.levelUpEvent.value)
+        assertEquals(GameEvent.LevelUp(2), viewModel.events.first())
     }
 
     @Test
@@ -180,7 +182,7 @@ class GameViewModelTest {
     }
 
     @Test
-    fun `skip joker on last question should level up without skipping first question of next level`() {
+    fun `skip joker on last question should level up without skipping first question of next level`() = runTest {
         val level1Q = Question(questionText = "L1_Q10", options = listOf("A", "B", "C", "D"), correctAnswerIndex = 0)
         val level2Q1 = Question(questionText = "L2_Q1", options = listOf("A", "B", "C", "D"), correctAnswerIndex = 1)
         coEvery { mockRepository.hasQuestionsForLevel(2, any()) } returns true
@@ -202,7 +204,7 @@ class GameViewModelTest {
 
         assertEquals(2, viewModel.uiState.value.currentLevel)
         assertEquals(0, viewModel.uiState.value.questionsAnsweredInLevel)
-        assertNotNull(viewModel.levelUpEvent.value)
+        assertEquals(GameEvent.LevelUp(2), viewModel.events.first())
 
         // Simulate GameActivity claiming level-up reward and loading next question
         viewModel.loadNextQuestion()

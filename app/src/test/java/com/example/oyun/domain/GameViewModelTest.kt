@@ -9,12 +9,14 @@ import com.google.common.truth.Truth.assertThat
 import io.mockk.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.*
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import android.content.SharedPreferences
+import com.example.oyun.ui.game.GameEvent
 import com.example.oyun.ui.game.GameViewModel
 import com.example.oyun.managers.SoundManager
 import com.example.oyun.managers.ComboManager
@@ -160,7 +162,7 @@ class GameViewModelTest {
     }
 
     @Test
-    fun `handleAnswer should trigger game over when lives reach zero`() {
+    fun `handleAnswer should trigger game over when lives reach zero`() = runTest(testDispatcher) {
         // Given
         val testQuestion = Question(
             questionText = "Test?",
@@ -180,7 +182,7 @@ class GameViewModelTest {
 
         // Then
         assertThat(viewModel.uiState.value.lives).isEqualTo(0)
-        assertThat(viewModel.gameOverEvent.value).isNotNull()
+        assertThat(viewModel.events.first()).isEqualTo(GameEvent.GameOver)
     }
 
     @Test
