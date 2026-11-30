@@ -12,10 +12,12 @@ import com.example.oyun.R
 import com.example.oyun.data.GameRoom
 import com.example.oyun.data.RoomStatus
 import com.example.oyun.databinding.ActivityMultiplayerMenuBinding
+import com.example.oyun.ui.multiplayer.OpenRoomsAdapter
 import com.example.oyun.utils.IntentKeys
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -26,6 +28,8 @@ import kotlin.random.Random
 class MultiplayerMenuActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMultiplayerMenuBinding
+    private lateinit var roomsAdapter: OpenRoomsAdapter
+    private var roomsListener: ListenerRegistration? = null
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 
@@ -272,7 +276,38 @@ class MultiplayerMenuActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
+        roomsAdapter = OpenRoomsAdapter { room ->
+            ensureAuthenticated {
+                joinRoomSafe(room.roomId)
+            }
+        }
         binding.roomsRecyclerView.layoutManager = LinearLayoutManager(this)
-        // İleride buraya açık odaları listeleyen bir adapter eklenebilir
+        binding.roomsRecyclerView.adapter = roomsAdapter
+    }
+
+    override fun onStart() {
+        super.onStart()
+        observeOpenRooms()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        roomsListener?.remove()
+        roomsListener = null
+    }
+
+    private fun observeOpenRooms() {
+        roomsListener?.remove()
+        roomsListener = db.collection("game_rooms")
+            .whereEqualTo("status", RoomStatus.WAITING.value)
+            .whereEqualTo("isPrivate", false)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null || snapshot == null) return@addSnapshotListener
+                val currentUserId = auth.currentUser?.uid
+                val openRooms = snapshot.documents
+                    .mapNotNull { it.toObject(GameRoom::class.java) }
+                    .filter { it.roomId.isNotEmpty() && it.hostId != currentUserId }
+                roomsAdapter.submitList(openRooms)
+            }
     }
 }
