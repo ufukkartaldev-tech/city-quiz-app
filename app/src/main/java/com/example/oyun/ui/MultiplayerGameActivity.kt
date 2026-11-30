@@ -309,10 +309,10 @@ class MultiplayerGameActivity : AppCompatActivity() {
         val isCorrect = selectedIndex == currentQuestion.correctAnswerIndex
         val score = calculateScore(isCorrect)
 
-        displayAnswerFeedback(isCorrect, score)
+        displayAnswerFeedback(isCorrect)
         viewModel.updateScore(roomId, isHost, score)
 
-        // Hızlıca sonraki soruya geç (Güvenli şekilde 🦾)
+        // Advance to the next question after the feedback delay.
         nextQuestionJob?.cancel()
         nextQuestionJob = lifecycleScope.launch {
             delay(ANSWER_FEEDBACK_DELAY)
@@ -331,10 +331,10 @@ class MultiplayerGameActivity : AppCompatActivity() {
         }
     }
 
-    private fun displayAnswerFeedback(isCorrect: Boolean, score: Int) {
+    private fun displayAnswerFeedback(isCorrect: Boolean) {
         val currentQuestion = questions[currentQuestionIndex]
         if (isCorrect) {
-            uiManager.showCorrectAnswer(currentQuestion.correctAnswerIndex, score)
+            uiManager.showCorrectAnswer(currentQuestion.correctAnswerIndex)
         } else {
             // Hangi butonu tıkladığımızı veya sürenin dolduğunu (-1) yöneten index'i MultiplayerGameActivity'de takip ediyoruz
             val selectedIndex = lastSelectedIndex // Bunu sınıf düzeyinde tanımlayalım
@@ -374,8 +374,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
         timer.cancel()
         nextQuestionJob?.cancel()
         
-        // "Gümüşhane Esnafı dükkânı açık bırakmaz!" 🦾🧹
-        // Eğer oyun doğal yollarla bitmediyse (GameOver dialoguna gelinmediyse) ve ekran döndürülmüyorsa odayı temizle
+        // Clean up the room if the player leaves before finishing (excluding configuration changes).
         if (!isChangingConfigurations && !isGameFinishedForMe) {
             viewModel.abandonRoom(roomId)
         }

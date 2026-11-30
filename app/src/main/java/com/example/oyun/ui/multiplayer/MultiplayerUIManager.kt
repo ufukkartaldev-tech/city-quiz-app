@@ -11,8 +11,7 @@ import com.example.oyun.data.MultiplayerQuestion
 import com.example.oyun.databinding.ActivityMultiplayerGameBinding
 
 /**
- * Multiplayer UI güncellemelerini yöneten sınıf.
- * Gümüşhane Usulü: Hareketli, Şeffaf ve Premium! 🦾🎭🎬✨💎🍿
+ * Manages multiplayer game UI updates, answer feedback, and animations.
  */
 class MultiplayerUIManager(
     private val context: Context,
@@ -43,7 +42,7 @@ class MultiplayerUIManager(
         resetButtonColors()
     }
 
-    fun showCorrectAnswer(selectedIndex: Int, score: Int) {
+    fun showCorrectAnswer(selectedIndex: Int) {
         getButtonByIndex(selectedIndex)?.backgroundTintList = ColorStateList.valueOf(Color.GREEN)
         
         // Zafer efekti ✨💰
@@ -77,7 +76,7 @@ class MultiplayerUIManager(
     }
 
     fun showGameFinished() {
-        // "Gümüşhane Esnafı gibi dükkânı toplama, rakibi bekle!" 🦾🍿
+        // Keep the finished state visible while waiting for the opponent to finish.
         binding.questionText.text = context.getString(R.string.all_questions_finished)
         binding.questionNumberText.text = "TAMAMLANDI ✅"
         

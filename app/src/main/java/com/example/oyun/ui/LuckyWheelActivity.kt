@@ -63,7 +63,6 @@ class LuckyWheelActivity : AppCompatActivity() {
     }
 
     private fun playEntryAnimations() {
-        // Gümüşhane Usulü: Elemanlar sahneye süzülerek gelsin 🎭🎬
         val anim = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up_bounce)
         
         binding.tvDescription.startAnimation(anim)

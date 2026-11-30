@@ -148,7 +148,7 @@ class GameActivity : AppCompatActivity() {
             // Ödül alındıktan sonra yapılacaklar
             reward?.let {
                 profileManager.addCoins(it.coins)
-                // Seviyeye göre farklı jokerler verelim abisi
+                // Grant milestone joker rewards based on the new level.
                 when {
                     newLevel % 10 == 0 -> profileManager.addJokerRewards(1, 1, 1)
                     newLevel % 5 == 0 -> profileManager.addJokerRewards(1, 0, 0)

@@ -116,7 +116,7 @@ class DailyTaskManager @Inject constructor(
             // Joker ödülü ver
             val rewardAmount = reward.filter { it.isDigit() }.toIntOrNull() ?: 1
 
-            // Gümüşhane Usulü: Tekrarlayan koddan kaçın! ProfileManager'ın zırhlı fonksiyonunu kullan.
+            // Delegate reward persistence to ProfileManager.
             profileManager.addJokerRewards(
                 fiftyFifty = rewardAmount,
                 skip = rewardAmount,

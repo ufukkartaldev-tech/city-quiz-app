@@ -11,8 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 
 /**
- * Market/Shop ekranı için ViewModel.
- * Gümüşhane esnafı gibi net ve şeffaf! 🦾🛒
+ * ViewModel for the in-game shop screen.
  */
 @HiltViewModel
 class ShopViewModel @Inject constructor(
@@ -57,8 +56,7 @@ class ShopViewModel @Inject constructor(
     }
 
     /**
-     * Gizemli Kutu (Gamble/Risk) 🎲
-     * Gümüşhane Dayı uyarısı: "Kumarın sonu pişmanlıktır ama bazen talih yüzüne güler!"
+     * Purchases a mystery box containing random joker rewards.
      */
     fun buyMysteryBox() {
         val price = 300

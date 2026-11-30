@@ -16,7 +16,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 /**
- * Puanların (Coins) harcandığı "Gümüşhane Dayı" onaylı Market/Shop ekranı. 🦾🛒💎
+ * In-game shop screen where players spend coins on jokers, packs, and ad removal.
  */
 @AndroidEntryPoint
 class ShopActivity : AppCompatActivity() {

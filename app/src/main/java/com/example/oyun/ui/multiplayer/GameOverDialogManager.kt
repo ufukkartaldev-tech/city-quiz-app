@@ -6,8 +6,7 @@ import com.example.oyun.data.GameRoom
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
- * Multiplayer oyun sonu dialogunu yöneten sınıf
- * Gümüşhane Dayı Usulü: Adil, Şeffaf ve Premium! 🦾🏆💰
+ * Displays the multiplayer game-over dialog and processes match rewards.
  */
 class GameOverDialogManager(private val context: Context) {
 

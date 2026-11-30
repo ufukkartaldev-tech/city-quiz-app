@@ -41,7 +41,6 @@ class MultiplayerMenuActivity : AppCompatActivity() {
     }
 
     private fun playEntryAnimations() {
-        // Gümüşhane Esnafı gibi karşılama 🦾🎭
         val anim = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up_bounce)
         
         val views = listOf(

@@ -23,8 +23,7 @@ enum class JokerType {
 typealias JokerCounts = ProfileManager.JokerCounts
 
 /**
- * Profil, seviye ve kaynak yönetimini sağlayan sınıf
- * Gümüşhane ilkelerine dayalı "Zırhlı" (Armored) tasarım.
+ * Manages user profiles, progression, coins, jokers, and stats persistence.
  */
 class ProfileManager(
     private val prefs: SharedPreferences,

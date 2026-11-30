@@ -6,8 +6,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Puanları (Coins) harcayabileceğimiz Market/Shop sistemi.
- * Gümüşhane ilkelerine dayalı "Sabit Fiyatlı" ve "Güvenilir" ticaret. 🦾🛒
+ * Handles in-game shop purchases for jokers, city packs, and ad removal.
  */
 @Singleton
 class ShopManager @Inject constructor(
@@ -50,7 +49,7 @@ class ShopManager @Inject constructor(
     fun buyCityPack(packId: String): Boolean {
         if (packId.isBlank()) return false
         
-        // Eğer zaten açıksa tekrar satmaya çalışma (Gümüşhane esnafı dürüsttür!)
+        // Return early if the pack is already unlocked.
         if (profileManager.isPackUnlocked(packId)) return true
 
         if (profileManager.getCoins() < PACK_PRICE) return false
