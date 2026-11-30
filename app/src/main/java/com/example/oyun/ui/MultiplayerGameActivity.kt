@@ -131,16 +131,17 @@ class MultiplayerGameActivity : AppCompatActivity() {
         }
         
         // Show room code if waiting and private
-        if (room.status == "WAITING" && room.isPrivate && !room.roomCode.isNullOrEmpty()) {
+        val code = room.roomCode?.takeIf { it.isNotEmpty() }
+        if (room.status == "WAITING" && room.isPrivate && code != null) {
             binding.roomCodeLayout.visibility = android.view.View.VISIBLE
-            binding.roomCodeText.text = room.roomCode
-            
+            binding.roomCodeText.text = code
+
             // Tıklama olayları 🦾
             binding.btnCopyCode.setOnClickListener {
-                copyToClipboard(room.roomCode!!)
+                copyToClipboard(code)
             }
             binding.btnShareCode.setOnClickListener {
-                shareRoomCode(room.roomCode!!)
+                shareRoomCode(code)
             }
         } else {
             binding.roomCodeLayout.visibility = android.view.View.GONE
@@ -310,13 +311,14 @@ class MultiplayerGameActivity : AppCompatActivity() {
         viewModel.updateScore(roomId, isHost, score)
 
         // Hızlıca sonraki soruya geç (Güvenli şekilde 🦾)
-        nextQuestionRunnable = Runnable {
+        val runnable = Runnable {
             if (!isFinishing) {
                 currentQuestionIndex++
                 loadQuestion(currentQuestionIndex)
             }
         }
-        handler.postDelayed(nextQuestionRunnable!!, ANSWER_FEEDBACK_DELAY)
+        nextQuestionRunnable = runnable
+        handler.postDelayed(runnable, ANSWER_FEEDBACK_DELAY)
     }
 
     private fun calculateScore(isCorrect: Boolean): Int {
