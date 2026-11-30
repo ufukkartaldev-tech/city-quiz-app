@@ -88,8 +88,8 @@ class CategorySelectionActivity : AppCompatActivity() {
 
     private fun startGameWithCategory(categoryCode: String?) {
         val intent = Intent(this, GameActivity::class.java).apply {
-            putExtra("CATEGORY", categoryCode)
-            putExtra("START_LEVEL", 1)
+            putExtra(com.example.oyun.utils.IntentKeys.CATEGORY, categoryCode)
+            putExtra(com.example.oyun.utils.IntentKeys.LEVEL, 1)
         }
         startActivity(intent)
         finish()

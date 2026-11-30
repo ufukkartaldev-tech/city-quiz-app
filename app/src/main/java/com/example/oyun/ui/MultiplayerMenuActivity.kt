@@ -10,7 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.oyun.R
 import com.example.oyun.data.GameRoom
+import com.example.oyun.data.RoomStatus
 import com.example.oyun.databinding.ActivityMultiplayerMenuBinding
+import com.example.oyun.utils.IntentKeys
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -163,7 +165,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
             roomId = roomId,
             hostId = userId,
             hostName = userName,
-            status = "WAITING",
+            status = RoomStatus.WAITING.value,
             isPrivate = isPrivate,
             roomCode = roomCode,
             questionSeed = seed
@@ -182,7 +184,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
         val userId = auth.currentUser?.uid ?: return
         
         db.collection("game_rooms")
-            .whereEqualTo("status", "WAITING")
+            .whereEqualTo("status", RoomStatus.WAITING.value)
             .whereEqualTo("isPrivate", false)
             .orderBy("roomId", Query.Direction.ASCENDING)
             .limit(1)
@@ -208,7 +210,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
     private fun joinRoomByCode(code: String) {
         db.collection("game_rooms")
             .whereEqualTo("roomCode", code)
-            .whereEqualTo("status", "WAITING")
+            .whereEqualTo("status", RoomStatus.WAITING.value)
             .limit(1)
             .get()
             .addOnSuccessListener { snapshot ->
@@ -237,7 +239,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
                 throw Exception("Oda bulunamadı")
             }
             
-            if (room.status != "WAITING") {
+            if (room.status != RoomStatus.WAITING.value) {
                 throw Exception("Oda artık uygun değil")
             }
             
@@ -253,7 +255,7 @@ class MultiplayerMenuActivity : AppCompatActivity() {
             // Odaya katılabiliriz
             transaction.update(roomRef, "guestId", userId)
             transaction.update(roomRef, "guestName", userName)
-            transaction.update(roomRef, "status", "PLAYING")
+            transaction.update(roomRef, "status", RoomStatus.PLAYING.value)
         }.addOnSuccessListener {
             startGame(roomId, isHost = false)
         }.addOnFailureListener { e ->
@@ -265,8 +267,8 @@ class MultiplayerMenuActivity : AppCompatActivity() {
 
     private fun startGame(roomId: String, isHost: Boolean) {
         val intent = Intent(this, MultiplayerGameActivity::class.java)
-        intent.putExtra("ROOM_ID", roomId)
-        intent.putExtra("IS_HOST", isHost)
+        intent.putExtra(IntentKeys.ROOM_ID, roomId)
+        intent.putExtra(IntentKeys.IS_HOST, isHost)
         startActivity(intent)
     }
 

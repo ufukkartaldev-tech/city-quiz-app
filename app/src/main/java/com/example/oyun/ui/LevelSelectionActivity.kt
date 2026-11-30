@@ -61,8 +61,8 @@ class LevelSelectionActivity : AppCompatActivity() {
 
     private fun startLevel(level: Int) {
         val intent = Intent(this, GameActivity::class.java).apply {
-            putExtra("LEVEL", level)
-            putExtra("IS_NEW_GAME", true)
+            putExtra(com.example.oyun.utils.IntentKeys.LEVEL, level)
+            putExtra(com.example.oyun.utils.IntentKeys.IS_NEW_GAME, true)
         }
         startActivity(intent)
     }

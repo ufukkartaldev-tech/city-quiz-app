@@ -58,9 +58,9 @@ class GameActivity : AppCompatActivity() {
         setupBannerAd()
 
         if (savedInstanceState == null) {
-            val startLevel = intent.getIntExtra("LEVEL", 1)
-            val isNewGame = intent.getBooleanExtra("IS_NEW_GAME", true)
-            val category = intent.getStringExtra("CATEGORY")
+            val startLevel = intent.getIntExtra(com.example.oyun.utils.IntentKeys.LEVEL, 1)
+            val isNewGame = intent.getBooleanExtra(com.example.oyun.utils.IntentKeys.IS_NEW_GAME, true)
+            val category = intent.getStringExtra(com.example.oyun.utils.IntentKeys.CATEGORY)
             gameViewModel.startGame(startLevel, isNewGame, category)
         }
     }
@@ -176,14 +176,14 @@ class GameActivity : AppCompatActivity() {
         val uiState = gameViewModel.uiState.value
         
         val intent = Intent(this, GameOverActivity::class.java).apply {
-            putExtra("score", uiState.score)
-            putExtra("correct_answers", uiState.correctAnswersCount)
-            putExtra("total_questions", uiState.totalQuestionsAnsweredGame)
-            putExtra("level", uiState.currentLevel)
+            putExtra(com.example.oyun.utils.IntentKeys.SCORE, uiState.score)
+            putExtra(com.example.oyun.utils.IntentKeys.CORRECT_ANSWERS, uiState.correctAnswersCount)
+            putExtra(com.example.oyun.utils.IntentKeys.TOTAL_QUESTIONS, uiState.totalQuestionsAnsweredGame)
+            putExtra(com.example.oyun.utils.IntentKeys.GAME_OVER_LEVEL, uiState.currentLevel)
             // Joker bilgilerini de gönder
-            putExtra("joker_fiftyfifty", uiState.jokerInventory.fiftyFifty)
-            putExtra("joker_skip", uiState.jokerInventory.skip)
-            putExtra("joker_gainlife", uiState.jokerInventory.gainLife)
+            putExtra(com.example.oyun.utils.IntentKeys.JOKER_FIFTY_FIFTY, uiState.jokerInventory.fiftyFifty)
+            putExtra(com.example.oyun.utils.IntentKeys.JOKER_SKIP, uiState.jokerInventory.skip)
+            putExtra(com.example.oyun.utils.IntentKeys.JOKER_GAIN_LIFE, uiState.jokerInventory.gainLife)
         }
         
         adManager.showInterstitialAd(this) {

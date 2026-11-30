@@ -258,8 +258,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun navigateToGame(level: Int, isNewGame: Boolean) {
         val intent = Intent(this, GameActivity::class.java).apply {
-            putExtra("LEVEL", level)
-            putExtra("IS_NEW_GAME", isNewGame)
+            putExtra(com.example.oyun.utils.IntentKeys.LEVEL, level)
+            putExtra(com.example.oyun.utils.IntentKeys.IS_NEW_GAME, isNewGame)
         }
         startActivity(intent)
     }

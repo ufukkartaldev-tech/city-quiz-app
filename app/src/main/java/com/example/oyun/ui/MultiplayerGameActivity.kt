@@ -9,9 +9,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.oyun.R
 import com.example.oyun.data.GameRoom
+import com.example.oyun.data.RoomStatus
 import com.example.oyun.databinding.ActivityMultiplayerGameBinding
 import com.example.oyun.ui.main.ProfileManager
 import com.example.oyun.ui.multiplayer.*
+import com.example.oyun.utils.IntentKeys
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -81,8 +83,8 @@ class MultiplayerGameActivity : AppCompatActivity() {
     }
 
     private fun validateIntent(): Boolean {
-        roomId = intent.getStringExtra("ROOM_ID") ?: ""
-        isHost = intent.getBooleanExtra("IS_HOST", false)
+        roomId = intent.getStringExtra(IntentKeys.ROOM_ID) ?: ""
+        isHost = intent.getBooleanExtra(IntentKeys.IS_HOST, false)
 
         if (roomId.isEmpty()) {
             Toast.makeText(this, getString(R.string.room_error), Toast.LENGTH_SHORT).show()
@@ -131,7 +133,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
         
         // Show room code if waiting and private
         val code = room.roomCode?.takeIf { it.isNotEmpty() }
-        if (room.status == "WAITING" && room.isPrivate && code != null) {
+        if (room.status == RoomStatus.WAITING.value && room.isPrivate && code != null) {
             binding.roomCodeLayout.visibility = android.view.View.VISIBLE
             binding.roomCodeText.text = code
 
@@ -243,11 +245,11 @@ class MultiplayerGameActivity : AppCompatActivity() {
     }
 
     private fun handleGameState(room: GameRoom) {
-        when (room.status) {
-            "WAITING" -> {
+        when (RoomStatus.fromValue(room.status)) {
+            RoomStatus.WAITING -> {
                 uiManager.showWaitingForOpponent()
             }
-            "PLAYING" -> {
+            RoomStatus.PLAYING -> {
                 // Soruları seed ile initialize et (sadece bir kere)
                 if (!areQuestionsInitialized) {
                     val availableQuestions = try {
@@ -271,6 +273,7 @@ class MultiplayerGameActivity : AppCompatActivity() {
                     showGameOver(room)
                 }
             }
+            RoomStatus.FINISHED, null -> Unit
         }
     }
 

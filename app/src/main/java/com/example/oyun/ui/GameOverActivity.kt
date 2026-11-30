@@ -53,10 +53,10 @@ class GameOverActivity : AppCompatActivity() {
 
         setupBannerAd()
 
-        val score = intent.getIntExtra("score", 0)
-        val correctAnswers = intent.getIntExtra("correct_answers", 0)
-        val totalQuestions = intent.getIntExtra("total_questions", 0)
-        val level = intent.getIntExtra("level", 1)
+        val score = intent.getIntExtra(com.example.oyun.utils.IntentKeys.SCORE, 0)
+        val correctAnswers = intent.getIntExtra(com.example.oyun.utils.IntentKeys.CORRECT_ANSWERS, 0)
+        val totalQuestions = intent.getIntExtra(com.example.oyun.utils.IntentKeys.TOTAL_QUESTIONS, 0)
+        val level = intent.getIntExtra(com.example.oyun.utils.IntentKeys.GAME_OVER_LEVEL, 1)
         val coinsEarned = score / 10 // Puanın %10'u kadar altın
 
         binding.scoreText.text = "$score"
@@ -75,9 +75,9 @@ class GameOverActivity : AppCompatActivity() {
             achievementManager.updateGameStats()
             
             // Joker bilgilerini al
-            val jokerFiftyFifty = intent.getIntExtra("joker_fiftyfifty", 0)
-            val jokerSkip = intent.getIntExtra("joker_skip", 0)
-            val jokerGainLife = intent.getIntExtra("joker_gainlife", 0)
+            val jokerFiftyFifty = intent.getIntExtra(com.example.oyun.utils.IntentKeys.JOKER_FIFTY_FIFTY, 0)
+            val jokerSkip = intent.getIntExtra(com.example.oyun.utils.IntentKeys.JOKER_SKIP, 0)
+            val jokerGainLife = intent.getIntExtra(com.example.oyun.utils.IntentKeys.JOKER_GAIN_LIFE, 0)
 
             saveHighScore(score, correctAnswers, totalQuestions, level)
             
@@ -101,8 +101,8 @@ class GameOverActivity : AppCompatActivity() {
 
         binding.retryButton.setOnClickListener {
             val intent = Intent(this, GameActivity::class.java)
-            intent.putExtra("LEVEL", 1)
-            intent.putExtra("IS_NEW_GAME", true)  // Tekrar dene = yeni oyun
+            intent.putExtra(com.example.oyun.utils.IntentKeys.LEVEL, 1)
+            intent.putExtra(com.example.oyun.utils.IntentKeys.IS_NEW_GAME, true)  // Tekrar dene = yeni oyun
             startActivity(intent)
             finish()
         }

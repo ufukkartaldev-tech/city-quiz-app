@@ -214,13 +214,23 @@ object AchievementData {
 
 // --- MULTIPLAYER MODELLERİ ---
 
+enum class RoomStatus(val value: String) {
+    WAITING("WAITING"),
+    PLAYING("PLAYING"),
+    FINISHED("FINISHED");
+
+    companion object {
+        fun fromValue(value: String?): RoomStatus? = entries.find { it.value == value }
+    }
+}
+
 data class GameRoom(
     val roomId: String = "",
     val hostId: String = "",
     val hostName: String = "",
     val guestId: String? = null,
     val guestName: String? = null,
-    val status: String = "WAITING", // WAITING, PLAYING, FINISHED
+    val status: String = RoomStatus.WAITING.value,
     val hostScore: Int = 0,
     val guestScore: Int = 0,
     val hostFinished: Boolean = false, // Host tüm soruları bitirdi mi?
