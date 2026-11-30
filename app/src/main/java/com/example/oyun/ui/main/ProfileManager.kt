@@ -95,6 +95,17 @@ class ProfileManager(
         return level
     }
 
+    /**
+     * Checks whether the active user has an in-progress saved game.
+     */
+    fun hasSavedGame(): Boolean {
+        val user = getActiveUser()
+        val currentLevel = getCurrentLevel()
+        val score = prefs.getInt(keyScore(user), 0)
+        val lives = prefs.getInt(keyLives(user), 3)
+        return currentLevel > 1 || score > 0 || lives != 3
+    }
+
     fun getCoins(): Int {
         return prefs.getInt(keyCoins(getActiveUser()), 0)
     }

@@ -165,4 +165,12 @@ class ProfileManagerTest {
         assertTrue(profileManager.isAdsRemoved())
         assertTrue(realPrefs.getBoolean(key, false))
     }
+
+    @Test
+    fun `hasSavedGame should return false by default and true when progress exists`() {
+        assertFalse(profileManager.hasSavedGame())
+
+        realPrefs.edit().putInt(ProfileManager.keyScore(testUser), 120).commit()
+        assertTrue(profileManager.hasSavedGame())
+    }
 }

@@ -233,12 +233,7 @@ class MainActivity : AppCompatActivity() {
      */
     private fun setupContinueButton() {
         val currentLevel = profileManager.getCurrentLevel()
-        val prefs = getSharedPreferences("quiz_prefs", MODE_PRIVATE)
-        val score = prefs.getInt("profile_${profileManager.getActiveUserDisplayName()}_score", 0)
-        val lives = prefs.getInt("profile_${profileManager.getActiveUserDisplayName()}_lives", 3)
-        
-        // Kayıtlı oyun var mı kontrol et
-        val hasSavedGame = currentLevel > 1 || score > 0 || lives != 3
+        val hasSavedGame = profileManager.hasSavedGame()
         
         if (hasSavedGame) {
             // Kayıtlı oyun var - Butonu aktif et
