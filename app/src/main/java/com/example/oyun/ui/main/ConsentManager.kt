@@ -1,6 +1,6 @@
 package com.example.oyun.ui.main
 
-import android.content.Context
+import android.app.Activity
 import android.util.Log
 import com.google.android.gms.ads.MobileAds
 import com.google.android.ump.ConsentInformation
@@ -11,7 +11,7 @@ import com.google.android.ump.UserMessagingPlatform
  * GDPR rıza yönetimini sağlayan sınıf
  */
 class ConsentManager(
-    private val context: Context,
+    private val activity: Activity,
     private val onConsentComplete: () -> Unit
 ) {
 
@@ -22,13 +22,13 @@ class ConsentManager(
             .setTagForUnderAgeOfConsent(false)
             .build()
 
-        val consentInformation = UserMessagingPlatform.getConsentInformation(context)
+        val consentInformation = UserMessagingPlatform.getConsentInformation(activity)
 
         // Test için gerekirse rıza sıfırlanabilir:
         // consentInformation.reset()
 
         consentInformation.requestConsentInfoUpdate(
-            context as android.app.Activity,
+            activity,
             params,
             {
                 loadAndShowConsentFormIfRequired(consentInformation)
@@ -46,7 +46,7 @@ class ConsentManager(
 
     private fun loadAndShowConsentFormIfRequired(consentInformation: ConsentInformation) {
         UserMessagingPlatform.loadAndShowConsentFormIfRequired(
-            context as android.app.Activity
+            activity
         ) { loadAndShowError ->
             if (loadAndShowError != null) {
                 Log.w(TAG, "Consent form error: ${loadAndShowError.errorCode} ${loadAndShowError.message}")
@@ -64,7 +64,7 @@ class ConsentManager(
     private fun initializeMobileAds() {
         if (!isMobileAdsInitialized) {
             isMobileAdsInitialized = true
-            MobileAds.initialize(context) {}
+            MobileAds.initialize(activity) {}
             Log.d(TAG, "Mobile Ads initialized")
         }
         completeConsent()

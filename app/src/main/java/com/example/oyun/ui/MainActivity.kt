@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun initializeManagers() {
         rewardedAdHandler = RewardedAdHandler(
-            context = this,
+            activity = this,
             adManager = adManager,
             profileManager = profileManager,
             onRewardGranted = {
@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         consentManager = ConsentManager(
-            context = this,
+            activity = this,
             onConsentComplete = {
                 adManager.initializeAds()
                 setupUI()
