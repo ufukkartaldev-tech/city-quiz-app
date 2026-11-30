@@ -2552,6 +2552,378 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Sumela Manastırı hangi ilimizdedir?",
+        "options": [
+          "Trabzon",
+          "Rize",
+          "Artvin",
+          "Giresun"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Uzungöl hangi ilimizin sınırları içindedir?",
+        "options": [
+          "Rize",
+          "Trabzon",
+          "Ordu",
+          "Gümüşhane"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ayder Yaylası hangi ilimizdedir?",
+        "options": [
+          "Trabzon",
+          "Artvin",
+          "Rize",
+          "Bayburt"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İshak Paşa Sarayı hangi ilimizdedir?",
+        "options": [
+          "Van",
+          "Kars",
+          "Ağrı",
+          "Iğdır"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ani Harabeleri hangi ilimizdedir?",
+        "options": [
+          "Kars",
+          "Ardahan",
+          "Erzurum",
+          "Ağrı"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Akdamar Adası hangi gölümüzün içindedir?",
+        "options": [
+          "Tuz Gölü",
+          "Beyşehir Gölü",
+          "Van Gölü",
+          "Eğirdir Gölü"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Balıklıgöl hangi ilimizdedir?",
+        "options": [
+          "Gaziantep",
+          "Şanlıurfa",
+          "Mardin",
+          "Diyarbakır"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Hasankeyf tarihi yerleşimi hangi ilimizdedir?",
+        "options": [
+          "Siirt",
+          "Mardin",
+          "Batman",
+          "Şırnak"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Midyat ve Deyrulzafaran Manastırı hangi ilimizdedir?",
+        "options": [
+          "Mardin",
+          "Şanlıurfa",
+          "Diyarbakır",
+          "Adıyaman"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Nemrut Dağı Milli Parkı hangi ilimizdedir?",
+        "options": [
+          "Malatya",
+          "Adıyaman",
+          "Kahramanmaraş",
+          "Elazığ"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Portekiz'in başkenti hangi şehirdir?",
+        "options": [
+          "Porto",
+          "Lizbon",
+          "Faro",
+          "Coimbra"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hollanda'nın başkenti hangi şehirdir?",
+        "options": [
+          "Rotterdam",
+          "Lahey",
+          "Amsterdam",
+          "Utrecht"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Belçika'nın başkenti hangi şehirdir?",
+        "options": [
+          "Anvers",
+          "Brugge",
+          "Gent",
+          "Brüksel"
+        ],
+        "correctAnswerIndex": 3,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İsviçre'nin fiili başkenti (federal merkezi) hangi şehirdir?",
+        "options": [
+          "Zürih",
+          "Cenevre",
+          "Bern",
+          "Basel"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Avusturya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Salzburg",
+          "Graz",
+          "Viyana",
+          "Innsbruck"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Polonya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Krakow",
+          "Varşova",
+          "Gdansk",
+          "Wroclaw"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Çekya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Brno",
+          "Prag",
+          "Ostrava",
+          "Pilsen"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Macaristan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Debrecen",
+          "Budapeşte",
+          "Szeged",
+          "Pecs"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İsveç'in başkenti hangi şehirdir?",
+        "options": [
+          "Göteborg",
+          "Malmö",
+          "Stockholm",
+          "Uppsala"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Mezopotamya'da yazıyı ilk kez kullanan uygarlık hangisidir?",
+        "options": [
+          "Babiller",
+          "Sümerler",
+          "Asurlular",
+          "Hititler"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Tarihin bilinen ilk yazılı antlaşması olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",
+        "options": [
+          "Hitit - Mısır",
+          "Roma - Kartaca",
+          "Yunan - Pers",
+          "Sümer - Akad"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Parayı tarihte ilk kez icat eden Anadolu uygarlığı hangisidir?",
+        "options": [
+          "Frigler",
+          "Urartular",
+          "Lidyalılar",
+          "İyonlar"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Kral Yolu hangi Anadolu uygarlığı döneminde ticaret amacıyla inşa edilmiştir?",
+        "options": [
+          "Lidyalılar",
+          "Hititler",
+          "Urartular",
+          "Troya"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Ince Memed romanının yazarı olan ünlü Türk edebiyatçı kimdir?",
+        "options": [
+          "Orhan Kemal",
+          "Yaşar Kemal",
+          "Kemal Tahir",
+          "Sabahattin Ali"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Kürk Mantolu Madonna romanının yazarı kimdir?",
+        "options": [
+          "Sabahattin Ali",
+          "Ahmet Hamdi Tanpınar",
+          "Peyami Safa",
+          "Yakup Kadri Karaosmanoğlu"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Saatleri Ayarlama Enstitüsü ve Huzur romanlarının yazarı kimdir?",
+        "options": [
+          "Oğuz Atay",
+          "Ahmet Hamdi Tanpınar",
+          "Reşat Nuri Güntekin",
+          "Halit Ziya Uşaklıgil"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Tutunamayanlar romanının yazarı olan Türk edebiyatçı kimdir?",
+        "options": [
+          "Yusuf Atılgan",
+          "Oğuz Atay",
+          "Orhan Pamuk",
+          "İhsan Oktay Anar"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Çalıkuşu ve Yaprak Dökümü eserlerinin yazarı kimdir?",
+        "options": [
+          "Halide Edib Adıvar",
+          "Reşat Nuri Güntekin",
+          "Refik Halid Karay",
+          "Ömer Seyfettin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazar kimdir?",
+        "options": [
+          "Yaşar Kemal",
+          "Orhan Pamuk",
+          "Elif Şafak",
+          "Aziz Nesin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Futbolda bir kalecinin kendi ceza sahası dışında topa elle müdahale etmesi kural olarak hangi cezayı gerektirir?",
+        "options": [
+          "Sadece uyarı",
+          "Endirekt serbest vuruş ve sarı/kırmızı kart",
+          "Doğrudan serbest vuruş ve kart",
+          "Penaltı"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "UEFA Şampiyonlar Ligi tarihinde kupayı en fazla kazanan kulüp hangisidir?",
+        "options": [
+          "AC Milan",
+          "Bayern Münih",
+          "Real Madrid",
+          "Liverpool"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -2930,6 +3302,378 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Divriği Ulu Camii ve Darüşşifası hangi ilimizdedir?",
+        "options": [
+          "Kayseri",
+          "Sivas",
+          "Tokat",
+          "Amasya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Hattuşa Antik Kenti hangi ilimizdedir?",
+        "options": [
+          "Yozgat",
+          "Çorum",
+          "Amasya",
+          "Çankırı"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Amasra Kalesi hangi ilimizdedir?",
+        "options": [
+          "Bartın",
+          "Sinop",
+          "Zonguldak",
+          "Kastamonu"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Erfelek Tatlıca Şelaleleri hangi ilimizdedir?",
+        "options": [
+          "Samsun",
+          "Sinop",
+          "Ordu",
+          "Kastamonu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Bandırma Vapuru Müzesi hangi ilimizdedir?",
+        "options": [
+          "Trabzon",
+          "Sinop",
+          "Samsun",
+          "Giresun"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Boztepe Teleferiği ile ünlü Karadeniz ili hangisidir?",
+        "options": [
+          "Ordu",
+          "Giresun",
+          "Rize",
+          "Trabzon"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Karaca Mağarası hangi ilimizdedir?",
+        "options": [
+          "Bayburt",
+          "Gümüşhane",
+          "Erzincan",
+          "Trabzon"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Baksı Müzesi hangi ilimizdedir?",
+        "options": [
+          "Gümüşhane",
+          "Bayburt",
+          "Erzurum",
+          "Artvin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Çifte Minareli Medrese hangi ilimizin simgelerindendir?",
+        "options": [
+          "Erzurum",
+          "Sivas",
+          "Konya",
+          "Kayseri"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Palandöken Kayak Merkezi hangi ilimizdedir?",
+        "options": [
+          "Kars",
+          "Erzurum",
+          "Erzincan",
+          "Bolu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Norveç'in başkenti hangi şehirdir?",
+        "options": [
+          "Bergen",
+          "Trondheim",
+          "Oslo",
+          "Stavanger"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Finlandiya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Tampere",
+          "Turku",
+          "Helsinki",
+          "Oulu"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İrlanda'nın başkenti hangi şehirdir?",
+        "options": [
+          "Cork",
+          "Galway",
+          "Dublin",
+          "Limerick"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İskoçya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Glasgow",
+          "Edinburgh",
+          "Aberdeen",
+          "Dundee"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Romanya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Cluj-Napoca",
+          "Bükreş",
+          "Braşov",
+          "Timişoara"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Bulgaristan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Filibe",
+          "Varna",
+          "Sofya",
+          "Burgaz"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Sırbistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Novi Sad",
+          "Niş",
+          "Belgrad",
+          "Subotica"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hırvatistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Split",
+          "Dubrovnik",
+          "Zagreb",
+          "Rijeka"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Ukrayna'nın başkenti hangi şehirdir?",
+        "options": [
+          "Lviv",
+          "Odesa",
+          "Kiev",
+          "Harkiv"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Başkenti Tuşpa (Van) olan ve taş işçiliği ile su kanallarıyla tanınan uygarlık hangisidir?",
+        "options": [
+          "Frigler",
+          "Urartular",
+          "Lidyalılar",
+          "Asurlular"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Gordion'u başkent yapan ve Kral Midas ile anılan Anadolu uygarlığı hangisidir?",
+        "options": [
+          "Hititler",
+          "Frigler",
+          "İyonlar",
+          "Karyalılar"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Tarihte bilinen ilk yazılı kanunları hazırlayan Babil Kralı kimdir?",
+        "options": [
+          "Nabukadnezar",
+          "Hammurabi",
+          "Sargon",
+          "Asurbanipal"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Dünyanın ilk kütüphanesini Ninova'da kuran Mezopotamya uygarlığı hangisidir?",
+        "options": [
+          "Sümerler",
+          "Babiller",
+          "Asurlular",
+          "Elamlar"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Mısırlıların kullandığı resim yazısının adı nedir?",
+        "options": [
+          "Çivi Yazısı",
+          "Hiyeroglif",
+          "Fenike Alfabesi",
+          "Runik Yazı"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Hababam Sınıfı eserinin yazarı kimdir?",
+        "options": [
+          "Aziz Nesin",
+          "Rıfat Ilgaz",
+          "Muzaffer İzgü",
+          "Haldun Taner"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Suç ve Ceza ile Karamazov Kardeşler romanlarının Rus yazarı kimdir?",
+        "options": [
+          "Lev Tolstoy",
+          "Fyodor Dostoyevski",
+          "Anton Çehov",
+          "İvan Turgenyev"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Savaş ve Barış ile Anna Karenina romanlarının yazarı kimdir?",
+        "options": [
+          "Fyodor Dostoyevski",
+          "Maksim Gorki",
+          "Lev Tolstoy",
+          "Nikolay Gogol"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "2000 yılında UEFA Kupası ve UEFA Süper Kupası'nı kazanan Türk futbol takımı hangisidir?",
+        "options": [
+          "Fenerbahçe",
+          "Beşiktaş",
+          "Galatasaray",
+          "Trabzonspor"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "A Milli Futbol Takımımız 2002 FIFA Dünya Kupası'nda hangi dereceyi elde etmiştir?",
+        "options": [
+          "Şampiyon",
+          "İkinci",
+          "Üçüncü",
+          "Çeyrek Final"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "FIFA Dünya Kupası tarihinde en çok gol atan futbolcu kimdir?",
+        "options": [
+          "Pele",
+          "Ronaldo Nazario",
+          "Miroslav Klose",
+          "Lionel Messi"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Ballon d'Or (Altın Top) ödülünü tarihte en çok kazanan futbolcu kimdir?",
+        "options": [
+          "Cristiano Ronaldo",
+          "Lionel Messi",
+          "Michel Platini",
+          "Johan Cruyff"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -3308,6 +4052,390 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Erciyes Kayak Merkezi hangi ilimizdedir?",
+        "options": [
+          "Nevşehir",
+          "Niğde",
+          "Kayseri",
+          "Sivas"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Uludağ Kayak Merkezi hangi ilimizdedir?",
+        "options": [
+          "Bursa",
+          "Bolu",
+          "Kocaeli",
+          "Balıkesir"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kartalkaya Kayak Merkezi hangi ilimizdedir?",
+        "options": [
+          "Düzce",
+          "Bolu",
+          "Sakarya",
+          "Karabük"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Abant Gölü Tabiat Parkı hangi ilimizdedir?",
+        "options": [
+          "Sakarya",
+          "Düzce",
+          "Bolu",
+          "Bilecik"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Sapanca Gölü hangi iki ilimizin sınırında yer alır?",
+        "options": [
+          "Bolu - Düzce",
+          "Sakarya - Kocaeli",
+          "Bursa - Yalova",
+          "İzmit - İstanbul"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Cumalıkızık Köyü hangi ilimizdedir?",
+        "options": [
+          "Bursa",
+          "İznik",
+          "Bilecik",
+          "Eskişehir"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Odunpazarı Evleri hangi ilimizdedir?",
+        "options": [
+          "Kütahya",
+          "Afyonkarahisar",
+          "Eskişehir",
+          "Bilecik"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Aizanoi Antik Kenti hangi ilimizdedir?",
+        "options": [
+          "Uşak",
+          "Kütahya",
+          "Manisa",
+          "Afyonkarahisar"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Frig Vadisi'nin önemli bir bölümüne ev sahipliği yapan ve termal kaplıcalarıyla ünlü ilimiz hangisidir?",
+        "options": [
+          "Afyonkarahisar",
+          "Isparta",
+          "Burdur",
+          "Uşak"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Salda Gölü hangi ilimizdedir?",
+        "options": [
+          "Isparta",
+          "Burdur",
+          "Denizli",
+          "Muğla"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kanada'nın başkenti hangi şehirdir?",
+        "options": [
+          "Toronto",
+          "Vancouver",
+          "Montreal",
+          "Ottawa"
+        ],
+        "correctAnswerIndex": 3,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Arjantin'in başkenti hangi şehirdir?",
+        "options": [
+          "Cordoba",
+          "Rosario",
+          "Buenos Aires",
+          "Mendoza"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Şili'nin başkenti hangi şehirdir?",
+        "options": [
+          "Valparaiso",
+          "Santiago",
+          "Concepcion",
+          "Antofagasta"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kolombiya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Medellin",
+          "Cali",
+          "Bogota",
+          "Cartagena"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Peru'nun başkenti hangi şehirdir?",
+        "options": [
+          "Cusco",
+          "Lima",
+          "Arequipa",
+          "Trujillo"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Küba'nın başkenti hangi şehirdir?",
+        "options": [
+          "Santiago de Cuba",
+          "Havana",
+          "Varadero",
+          "Trinidad"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Mısır'ın başkenti hangi şehirdir?",
+        "options": [
+          "İskenderiye",
+          "Kahire",
+          "Luksor",
+          "Aswan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Fas'ın başkenti hangi şehirdir?",
+        "options": [
+          "Kazablanka",
+          "Marakeş",
+          "Rabat",
+          "Fes"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Tunus'un başkenti hangi şehirdir?",
+        "options": [
+          "Sfax",
+          "Sousse",
+          "Tunus",
+          "Kartaca"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hiyeroglif yazısının çözülmesini sağlayan ünlü yazıt taşı hangisidir?",
+        "options": [
+          "Orhun Yazıtları",
+          "Rosetta Taşı",
+          "Behistun Yazıtı",
+          "Hammurabi Steli"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Mısır'da mumyalama ve piramit inşaatlarının zirveye ulaştığı dönem hangisidir?",
+        "options": [
+          "Eski Krallık",
+          "Roma Dönemi",
+          "Ptolemaios Dönemi",
+          "Bizans Dönemi"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Dünyanın yedi harikasından biri olan İskenderiye Feneri hangi ülkede bulunuyordu?",
+        "options": [
+          "Yunanistan",
+          "Mısır",
+          "Türkiye",
+          "İtalya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Dünyanın yedi harikasından biri olan Halikarnas Mozolesi günümüzdeki hangi ilimizin sınırları içindeydi?",
+        "options": [
+          "İzmir",
+          "Muğla",
+          "Antalya",
+          "Aydın"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Dünyanın yedi harikasından biri olan Rodos Heykeli hangi tanrıyı tasvir ediyordu?",
+        "options": [
+          "Zeus",
+          "Poseidon",
+          "Helios",
+          "Apollon"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "1984 ve Hayvan Çiftliği kitaplarının yazarı kimdir?",
+        "options": [
+          "Aldous Huxley",
+          "George Orwell",
+          "Ray Bradbury",
+          "H.G. Wells"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Küçük Prens kitabının Fransız yazarı kimdir?",
+        "options": [
+          "Jules Verne",
+          "Antoine de Saint-Exupery",
+          "Albert Camus",
+          "Victor Hugo"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Simyacı romanının Brezilyalı yazarı kimdir?",
+        "options": [
+          "Gabriel Garcia Marquez",
+          "Paulo Coelho",
+          "Jorge Luis Borges",
+          "Isabel Allende"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Yüzyıllık Yalnızlık romanının yazarı kimdir?",
+        "options": [
+          "Paulo Coelho",
+          "Mario Vargas Llosa",
+          "Gabriel Garcia Marquez",
+          "Pablo Neruda"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "NBA tarihinde tüm zamanların en çok sayı atan oyuncusu kimdir?",
+        "options": [
+          "Michael Jordan",
+          "Kareem Abdul-Jabbar",
+          "LeBron James",
+          "Kobe Bryant"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "EuroLeague tarihinde şampiyonluk yaşamış ilk Türk basketbol takımı hangisidir?",
+        "options": [
+          "Anadolu Efes",
+          "Fenerbahçe",
+          "Galatasaray",
+          "Beşiktaş"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "NBA'de Chicago Bulls ile 6 şampiyonluk kazanan ve 23 numaralı formasıyla efsaneleşen basketbolcu kimdir?",
+        "options": [
+          "Magic Johnson",
+          "Larry Bird",
+          "Michael Jordan",
+          "Shaquille O'Neal"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "A Milli Kadın Voleybol Takımımızın uluslararası alanda bilinen lakabı nedir?",
+        "options": [
+          "Potanın Perileri",
+          "Filenin Sultanları",
+          "Altın Kızlar",
+          "Anadolu Yıldızları"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -3686,6 +4814,402 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Lavanta bahçeleri ve gül üretimiyle ünlü ilimiz hangisidir?",
+        "options": [
+          "Burdur",
+          "Isparta",
+          "Antalya",
+          "Konya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Eğirdir Gölü hangi ilimizdedir?",
+        "options": [
+          "Isparta",
+          "Burdur",
+          "Afyonkarahisar",
+          "Konya"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Düden ve Kurşunlu Şelaleleri hangi ilimizdedir?",
+        "options": [
+          "Muğla",
+          "Mersin",
+          "Antalya",
+          "Alanya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Aspendos Antik Tiyatrosu hangi ilimizdedir?",
+        "options": [
+          "Muğla",
+          "Antalya",
+          "Aydın",
+          "İzmir"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ölüdeniz ve Saklıkent Kanyonu hangi ilimizdedir?",
+        "options": [
+          "Antalya",
+          "Aydın",
+          "Muğla",
+          "İzmir"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Bodrum Kalesi hangi ilimizdedir?",
+        "options": [
+          "Muğla",
+          "Aydın",
+          "İzmir",
+          "Balıkesir"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Didim Apollon Tapınağı hangi ilimizdedir?",
+        "options": [
+          "İzmir",
+          "Muğla",
+          "Aydın",
+          "Manisa"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Şirince Köyü ve Efes hangi ilimizdedir?",
+        "options": [
+          "Aydın",
+          "İzmir",
+          "Manisa",
+          "Muğla"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Spil Dağı Milli Parkı ve Mesir Macunu hangi ilimizle özdeşleşmiştir?",
+        "options": [
+          "İzmir",
+          "Manisa",
+          "Balıkesir",
+          "Uşak"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kaz Dağları (İda Dağı) hangi iki ilimizin sınırında yer alır?",
+        "options": [
+          "Balıkesir - Çanakkale",
+          "Bursa - Balıkesir",
+          "Çanakkale - Edirne",
+          "İzmir - Balıkesir"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kenya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Mombasa",
+          "Nairobi",
+          "Kisumu",
+          "Nakuru"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Nijerya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Lagos",
+          "Abuja",
+          "Kano",
+          "Ibadan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Güney Afrika'nın yürütme başkenti hangi şehirdir?",
+        "options": [
+          "Johannesburg",
+          "Cape Town",
+          "Pretoria",
+          "Durban"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Güney Kore'nin başkenti hangi şehirdir?",
+        "options": [
+          "Busan",
+          "Incheon",
+          "Seul",
+          "Daegu"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Çin Halk Cumhuriyeti'nin başkenti hangi şehirdir?",
+        "options": [
+          "Şanghay",
+          "Pekin",
+          "Guangzhou",
+          "Shenzhen"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hindistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Mumbai",
+          "Yeni Delhi",
+          "Bangalore",
+          "Kalküta"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Pakistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Karaçi",
+          "Lahor",
+          "İslamabad",
+          "Peşaver"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İran'ın başkenti hangi şehirdir?",
+        "options": [
+          "İsfahan",
+          "Şiraz",
+          "Tebriz",
+          "Tahran"
+        ],
+        "correctAnswerIndex": 3,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Suudi Arabistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Cidde",
+          "Mekke",
+          "Riyad",
+          "Dammam"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Birleşik Arap Emirlikleri'nin başkenti hangi şehirdir?",
+        "options": [
+          "Dubai",
+          "Abu Dabi",
+          "Şarjah",
+          "Acman"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Vezüv Yanardağı'nın MS 79'daki patlamasıyla küller altında kalan ünlü Roma kenti hangisidir?",
+        "options": [
+          "Ostia",
+          "Pompeii",
+          "Ravenna",
+          "Capua"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "MÖ 330'lu yıllarda Pers İmparatorluğu'na son veren Makedonya Kralı kimdir?",
+        "options": [
+          "II. Philip",
+          "Büyük İskender",
+          "Selevkos",
+          "Ptolemaios"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Kartaca'nın Alpler'i fillerle geçerek Roma'ya saldıran ünlü komutanı kimdir?",
+        "options": [
+          "Hannibal",
+          "Scipio",
+          "Hasdrubal",
+          "Hamilcar"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Roma İmparatorluğu'nun MS 395'te ikiye bölünmesinden sonra Doğu Roma'nın başkenti neresi olmuştur?",
+        "options": [
+          "Roma",
+          "Atina",
+          "Konstantinopolis",
+          "İskenderiye"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Ayasofya, günümüzdeki görkemli kubbeli yapısıyla hangi Bizans imparatoru döneminde inşa edilmiştir?",
+        "options": [
+          "I. Konstantin",
+          "I. Justinianus",
+          "Herakleios",
+          "II. Basileios"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Guernica tablosu hangi ünlü İspanyol ressama aittir?",
+        "options": [
+          "Salvador Dali",
+          "Pablo Picasso",
+          "Joan Miro",
+          "Francisco Goya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Belleğin Azmi (Eriyen Saatler) tablosunun sürrealist ressamı kimdir?",
+        "options": [
+          "Pablo Picasso",
+          "Salvador Dali",
+          "Rene Magritte",
+          "Claude Monet"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Çığlık (The Scream) tablosunun Norveçli ressamı kimdir?",
+        "options": [
+          "Edvard Munch",
+          "Gustav Klimt",
+          "Wassily Kandinsky",
+          "Paul Cezanne"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "İnci Küpeli Kız tablosu hangi Hollandalı ressama aittir?",
+        "options": [
+          "Rembrandt",
+          "Johannes Vermeer",
+          "Vincent van Gogh",
+          "Frans Hals"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Voleybolda sadece savunma oyuncusu olarak oynayan ve diğer oyunculardan farklı renkte forma giyen oyuncu pozisyonuna ne ad verilir?",
+        "options": [
+          "Pasör",
+          "Smaçör",
+          "Libero",
+          "Orta Oyuncu"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Teniste aynı takvim yılı içinde dört Grand Slam turnuvasının tamamını kazanmaya ne ad verilir?",
+        "options": [
+          "Tie-Break",
+          "Calendar Grand Slam",
+          "Deuce",
+          "Match Point"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Toprak kortta oynanan tek Grand Slam tenis turnuvası hangisidir?",
+        "options": [
+          "Avustralya Açık",
+          "Roland Garros (Fransa Açık)",
+          "Wimbledon",
+          "ABD Açık"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Çim kortta oynanan en eski Grand Slam tenis turnuvası hangisidir?",
+        "options": [
+          "Wimbledon",
+          "ABD Açık",
+          "Avustralya Açık",
+          "Roland Garros"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -4064,6 +5588,378 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Assos Antik Kenti hangi ilimizdedir?",
+        "options": [
+          "Balıkesir",
+          "Çanakkale",
+          "Tekirdağ",
+          "İzmir"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İğneada Longoz Ormanları hangi ilimizdedir?",
+        "options": [
+          "Edirne",
+          "Tekirdağ",
+          "Kırklareli",
+          "Sakarya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Şarköy üzüm bağları ve Rakoczi Müzesi hangi ilimizdedir?",
+        "options": [
+          "Tekirdağ",
+          "Edirne",
+          "Çanakkale",
+          "Kırklareli"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kız Kalesi (Deniz Kalesi) hangi ilimizdedir?",
+        "options": [
+          "Adana",
+          "Mersin",
+          "Antalya",
+          "Hatay"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Cennet ve Cehennem Obrukları hangi ilimizdedir?",
+        "options": [
+          "Mersin",
+          "Konya",
+          "Karaman",
+          "Adana"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Taşköprü ve Varda Köprüsü hangi ilimizdedir?",
+        "options": [
+          "Mersin",
+          "Adana",
+          "Hatay",
+          "Osmaniye"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Saint Pierre Kilisesi ve Titus Tüneli hangi ilimizdedir?",
+        "options": [
+          "Gaziantep",
+          "Adana",
+          "Hatay",
+          "Mersin"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Zeugma Mozaik Müzesi hangi ilimizdedir?",
+        "options": [
+          "Şanlıurfa",
+          "Gaziantep",
+          "Kahramanmaraş",
+          "Kilis"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Dondurması ile dünyaca ünlü ilimiz hangisidir?",
+        "options": [
+          "Gaziantep",
+          "Adıyaman",
+          "Kahramanmaraş",
+          "Malatya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kayısı üretimiyle Türkiye'de ilk sırada yer alan ilimiz hangisidir?",
+        "options": [
+          "Elazığ",
+          "Malatya",
+          "Iğdır",
+          "Erzincan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Katar'ın başkenti hangi şehirdir?",
+        "options": [
+          "Al Wakrah",
+          "Doha",
+          "Al Khor",
+          "Lusail"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Azerbaycan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Gence",
+          "Bakü",
+          "Sumgayıt",
+          "Nahçıvan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kazakistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Almatı",
+          "Astana",
+          "Çimkent",
+          "Aktau"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Özbekistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Semerkant",
+          "Buhara",
+          "Taşkent",
+          "Hive"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kırgızistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Oş",
+          "Bişkek",
+          "Karakol",
+          "Talas"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Türkmenistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Merv",
+          "Aşkabat",
+          "Türkmenbaşı",
+          "Daşoğuz"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Tayland'ın başkenti hangi şehirdir?",
+        "options": [
+          "Phuket",
+          "Chiang Mai",
+          "Bangkok",
+          "Pattaya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Vietnam'ın başkenti hangi şehirdir?",
+        "options": [
+          "Ho Chi Minh",
+          "Hanoi",
+          "Da Nang",
+          "Hue"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Türk tarihinin bilinen en eski yazılı belgeleri olan Orhun Abideleri hangi devlete aittir?",
+        "options": [
+          "Hunlar",
+          "Göktürkler",
+          "Uygurlar",
+          "Avarlar"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Malazgirt Savaşı hangi yılda gerçekleşmiştir?",
+        "options": [
+          "1040",
+          "1071",
+          "1176",
+          "1243"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Anadolu'nun kapılarını Türklere açan 1071 Malazgirt Zaferi'nin komutanı kimdir?",
+        "options": [
+          "Tuğrul Bey",
+          "Sultan Alparslan",
+          "Melikşah",
+          "Kılıçarslan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Osmanlı Devleti'nin ilk başkenti olarak kabul edilen ve Osman Bey tarafından kuşatılıp Orhan Bey tarafından fethedilen şehir hangisidir?",
+        "options": [
+          "İznik",
+          "Bursa",
+          "Edirne",
+          "Söğüt"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "1453 yılında İstanbul'u fethederek Orta Çağ'ı kapatıp Yeni Çağ'ı açan Osmanlı padişahı kimdir?",
+        "options": [
+          "II. Murad",
+          "Fatih Sultan Mehmet",
+          "Yavuz Sultan Selim",
+          "Kanuni Sultan Süleyman"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Nilüferler serisiyle tanınan Fransız empresyonist ressam kimdir?",
+        "options": [
+          "Pierre-Auguste Renoir",
+          "Edgar Degas",
+          "Claude Monet",
+          "Paul Gauguin"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Sistine Şapeli'nin tavan fresklerini ve Davut heykelini yapan Rönesans ustası kimdir?",
+        "options": [
+          "Leonardo da Vinci",
+          "Michelangelo",
+          "Raphael",
+          "Donatello"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Düşünen Adam heykeli hangi Fransız heykeltıraşa aittir?",
+        "options": [
+          "Auguste Rodin",
+          "Constantin Brancusi",
+          "Alberto Giacometti",
+          "Henry Moore"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Türk resminde 'Narlar ve Ayvalar' natürmortlarıyla tanınan ressamımız kimdir?",
+        "options": [
+          "İbrahim Çallı",
+          "Şeker Ahmet Paşa",
+          "Fikret Mualla",
+          "Bedri Rahmi Eyüboğlu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Erkekler tenisinde 24 Grand Slam tekler şampiyonluğu ile rekoru elinde bulunduran tenisçi kimdir?",
+        "options": [
+          "Roger Federer",
+          "Rafael Nadal",
+          "Novak Djokovic",
+          "Andy Murray"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Formula 1'de pilotun aracına yarış sırasında lastik değiştirmek için girdiği alana ne ad verilir?",
+        "options": [
+          "Padok",
+          "Pit Alanı (Pit Lane)",
+          "Grid",
+          "Apex"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Formula 1 tarihinde 7 dünya şampiyonluğu bulunan iki pilot kimlerdir?",
+        "options": [
+          "Ayrton Senna - Alain Prost",
+          "Michael Schumacher - Lewis Hamilton",
+          "Sebastian Vettel - Max Verstappen",
+          "Niki Lauda - Jackie Stewart"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Atletizmde 100 metre ve 200 metre dünya rekorlarının sahibi Jamaikalı sprinter kimdir?",
+        "options": [
+          "Carl Lewis",
+          "Usain Bolt",
+          "Yohan Blake",
+          "Justin Gatlin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -4442,6 +6338,378 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Harput Kalesi ve Keban Barajı hangi ilimizdedir?",
+        "options": [
+          "Malatya",
+          "Elazığ",
+          "Tunceli",
+          "Bingöl"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Munzur Vadisi Milli Parkı hangi ilimizdedir?",
+        "options": [
+          "Tunceli",
+          "Erzincan",
+          "Elazığ",
+          "Bingöl"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Girlevik Şelalesi ve Kemah Kalesi hangi ilimizdedir?",
+        "options": [
+          "Sivas",
+          "Erzincan",
+          "Erzurum",
+          "Bayburt"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Çıldır Gölü hangi iki ilimizin sınırında yer alır?",
+        "options": [
+          "Kars - Ardahan",
+          "Kars - Iğdır",
+          "Ardahan - Artvin",
+          "Ağrı - Kars"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Karagöl-Sahara Milli Parkı ve Borçka Karagöl hangi ilimizdedir?",
+        "options": [
+          "Rize",
+          "Artvin",
+          "Trabzon",
+          "Ardahan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Türkiye'nin en yüksek noktası olan Ağrı Dağı hangi iki ilimizin sınırındadır?",
+        "options": [
+          "Ağrı - Van",
+          "Ağrı - Iğdır",
+          "Kars - Ağrı",
+          "Iğdır - Van"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Pertek Kalesi hangi baraj gölünün ortasındaki adada yer alır?",
+        "options": [
+          "Atatürk Barajı",
+          "Keban Barajı",
+          "Karakaya Barajı",
+          "Hirfanlı Barajı"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "On Gözlü Köprü (Dicle Köprüsü) hangi ilimizdedir?",
+        "options": [
+          "Mardin",
+          "Batman",
+          "Diyarbakır",
+          "Şanlıurfa"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Veysel Karani Türbesi hangi ilimizin Baykan ilçesindedir?",
+        "options": [
+          "Bitlis",
+          "Siirt",
+          "Batman",
+          "Şırnak"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Nemrut Krater Gölü hangi ilimizdedir?",
+        "options": [
+          "Van",
+          "Bitlis",
+          "Muş",
+          "Hakkari"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Endonezya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Bali",
+          "Surabaya",
+          "Cakarta",
+          "Bandung"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Malezya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Penang",
+          "Kuala Lumpur",
+          "Johor Bahru",
+          "Malakka"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Filipinler'in başkenti hangi şehirdir?",
+        "options": [
+          "Cebu",
+          "Davao",
+          "Manila",
+          "Quezon City"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Yeni Zelanda'nın başkenti hangi şehirdir?",
+        "options": [
+          "Auckland",
+          "Christchurch",
+          "Wellington",
+          "Queenstown"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Sagrada Familia Bazilikası hangi şehirde yer alır?",
+        "options": [
+          "Madrid",
+          "Barselona",
+          "Sevilla",
+          "Valencia"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Elhamra Sarayı İspanya'nın hangi şehrindedir?",
+        "options": [
+          "Granada",
+          "Toledo",
+          "Cordoba",
+          "Madrid"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Big Ben Saat Kulesi hangi şehirde bulunur?",
+        "options": [
+          "Paris",
+          "Londra",
+          "Dublin",
+          "Edinburgh"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Osmanlı Devleti'nde 'Muhteşem' veya 'Kanuni' unvanıyla bilinen ve en uzun süre tahtta kalan padişah kimdir?",
+        "options": [
+          "Fatih Sultan Mehmet",
+          "Yavuz Sultan Selim",
+          "Kanuni Sultan Süleyman",
+          "II. Abdülhamid"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Mimar Sinan'ın 'ustalık eserim' dediği cami hangisidir?",
+        "options": [
+          "Şehzade Camii",
+          "Süleymaniye Camii",
+          "Selimiye Camii",
+          "Mihrimah Sultan Camii"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "1517 Ridaniye Savaşı sonucunda halifeliği Osmanlı'ya getiren padişah kimdir?",
+        "options": [
+          "II. Bayezid",
+          "Yavuz Sultan Selim",
+          "Kanuni Sultan Süleyman",
+          "IV. Murad"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "1683 yılında gerçekleşen ve Osmanlı'nın Avrupa'daki ilerleyişinin durduğu kuşatma hangisidir?",
+        "options": [
+          "I. Viyana Kuşatması",
+          "II. Viyana Kuşatması",
+          "Belgrad Kuşatması",
+          "Rodos Kuşatması"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "1789 Fransız İhtilali'nin simgesi haline gelen ve halk tarafından basılan Paris hapishanesi hangisidir?",
+        "options": [
+          "Versay",
+          "Bastille",
+          "Louvre",
+          "Conciergerie"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Anadolu'yu tuvaline taşıyan 'Yurt Gezileri' kuşağının ve 'Kaplumbağa Terbiyecisi'nden sonraki modern Türk resminin öncülerinden Abidin Dino'nun en bilinen eser serilerinden biri hangisidir?",
+        "options": [
+          "Uzun Yürüyüş / Eller",
+          "Mavi Çiçekler",
+          "Karadeniz Dalgaları",
+          "Anadolu Kaleleri"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Dört Mevsim (Le quattro stagioni) konçertolarının İtalyan bestecisi kimdir?",
+        "options": [
+          "Johann Sebastian Bach",
+          "Antonio Vivaldi",
+          "Wolfgang Amadeus Mozart",
+          "Ludwig van Beethoven"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Dokuzuncu Senfoni ve Ayışığı Sonatı'nın Alman bestecisi kimdir?",
+        "options": [
+          "Wolfgang Amadeus Mozart",
+          "Ludwig van Beethoven",
+          "Johannes Brahms",
+          "Franz Schubert"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Kuğu Gölü ve Fındıkkıran balelerinin Rus bestecisi kimdir?",
+        "options": [
+          "Sergey Rahmaninov",
+          "Pyotr İlyiç Çaykovski",
+          "İgor Stravinski",
+          "Modest Musorgski"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Fazıl Say'ın dünyaca ünlü piyano ve orkestra eseri 'İstanbul Senfonisi' dışında en bilinen halk ozanı temalı eseri hangisidir?",
+        "options": [
+          "Kara Toprak",
+          "Sarı Gelin",
+          "Uzun İnce Bir Yoldayım",
+          "Çanakkale"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Maraton koşusunun resmi mesafesi kaç kilometredir?",
+        "options": [
+          "21.1 km",
+          "40 km",
+          "42.195 km",
+          "50 km"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Modern Olimpiyat Oyunları ilk kez 1896 yılında hangi şehirde düzenlenmiştir?",
+        "options": [
+          "Paris",
+          "Londra",
+          "Atina",
+          "Roma"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Olimpiyat bayrağındaki 5 iç içe geçmiş halka neyi temsil eder?",
+        "options": [
+          "5 temel spor dalını",
+          "5 kıtayı",
+          "5 antik tanrıyı",
+          "5 büyük okyanusu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Türkiye'ye Olimpiyat tarihinde güreş dışında ilk altın madalyayı kazandıran 'Cep Herkülü' lakaplı haltercimiz kimdir?",
+        "options": [
+          "Halil Mutlu",
+          "Naim Süleymanoğlu",
+          "Taner Sağır",
+          "Nurcan Taylan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -4820,6 +7088,366 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Cilo ve Sat Dağları Milli Parkı hangi ilimizdedir?",
+        "options": [
+          "Şırnak",
+          "Hakkari",
+          "Van",
+          "Bitlis"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Muş Ovası ve Malazgirt Kalesi hangi ilimizdedir?",
+        "options": [
+          "Bitlis",
+          "Bingöl",
+          "Muş",
+          "Ağrı"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Yüzen Adalar Tabiat Anıtı hangi ilimizin Solhan ilçesindedir?",
+        "options": [
+          "Elazığ",
+          "Bingöl",
+          "Muş",
+          "Tunceli"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Cudi Dağı hangi ilimizin sınırları içindedir?",
+        "options": [
+          "Hakkari",
+          "Şırnak",
+          "Siirt",
+          "Mardin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kilis tava ve zeytinyağı ile ünlü, plaka kodu 79 olan ilimiz hangisidir?",
+        "options": [
+          "Gaziantep",
+          "Kilis",
+          "Osmaniye",
+          "Hatay"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Karatepe-Aslantaş Açık Hava Müzesi hangi ilimizdedir?",
+        "options": [
+          "Adana",
+          "Kahramanmaraş",
+          "Osmaniye",
+          "Hatay"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Gökpınar Gölü ve Kangal Çoban Köpeği hangi ilimizle özdeşleşmiştir?",
+        "options": [
+          "Tokat",
+          "Sivas",
+          "Kayseri",
+          "Malatya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ballıca Mağarası hangi ilimizdedir?",
+        "options": [
+          "Amasya",
+          "Tokat",
+          "Çorum",
+          "Sivas"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ferhat ile Şirin Müzesi ve Kral Kaya Mezarları hangi ilimizdedir?",
+        "options": [
+          "Tokat",
+          "Çorum",
+          "Amasya",
+          "Samsun"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ilgaz Dağı Milli Parkı hangi iki ilimizin sınırındadır?",
+        "options": [
+          "Kastamonu - Çankırı",
+          "Bolu - Karabük",
+          "Sinop - Kastamonu",
+          "Çankırı - Ankara"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Brandenburg Kapısı hangi şehirde yer alır?",
+        "options": [
+          "Münih",
+          "Frankfurt",
+          "Berlin",
+          "Hamburg"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Gondolları ve kanallarıyla ünlü İtalyan şehri hangisidir?",
+        "options": [
+          "Floransa",
+          "Venedik",
+          "Milano",
+          "Napoli"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Duomo Katedrali ve moda haftalarıyla ünlü İtalyan şehri hangisidir?",
+        "options": [
+          "Roma",
+          "Torino",
+          "Milano",
+          "Bologna"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Özgürlük Heykeli hangi şehirde bulunur?",
+        "options": [
+          "Boston",
+          "Chicago",
+          "New York",
+          "Los Angeles"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Golden Gate Köprüsü ABD'nin hangi şehrindedir?",
+        "options": [
+          "Los Angeles",
+          "San Francisco",
+          "Seattle",
+          "San Diego"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hollywood film endüstrisinin merkezi hangi şehirdir?",
+        "options": [
+          "New York",
+          "Miami",
+          "Los Angeles",
+          "Las Vegas"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "CN Kulesi Kanada'nın hangi şehrindedir?",
+        "options": [
+          "Ottawa",
+          "Montreal",
+          "Vancouver",
+          "Toronto"
+        ],
+        "correctAnswerIndex": 3,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Sanayi Devrimi 18. yüzyılda ilk olarak hangi ülkede başlamıştır?",
+        "options": [
+          "Fransa",
+          "Almanya",
+          "İngiltere",
+          "ABD"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Matbaayı Avrupa'da hareketli metal harflerle yaygınlaştıran mucit kimdir?",
+        "options": [
+          "Johannes Gutenberg",
+          "Galileo Galilei",
+          "Martin Luther",
+          "Leonardo da Vinci"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "19 Mayıs 1919'da Mustafa Kemal Atatürk'ün Samsun'a çıkmasıyla başlayan süreç hangisidir?",
+        "options": [
+          "Trablusgarp Savaşı",
+          "Kurtuluş Savaşı",
+          "Balkan Savaşları",
+          "Çanakkale Savaşı"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Türkiye Büyük Millet Meclisi hangi tarihte açılmıştır?",
+        "options": [
+          "19 Mayıs 1919",
+          "23 Nisan 1920",
+          "30 Ağustos 1922",
+          "29 Ekim 1923"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Türkiye Cumhuriyeti'nin kurucu antlaşması olarak kabul edilen ve 24 Temmuz 1923'te imzalanan antlaşma hangisidir?",
+        "options": [
+          "Mondros",
+          "Mudanya",
+          "Lozan",
+          "Ankara"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Türk Sineması'nın 'Sultan' lakaplı efsane kadın oyuncusu kimdir?",
+        "options": [
+          "Filiz Akın",
+          "Fatma Girik",
+          "Türkan Şoray",
+          "Hülya Koçyiğit"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Nuri Bilge Ceylan'a 2014 Cannes Film Festivali'nde Altın Palmiye kazandıran film hangisidir?",
+        "options": [
+          "Bir Zamanlar Anadolu'da",
+          "Kış Uykusu",
+          "Ahlat Ağacı",
+          "Üç Maymun"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Susuz Yaz filmiyle 1964 Berlin Film Festivali'nde Altın Ayı ödülü kazanan yönetmen kimdir?",
+        "options": [
+          "Yılmaz Güney",
+          "Metin Erksan",
+          "Lütfi Ömer Akad",
+          "Atıf Yılmaz"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Baba (The Godfather) üçlemesinin yönetmeni kimdir?",
+        "options": [
+          "Martin Scorsese",
+          "Francis Ford Coppola",
+          "Steven Spielberg",
+          "Stanley Kubrick"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Okçulukta 2020 Tokyo Olimpiyatları'nda ülkemize altın madalya kazandıran milli sporcumuz kimdir?",
+        "options": [
+          "Mete Gazoz",
+          "Yasemin Anagöz",
+          "Busenaz Sürmeneli",
+          "Taha Akgül"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "2020 Tokyo Olimpiyatları'nda kadınlar boksta altın madalya kazanan milli sporcumuz kimdir?",
+        "options": [
+          "Buse Naz Çakıroğlu",
+          "Busenaz Sürmeneli",
+          "Hatice Akbaş",
+          "Esra Yıldız"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "2024 Paris Olimpiyatları'nda 10m havalı tabanca karışık takımında ekipmansız atış stiliyle dünya gündemine oturan ve gümüş madalya kazanan milli atıcımız kimdir?",
+        "options": [
+          "İsmail Keleş",
+          "Yusuf Dikeç",
+          "Şevval İlayda Tarhan",
+          "Mete Gazoz"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Dünya Halter tarihinde üç farklı Olimpiyatta altın madalya kazanan ve 'Küçük Dev Adam' olarak anılan Türk sporcu kimdir?",
+        "options": [
+          "Naim Süleymanoğlu",
+          "Halil Mutlu",
+          "Hamza Yerlikaya",
+          "Rıza Kayaalp"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -5198,6 +7826,366 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Tuz Mağarası ile ünlü, İç Anadolu ile Karadeniz arasında yer alan ilimiz hangisidir?",
+        "options": [
+          "Çorum",
+          "Çankırı",
+          "Kırıkkale",
+          "Yozgat"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Çamlık Milli Parkı Türkiye'nin ilk milli parkı olup hangi ilimizdedir?",
+        "options": [
+          "Kırşehir",
+          "Yozgat",
+          "Nevşehir",
+          "Sivas"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Neşet Ertaş'ın memleketi ve Ahi Evran Türbesi'nin bulunduğu ilimiz hangisidir?",
+        "options": [
+          "Kırıkkale",
+          "Kırşehir",
+          "Nevşehir",
+          "Aksaray"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ihlara Vadisi ve Hasan Dağı hangi ilimizdedir?",
+        "options": [
+          "Niğde",
+          "Nevşehir",
+          "Aksaray",
+          "Kayseri"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Aladağlar Milli Parkı'nın büyük kısmı hangi ilimizdedir?",
+        "options": [
+          "Kayseri",
+          "Niğde",
+          "Adana",
+          "Mersin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Göreme Açık Hava Müzesi ve Ürgüp hangi ilimizdedir?",
+        "options": [
+          "Aksaray",
+          "Nevşehir",
+          "Niğde",
+          "Kayseri"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Çatalhöyük Neolitik Kenti hangi ilimizdedir?",
+        "options": [
+          "Konya",
+          "Karaman",
+          "Aksaray",
+          "Afyonkarahisar"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Yunus Emre Türbesi ve Taşkale Tahıl Ambarları hangi ilimizdedir?",
+        "options": [
+          "Konya",
+          "Karaman",
+          "Niğde",
+          "Mersin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "MKE Silah Müzesi'ne ev sahipliği yapan ve plaka kodu 71 olan ilimiz hangisidir?",
+        "options": [
+          "Kırşehir",
+          "Kırıkkale",
+          "Çankırı",
+          "Ankara"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Söğüt ilçesi ile Osmanlı Beyliği'nin kuruluşuna tanıklık eden ilimiz hangisidir?",
+        "options": [
+          "Bursa",
+          "Bilecik",
+          "Eskişehir",
+          "Sakarya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kurtarıcı İsa Heykeli hangi şehirde yer alır?",
+        "options": [
+          "Sao Paulo",
+          "Rio de Janeiro",
+          "Buenos Aires",
+          "Lima"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kremlin Sarayı ve Kızıl Meydan hangi şehirdedir?",
+        "options": [
+          "St. Petersburg",
+          "Moskova",
+          "Kazan",
+          "Soçi"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hermitage Müzesi Rusya'nın hangi şehrindedir?",
+        "options": [
+          "Moskova",
+          "St. Petersburg",
+          "Novosibirsk",
+          "Yekaterinburg"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Acropolis ve Parthenon hangi şehirde bulunur?",
+        "options": [
+          "Selanik",
+          "Atina",
+          "Rodos",
+          "İzmir"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Sidney Opera Binası hangi ülkededir?",
+        "options": [
+          "Yeni Zelanda",
+          "Avustralya",
+          "Kanada",
+          "İngiltere"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Tac Mahal Hindistan'ın hangi şehrinde bulunur?",
+        "options": [
+          "Yeni Delhi",
+          "Jaipur",
+          "Agra",
+          "Varanasi"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Petronas İkiz Kuleleri hangi şehirde yer alır?",
+        "options": [
+          "Singapur",
+          "Bangkok",
+          "Kuala Lumpur",
+          "Cakarta"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Sagalassos Antik Kenti hangi ilimizin Ağlasun ilçesindedir?",
+        "options": [
+          "Isparta",
+          "Burdur",
+          "Antalya",
+          "Denizli"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Knidos Antik Kenti hangi yarımadamızın ucunda yer alır?",
+        "options": [
+          "Bodrum Yarımadası",
+          "Datça Yarımadası",
+          "Çeşme Yarımadası",
+          "Bozburun Yarımadası"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Myra Antik Kenti ve kaya mezarları hangi ilçemizdedir?",
+        "options": [
+          "Kaş",
+          "Demre",
+          "Fethiye",
+          "Manavgat"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Patara Antik Kenti hangi ilimizdedir?",
+        "options": [
+          "Muğla",
+          "Antalya",
+          "Aydın",
+          "Mersin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Perge Antik Kenti hangi ilimizin sınırları içindedir?",
+        "options": [
+          "Antalya",
+          "Isparta",
+          "Muğla",
+          "Adana"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Parazit (Parasite) filmiyle En İyi Film Oscar'ını kazanan Güney Koreli yönetmen kimdir?",
+        "options": [
+          "Park Chan-wook",
+          "Bong Joon-ho",
+          "Kim Ki-duk",
+          "Lee Chang-dong"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Schindler'in Listesi ve Jurassic Park filmlerinin yönetmeni kimdir?",
+        "options": [
+          "James Cameron",
+          "Steven Spielberg",
+          "Ridley Scott",
+          "Christopher Nolan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Başlangıç (Inception) ve Oppenheimer filmlerinin yönetmeni kimdir?",
+        "options": [
+          "Denis Villeneuve",
+          "Christopher Nolan",
+          "Quentin Tarantino",
+          "David Fincher"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Ruhların Kaçışı (Spirited Away) animasyon filminin yaratıcısı olan Japon stüdyo hangisidir?",
+        "options": [
+          "Toei Animation",
+          "Studio Ghibli",
+          "Kyoto Animation",
+          "Madhouse"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Satranç oyununda vezir kaç yönde hareket edebilir?",
+        "options": [
+          "4",
+          "6",
+          "8",
+          "Sadece çapraz"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Satrançta başlangıçta her oyuncunun kaç taşı vardır?",
+        "options": [
+          "12",
+          "16",
+          "18",
+          "20"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Satrançta şah ve kalenin aynı anda yer değiştirdiği özel hamleye ne ad verilir?",
+        "options": [
+          "Terfi",
+          "Rok",
+          "Pat",
+          "Geçerken Alma"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Buz hokeyinde oyuncuların sahada birbirine pas attığı disk şeklindeki nesneye ne ad verilir?",
+        "options": [
+          "Top",
+          "Pak (Puck)",
+          "Disk",
+          "Tüytop"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -5576,6 +8564,390 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Yedigöller Milli Parkı hangi ilimizdedir?",
+        "options": [
+          "Düzce",
+          "Bolu",
+          "Zonguldak",
+          "Karabük"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Akçakoca sahilleri ve Samandere Şelalesi hangi ilimizdedir?",
+        "options": [
+          "Sakarya",
+          "Düzce",
+          "Bolu",
+          "Zonguldak"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Gökgöl Mağarası ve taş kömürü madenleriyle ünlü ilimiz hangisidir?",
+        "options": [
+          "Bartın",
+          "Karabük",
+          "Zonguldak",
+          "Kastamonu"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İnkumu Plajı hangi ilimizdedir?",
+        "options": [
+          "Zonguldak",
+          "Bartın",
+          "Sinop",
+          "Kastamonu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Giresun Adası hangi bölgemizde yer alır?",
+        "options": [
+          "Marmara",
+          "Ege",
+          "Karadeniz",
+          "Akdeniz"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Fırtına Deresi hangi ilimizdedir?",
+        "options": [
+          "Artvin",
+          "Rize",
+          "Trabzon",
+          "Giresun"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Yürüyen Köşk hangi ilimizdedir?",
+        "options": [
+          "Bursa",
+          "Kocaeli",
+          "Yalova",
+          "İstanbul"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Tarihi Saat Kulesi ve Hereke halılarıyla ünlü ilimiz hangisidir?",
+        "options": [
+          "Sakarya",
+          "Kocaeli",
+          "Yalova",
+          "Bursa"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ulubey Kanyonu hangi ilimizdedir?",
+        "options": [
+          "Denizli",
+          "Uşak",
+          "Manisa",
+          "Kütahya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Hierapolis Antik Kenti hangi ilimizdedir?",
+        "options": [
+          "Aydın",
+          "Muğla",
+          "Denizli",
+          "İzmir"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Shibuya Kavşağı ve Tokyo Kulesi hangi ülkededir?",
+        "options": [
+          "Güney Kore",
+          "Çin",
+          "Japonya",
+          "Tayvan"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kırmızı telefon kulübeleri ve çift katlı otobüsleriyle ünlü şehir hangisidir?",
+        "options": [
+          "Dublin",
+          "Londra",
+          "Boston",
+          "Toronto"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hem Avrupa hem Asya kıtasında toprakları bulunan tek metropol hangisidir?",
+        "options": [
+          "Atina",
+          "İstanbul",
+          "Kahire",
+          "Bakü"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Dünyanın en kalabalık metropol alanı hangisidir?",
+        "options": [
+          "New York",
+          "Tokyo",
+          "Londra",
+          "Paris"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Anne Frank'ın Evi Müzesi hangi şehirdedir?",
+        "options": [
+          "Brüksel",
+          "Berlin",
+          "Amsterdam",
+          "Viyana"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Atomium anıtı hangi şehirde bulunur?",
+        "options": [
+          "Paris",
+          "Brüksel",
+          "Zürih",
+          "Lüksemburg"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Charles Köprüsü ve Astronomik Saat hangi şehirdedir?",
+        "options": [
+          "Viyana",
+          "Budapeşte",
+          "Prag",
+          "Krakow"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Tuna Nehri'nin ikiye böldüğü Buda ve Peşte yakalarından oluşan başkent hangisidir?",
+        "options": [
+          "Belgrad",
+          "Budapeşte",
+          "Viyana",
+          "Bratislava"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Klasik müziğin başkenti olarak bilinen, Mozart ve Beethoven ile anılan şehir hangisidir?",
+        "options": [
+          "Münih",
+          "Prag",
+          "Viyana",
+          "Milano"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Birleşmiş Milletler Avrupa Ofisi ve CERN İsviçre'nin hangi şehrindedir?",
+        "options": [
+          "Bern",
+          "Zürih",
+          "Cenevre",
+          "Lozan"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Laodikya Antik Kenti hangi ilimizdedir?",
+        "options": [
+          "Aydın",
+          "Denizli",
+          "İzmir",
+          "Uşak"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Bergama (Pergamon) Antik Kenti ve Asklepion hangi ilimizdedir?",
+        "options": [
+          "Manisa",
+          "Balıkesir",
+          "İzmir",
+          "Çanakkale"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Zeugma Antik Kenti hangi nehrin kıyısında kurulmuştur?",
+        "options": [
+          "Dicle",
+          "Fırat",
+          "Seyhan",
+          "Ceyhan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Sardes Antik Kenti hangi uygarlığın başkentiydi?",
+        "options": [
+          "Frigya",
+          "Lidya",
+          "İyonya",
+          "Likya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "UNESCO Somut Olmayan Kültürel Miras Listesi'nde yer alan Türk gölge oyunu kahramanları kimlerdir?",
+        "options": [
+          "Hacivat ve Karagöz",
+          "Keloğlan ve Cankız",
+          "Nasreddin Hoca ve İncili Çavuş",
+          "Aşık ile Maşuk"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Türk müziğinde 'Bozkırın Tezenesi' olarak anılan ünlü halk ozanı kimdir?",
+        "options": [
+          "Aşık Veysel",
+          "Neşet Ertaş",
+          "Mahzuni Şerif",
+          "Muharrem Ertaş"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Geleneksel Türk süsleme sanatlarından su üzerine boya serpilerek yapılan sanatın adı nedir?",
+        "options": [
+          "Tezhip",
+          "Minyatür",
+          "Ebru",
+          "Hat"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Yazma kitapları altın yaldız ve boyalarla süsleme sanatına ne ad verilir?",
+        "options": [
+          "Hat",
+          "Tezhip",
+          "Ebru",
+          "Çini"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Badminton sporunda raketle vurulan tüylü nesneye ne ad verilir?",
+        "options": [
+          "Tüytop (Shuttlecock)",
+          "Pinpon Topu",
+          "Pak",
+          "Squash Topu"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Beyzbol sporunda bir maç normal şartlarda kaç devreden (inning) oluşur?",
+        "options": [
+          "5",
+          "7",
+          "9",
+          "11"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Amerikan futbolunda topu rakip takımın sayı bölgesine (end zone) taşıyarak kazanılan 6 puanlık sayıya ne ad verilir?",
+        "options": [
+          "Home Run",
+          "Touchdown",
+          "Field Goal",
+          "Strike"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Kriket ve beyzbol dışındaki ünlü sopalı sporlardan biri olan golfte, bir delik için belirlenen standart vuruş sayısına ne ad verilir?",
+        "options": [
+          "Birdie",
+          "Eagle",
+          "Par",
+          "Bogey"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -5942,6 +9314,366 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Cunda Adası ve Şeytan Sofrası hangi ilimizdedir?",
+        "options": [
+          "İzmir",
+          "Çanakkale",
+          "Balıkesir",
+          "Manisa"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Truva Atı ve Şehitler Abidesi hangi ilimizdedir?",
+        "options": [
+          "Edirne",
+          "Balıkesir",
+          "Çanakkale",
+          "Tekirdağ"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Polonezköy ve Şile Feneri hangi ilimizdedir?",
+        "options": [
+          "Kocaeli",
+          "İstanbul",
+          "Sakarya",
+          "Tekirdağ"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Gordion Antik Kenti hangi ilimizin Polatlı ilçesindedir?",
+        "options": [
+          "Eskişehir",
+          "Ankara",
+          "Konya",
+          "Kırıkkale"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Beypazarı tarihi evleri ve kurusu hangi ilimize aittir?",
+        "options": [
+          "Bolu",
+          "Ankara",
+          "Eskişehir",
+          "Çankırı"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Tuz Gölü'nün kıyısı olan üç ilden biri değildir?",
+        "options": [
+          "Ankara",
+          "Konya",
+          "Aksaray",
+          "Kayseri"
+        ],
+        "correctAnswerIndex": 3,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Türkiye'nin en büyük tatlı su gölü hangisidir?",
+        "options": [
+          "Van Gölü",
+          "Beyşehir Gölü",
+          "Eğirdir Gölü",
+          "İznik Gölü"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Türkiye sınırları içinde doğup yine Türkiye sınırları içinde denize dökülen en uzun akarsu hangisidir?",
+        "options": [
+          "Fırat",
+          "Kızılırmak",
+          "Sakarya",
+          "Yeşilırmak"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 01 olan ilimiz hangisidir?",
+        "options": [
+          "Ankara",
+          "Adana",
+          "Adıyaman",
+          "Afyonkarahisar"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 34 olan ilimiz hangisidir?",
+        "options": [
+          "İzmir",
+          "Ankara",
+          "İstanbul",
+          "Bursa"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Nobel Barış Ödülü her yıl hangi şehirde verilir?",
+        "options": [
+          "Stockholm",
+          "Oslo",
+          "Kopenhag",
+          "Helsinki"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Küçük Deniz Kızı heykeli hangi şehrin simgesidir?",
+        "options": [
+          "Stockholm",
+          "Oslo",
+          "Kopenhag",
+          "Amsterdam"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Beyaz Geceler fenomeniyle bilinen, Neva Nehri kıyısındaki Rus şehri hangisidir?",
+        "options": [
+          "Moskova",
+          "St. Petersburg",
+          "Kazan",
+          "Vladivostok"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kazakistan'ın eski başkenti ve en büyük şehri hangisidir?",
+        "options": [
+          "Astana",
+          "Almatı",
+          "Karaganda",
+          "Aktöbe"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Semerkant'taki Registan Meydanı hangi ülkededir?",
+        "options": [
+          "Kazakistan",
+          "Türkmenistan",
+          "Özbekistan",
+          "Tacikistan"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Hazar Denizi kıyısındaki 'Rüzgarlar Şehri' olarak bilinen başkent hangisidir?",
+        "options": [
+          "Aşkabat",
+          "Bakü",
+          "Tiflis",
+          "Erivan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kura Nehri kıyısında yer alan Gürcistan'ın başkenti hangisidir?",
+        "options": [
+          "Batum",
+          "Tiflis",
+          "Kutaisi",
+          "Gori"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Boğazı ve teleferiğiyle bilinen, Türkiye'ye komşu Gürcistan liman şehri hangisidir?",
+        "options": [
+          "Tiflis",
+          "Batum",
+          "Sohum",
+          "Poti"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kültepe (Kaniş-Karum) ören yeri hangi ilimizdedir?",
+        "options": [
+          "Sivas",
+          "Kayseri",
+          "Çorum",
+          "Nevşehir"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Alacahöyük hangi ilimizdedir?",
+        "options": [
+          "Yozgat",
+          "Çorum",
+          "Amasya",
+          "Kırıkkale"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Xanthos ve Letoon antik kentleri hangi uygarlığın en önemli merkezlerindendir?",
+        "options": [
+          "Likya",
+          "Karya",
+          "Pamfilya",
+          "Kilikyalılar"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Kamboçya'daki Angkor Wat tapınak kompleksi hangi imparatorluk tarafından inşa edilmiştir?",
+        "options": [
+          "Kmer İmparatorluğu",
+          "Gupta İmparatorluğu",
+          "Maurya İmparatorluğu",
+          "Ming Hanedanı"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Yaylı bir çalgı olan ve Türk sanat müziğinin temel enstrümanlarından biri sayılan 3 telli veya 4 telli çalgı hangisidir?",
+        "options": [
+          "Kanun",
+          "Ud",
+          "Klasik Kemençe",
+          "Ney"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Mevlevi müziğinin baş enstrümanı olan kamıştan yapılmış üflemeli çalgı hangisidir?",
+        "options": [
+          "Zurna",
+          "Kaval",
+          "Ney",
+          "Sipsi"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Batı müziğinde 4 telli olan ve en tiz sese sahip yaylı çalgı hangisidir?",
+        "options": [
+          "Viyola",
+          "Viyolonsel",
+          "Keman",
+          "Kontrbas"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Shakespeare'in 'Olmak ya da olmamak, işte bütün mesele bu' repliği hangi oyununda geçer?",
+        "options": [
+          "Macbeth",
+          "Othello",
+          "Hamlet",
+          "Kral Lear"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Golfte bir deliği belirlenen vuruş sayısından 1 vuruş az yaparak tamamlamaya ne ad verilir?",
+        "options": [
+          "Par",
+          "Birdie",
+          "Eagle",
+          "Albatross"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Bisiklet sporunun en prestijli üç haftalık yarışı olan Fransa Bisiklet Turu'nda genel klasman liderinin giydiği forma ne renktir?",
+        "options": [
+          "Pembe",
+          "Kırmızı",
+          "Sarı",
+          "Yeşil"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "İtalya Bisiklet Turu (Giro d'Italia) genel klasman liderinin giydiği mayo ne renktir?",
+        "options": [
+          "Sarı",
+          "Pembe",
+          "Beyaz",
+          "Mavi"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Yüzmede sırtüstü, kurbağalama, kelebek ve serbest stillerin tamamının yüzüldüğü yarış kategorisine ne ad verilir?",
+        "options": [
+          "Bayrak Yarışı",
+          "Karışık (Medley)",
+          "Sprint",
+          "Açık Su"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -6308,6 +10040,390 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Plaka kodu 35 olan ilimiz hangisidir?",
+        "options": [
+          "İzmir",
+          "İstanbul",
+          "Kocaeli",
+          "Antalya"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 06 olan ilimiz hangisidir?",
+        "options": [
+          "Antalya",
+          "Ankara",
+          "Aydın",
+          "Amasya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 07 olan ilimiz hangisidir?",
+        "options": [
+          "Artvin",
+          "Antalya",
+          "Aydın",
+          "Adana"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 16 olan ilimiz hangisidir?",
+        "options": [
+          "Bolu",
+          "Bilecik",
+          "Bursa",
+          "Balıkesir"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 27 olan ilimiz hangisidir?",
+        "options": [
+          "Gaziantep",
+          "Giresun",
+          "Gümüşhane",
+          "Şanlıurfa"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 61 olan ilimiz hangisidir?",
+        "options": [
+          "Rize",
+          "Trabzon",
+          "Samsun",
+          "Ordu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 55 olan ilimiz hangisidir?",
+        "options": [
+          "Sinop",
+          "Sivas",
+          "Samsun",
+          "Sakarya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 42 olan ilimiz hangisidir?",
+        "options": [
+          "Kayseri",
+          "Konya",
+          "Kocaeli",
+          "Karaman"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 38 olan ilimiz hangisidir?",
+        "options": [
+          "Kayseri",
+          "Kırşehir",
+          "Konya",
+          "Kastamonu"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 26 olan ilimiz hangisidir?",
+        "options": [
+          "Erzurum",
+          "Edirne",
+          "Eskişehir",
+          "Elazığ"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Fas'ın mavi boyalı sokaklarıyla ünlü 'Mavi İnci' şehri hangisidir?",
+        "options": [
+          "Marakeş",
+          "Şafşavan",
+          "Rabat",
+          "Tanca"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Dünyanın en yüksek binası Burj Khalifa hangi şehirde yer alır?",
+        "options": [
+          "Abu Dabi",
+          "Doha",
+          "Dubai",
+          "Riyad"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "2022 FIFA Dünya Kupası finaline ev sahipliği yapan Katar başkenti hangisidir?",
+        "options": [
+          "Doha",
+          "Lusail",
+          "Dubai",
+          "Manama"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kudüs'ün yanı sıra hem Avrupa hem Orta Doğu tarihinde önemli yer tutan, Akdeniz kıyısındaki İsrail şehri hangisidir?",
+        "options": [
+          "Hayfa",
+          "Tel Aviv",
+          "Eilat",
+          "Nazareth"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Lübnan'ın başkenti ve 'Orta Doğu'nun Paris'i' olarak anılan şehir hangisidir?",
+        "options": [
+          "Şam",
+          "Amman",
+          "Beyrut",
+          "Bağdat"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Ürdün'ün başkenti hangi şehirdir?",
+        "options": [
+          "Akabe",
+          "Amman",
+          "Petra",
+          "İrbid"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Irak'ın başkenti ve Dicle Nehri kıyısındaki tarihi şehir hangisidir?",
+        "options": [
+          "Basra",
+          "Musul",
+          "Bağdat",
+          "Erbil"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İran'da Nakş-ı Cihan Meydanı ile ünlü tarihi şehir hangisidir?",
+        "options": [
+          "Tahran",
+          "İsfahan",
+          "Meşhed",
+          "Tebriz"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Japonya'nın eski imparatorluk başkenti ve tapınaklar şehri hangisidir?",
+        "options": [
+          "Osaka",
+          "Kyoto",
+          "Yokohama",
+          "Sapporo"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Meksika'daki Chichen Itza piramidi (El Castillo) hangi uygarlığa aittir?",
+        "options": [
+          "İnka",
+          "Aztek",
+          "Maya",
+          "Olmek"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Aztek İmparatorluğu'nun başkenti Tenochtitlan günümüzdeki hangi şehrin altındadır?",
+        "options": [
+          "Lima",
+          "Meksiko",
+          "Bogota",
+          "Guatemala"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Paskalya Adası'ndaki dev taş heykellere (Moai) hangi uygarlık hayat vermiştir?",
+        "options": [
+          "Rapa Nui",
+          "Maya",
+          "İnka",
+          "Maori"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "İngiltere'deki tarih öncesi taş çember anıtı hangisidir?",
+        "options": [
+          "Carnac",
+          "Stonehenge",
+          "Newgrange",
+          "Avebury"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Kudüs'ün yanı sıra tarih boyunca birçok medeniyete ev sahipliği yapan ve 'Gül Rengi Şehir' olarak bilinen Petra'yı hangi halk inşa etmiştir?",
+        "options": [
+          "Nebatiler",
+          "Fenikeliler",
+          "Asurlular",
+          "Amoritler"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Antik Yunan tiyatrosunda 'Oidipus' tragedyasının yazarı kimdir?",
+        "options": [
+          "Euripides",
+          "Sofokles",
+          "Aiskhylos",
+          "Aristofanes"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Mimaride yarım küre biçimindeki örtü sistemine ne ad verilir?",
+        "options": [
+          "Tonoz",
+          "Kemer",
+          "Kubbe",
+          "Sütun"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Paris'teki Louvre Müzesi'nin avlusunda bulunan ünlü modern yapı hangisidir?",
+        "options": [
+          "Çelik Kule",
+          "Cam Piramit",
+          "Mermer Kemer",
+          "Kristal Küre"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "1960'lı yıllarda Türk pop müziğinde 'Anadolu Pop' akımının öncülerinden biri olup 'Dağlar Dağlar' şarkısını seslendiren sanatçı kimdir?",
+        "options": [
+          "Cem Karaca",
+          "Barış Manço",
+          "Erkin Koray",
+          "Fikret Kızılok"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Yüzme havuzlarında Olimpiyat standart uzunluğu kaç metredir?",
+        "options": [
+          "25 metre",
+          "50 metre",
+          "75 metre",
+          "100 metre"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Masa tenisinde (ping pong) bir set kaç sayıda biter (iki fark şartıyla)?",
+        "options": [
+          "11",
+          "15",
+          "21",
+          "25"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Basketbolda 3 saniye kuralı hangi bölge için geçerlidir?",
+        "options": [
+          "Orta saha dairesi",
+          "Rakip boyalı alan (kısıtlı alan)",
+          "Üç sayı çizgisi dışı",
+          "Kendi savunma yarı sahası"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Basketbolda bir takımın hücum süresi (şut saati) kaç saniyedir?",
+        "options": [
+          "14 saniye",
+          "20 saniye",
+          "24 saniye",
+          "30 saniye"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -6674,6 +10790,366 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Plaka kodu 25 olan ilimiz hangisidir?",
+        "options": [
+          "Erzincan",
+          "Erzurum",
+          "Elazığ",
+          "Edirne"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 21 olan ilimiz hangisidir?",
+        "options": [
+          "Diyarbakır",
+          "Denizli",
+          "Düzce",
+          "Mardin"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 63 olan ilimiz hangisidir?",
+        "options": [
+          "Şırnak",
+          "Şanlıurfa",
+          "Siirt",
+          "Batman"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 47 olan ilimiz hangisidir?",
+        "options": [
+          "Malatya",
+          "Manisa",
+          "Mardin",
+          "Muş"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 65 olan ilimiz hangisidir?",
+        "options": [
+          "Van",
+          "Uşak",
+          "Yozgat",
+          "Zonguldak"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 33 olan ilimiz hangisidir?",
+        "options": [
+          "Muğla",
+          "Mersin",
+          "Malatya",
+          "Manisa"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 48 olan ilimiz hangisidir?",
+        "options": [
+          "Mersin",
+          "Muğla",
+          "Aydın",
+          "Denizli"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 20 olan ilimiz hangisidir?",
+        "options": [
+          "Denizli",
+          "Diyarbakır",
+          "Düzce",
+          "Edirne"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 22 olan ilimiz hangisidir?",
+        "options": [
+          "Eskişehir",
+          "Edirne",
+          "Elazığ",
+          "Erzurum"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 17 olan ilimiz hangisidir?",
+        "options": [
+          "Çankırı",
+          "Çorum",
+          "Çanakkale",
+          "Bursa"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Japonya'da mutfağı ve kalesiyle ünlü liman şehri hangisidir?",
+        "options": [
+          "Osaka",
+          "Nagoya",
+          "Fukuoka",
+          "Hiroşima"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Çin'in finans merkezi ve gökdelenleriyle ünlü şehri hangisidir?",
+        "options": [
+          "Pekin",
+          "Şanghay",
+          "Chengdu",
+          "Xi'an"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Toprak Askerler (Terracotta) ordusunun bulunduğu Çin şehri hangisidir?",
+        "options": [
+          "Pekin",
+          "Şanghay",
+          "Xi'an",
+          "Nanjing"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Singapur şehir devletinin simgesi olan aslan başlı balık heykelinin adı nedir?",
+        "options": [
+          "Merlion",
+          "Garuda",
+          "Dragon",
+          "Griffin"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Meksika'nın başkenti Meksiko hangi kıtadadır?",
+        "options": [
+          "Güney Amerika",
+          "Kuzey Amerika",
+          "Avrupa",
+          "Asya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Yüksek rakımıyla bilinen Bolivya'nın hükümet merkezi (idari başkenti) hangi şehirdir?",
+        "options": [
+          "Sucre",
+          "La Paz",
+          "Santa Cruz",
+          "Cochabamba"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Dünyanın en güneydeki şehirlerinden biri olan Ushuaia hangi ülkededir?",
+        "options": [
+          "Şili",
+          "Arjantin",
+          "Yeni Zelanda",
+          "Güney Afrika"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Portekizce konuşulan ve Amazon havzasına açılan Brezilya şehri Manaus hangi ülkededir?",
+        "options": [
+          "Peru",
+          "Kolombiya",
+          "Brezilya",
+          "Bolivya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İtalya'nın güneyinde, Vezüv Yanardağı'nın gölgesindeki şehir hangisidir?",
+        "options": [
+          "Palermo",
+          "Napoli",
+          "Bari",
+          "Katanya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Roma İmparatoru Hadrianus'un Britanya'daki sınırı korumak için yaptırdığı duvarın adı nedir?",
+        "options": [
+          "Antoninus Duvarı",
+          "Hadrian Duvarı",
+          "Traianus Duvarı",
+          "Aurelianus Duvarı"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "1922 yılında Tutankamon'un bozulmamış mezarını keşfeden İngiliz arkeolog kimdir?",
+        "options": [
+          "Arthur Evans",
+          "Heinrich Schliemann",
+          "Howard Carter",
+          "Flinders Petrie"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Truva (Troia) kazılarını 19. yüzyılda başlatan Alman arkeolog kimdir?",
+        "options": [
+          "Howard Carter",
+          "Heinrich Schliemann",
+          "Carl Blegen",
+          "Manfred Korfmann"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Girit Adası'ndaki Knossos Sarayı hangi antik uygarlığın merkeziydi?",
+        "options": [
+          "Miken",
+          "Minos",
+          "Dor",
+          "Fenike"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "İstanbul'daki Yerebatan Sarnıcı hangi amaçla inşa edilmiştir?",
+        "options": [
+          "Tahıl deposu",
+          "Su deposu",
+          "Silah deposu",
+          "Zindan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Türk rock müziğinin öncülerinden 'Tamirci Çırağı' ve 'Namus Belası' şarkılarıyla tanınan sanatçı kimdir?",
+        "options": [
+          "Barış Manço",
+          "Cem Karaca",
+          "Moğollar",
+          "Mazhar Alanson"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Dede Korkut Hikayeleri hangi edebi türün en önemli örneklerindendir?",
+        "options": [
+          "Destan - Halk Hikayesi",
+          "Divan Şiiri",
+          "Modern Roman",
+          "Deneme"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Futbolda ofsayt kuralı hangi durumda uygulanmaz?",
+        "options": [
+          "Serbest vuruşta",
+          "Taç atışında",
+          "Pasif alanda pas atıldığında",
+          "Orta saha pasında"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Futbolda bir oyuncu aynı maçta ikinci sarı kartı gördüğünde hakem ne gösterir?",
+        "options": [
+          "Mavi kart",
+          "Kırmızı kart",
+          "Sadece sözlü uyarı",
+          "Penaltı"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "İngiltere Premier Lig'de 2003-2004 sezonunu yenilgisiz tamamlayarak 'Yenilmezler' (The Invincibles) unvanını alan takım hangisidir?",
+        "options": [
+          "Manchester United",
+          "Chelsea",
+          "Arsenal",
+          "Liverpool"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "İtalya Serie A'da en fazla lig şampiyonluğu (Scudetto) kazanan kulüp hangisidir?",
+        "options": [
+          "AC Milan",
+          "Inter",
+          "Juventus",
+          "AS Roma"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -7040,6 +11516,366 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Plaka kodu 58 olan ilimiz hangisidir?",
+        "options": [
+          "Sinop",
+          "Siirt",
+          "Sivas",
+          "Samsun"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 44 olan ilimiz hangisidir?",
+        "options": [
+          "Manisa",
+          "Malatya",
+          "Mardin",
+          "Mersin"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 31 olan ilimiz hangisidir?",
+        "options": [
+          "Hakkari",
+          "Hatay",
+          "Isparta",
+          "Iğdır"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 80 olan ilimiz hangisidir?",
+        "options": [
+          "Yalova",
+          "Karabük",
+          "Osmaniye",
+          "Düzce"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Plaka kodu 81 olan en son ilimiz hangisidir?",
+        "options": [
+          "Yalova",
+          "Düzce",
+          "Osmaniye",
+          "Kilis"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Yüzölçümü bakımından Türkiye'nin en büyük ili hangisidir?",
+        "options": [
+          "Ankara",
+          "Sivas",
+          "Konya",
+          "Erzurum"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Yüzölçümü bakımından Türkiye'nin en küçük ili hangisidir?",
+        "options": [
+          "Kilis",
+          "Yalova",
+          "Bartın",
+          "Bayburt"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Türkiye'nin en doğusunda yer alan ili hangisidir?",
+        "options": [
+          "Kars",
+          "Iğdır",
+          "Ağrı",
+          "Hakkari"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Türkiye'nin en batısında yer alan ili hangisidir?",
+        "options": [
+          "Edirne",
+          "İzmir",
+          "Çanakkale",
+          "Muğla"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Türkiye'nin en kuzey noktası İnceburun hangi ilimizdedir?",
+        "options": [
+          "Kastamonu",
+          "Sinop",
+          "Samsun",
+          "Bartın"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İtalya'nın Rönesans doğuş merkezi kabul edilen ve Uffizi Galerisi'ne ev sahipliği yapan şehri hangisidir?",
+        "options": [
+          "Venedik",
+          "Floransa",
+          "Milano",
+          "Bologna"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Fransa'nın Akdeniz kıyısındaki en büyük liman şehri hangisidir?",
+        "options": [
+          "Lyon",
+          "Nice",
+          "Marsilya",
+          "Toulouse"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Fransa'da film festivaliyle dünyaca ünlü Riviera şehri hangisidir?",
+        "options": [
+          "Nice",
+          "Cannes",
+          "Marsilya",
+          "Bordeaux"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İngiltere'de The Beatles grubunun doğduğu liman şehri hangisidir?",
+        "options": [
+          "Manchester",
+          "Liverpool",
+          "Birmingham",
+          "Leeds"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İngiltere'de dünyanın en köklü üniversitelerinden birine ev sahipliği yapan şehir hangisidir?",
+        "options": [
+          "Bristol",
+          "Oxford",
+          "Newcastle",
+          "Sheffield"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Almanya'da Oktoberfest festivaliyle ünlü şehir hangisidir?",
+        "options": [
+          "Berlin",
+          "Hamburg",
+          "Münih",
+          "Köln"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Almanya'da Gotik katedrali ve Ren Nehri ile bilinen şehir hangisidir?",
+        "options": [
+          "Köln",
+          "Stuttgart",
+          "Leipzig",
+          "Dresden"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İspanya'da Prado Müzesi ve Retiro Parkı hangi şehirdedir?",
+        "options": [
+          "Barselona",
+          "Madrid",
+          "Valensiya",
+          "Bilbao"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İspanya'da Guggenheim Müzesi ile ünlü Bask Bölgesi şehri hangisidir?",
+        "options": [
+          "San Sebastian",
+          "Bilbao",
+          "Malaga",
+          "Zaragoza"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Roma'da gladyatör dövüşlerinin yapıldığı dev amfitiyatronun adı nedir?",
+        "options": [
+          "Circus Maximus",
+          "Kolezyum",
+          "Pantheon",
+          "Forum Romanum"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Atina Akropolisi'ndeki en ünlü tapınak olan Parthenon hangi tanrıçaya adanmıştır?",
+        "options": [
+          "Hera",
+          "Artemis",
+          "Athena",
+          "Afrodit"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "1969 yılında Ay'a ilk ayak basan astronot kimdir?",
+        "options": [
+          "Buzz Aldrin",
+          "Yuri Gagarin",
+          "Neil Armstrong",
+          "Michael Collins"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Uzaya çıkan ilk insan olan Sovyet kozmonot kimdir?",
+        "options": [
+          "Neil Armstrong",
+          "Yuri Gagarin",
+          "Valentina Tereşkova",
+          "Aleksey Leonov"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Yunus Emre ve Mevlana hangi yüzyılda yaşamış büyük mutasavvıf şairlerdir?",
+        "options": [
+          "11. yüzyıl",
+          "13. yüzyıl",
+          "15. yüzyıl",
+          "17. yüzyıl"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "16. yüzyılda yaşamış ve 'Su Kasidesi' ile 'Leyla ile Mecnun' mesnevisini yazmış divan şairi kimdir?",
+        "options": [
+          "Baki",
+          "Fuzuli",
+          "Nedim",
+          "Nefi"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "İstiklal Marşı'nın şairi Mehmet Akif Ersoy'un tüm şiirlerini topladığı eseri hangisidir?",
+        "options": [
+          "Safahat",
+          "Çile",
+          "Memleketimden İnsan Manzaraları",
+          "Otuz Beş Yaş"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Almanya Bundesliga'da en fazla şampiyonluk yaşayan takım hangisidir?",
+        "options": [
+          "Borussia Dortmund",
+          "Bayern Münih",
+          "Bayer Leverkusen",
+          "Hamburger SV"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "İspanya La Liga'da Real Madrid ile Barcelona arasında oynanan derbiye ne ad verilir?",
+        "options": [
+          "Der Klassiker",
+          "El Clasico",
+          "Derby della Madonnina",
+          "Superclasico"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Türkiye'de Süper Lig tarihinde şampiyonluk yaşamış 6 takımdan biri değildir?",
+        "options": [
+          "Trabzonspor",
+          "Bursaspor",
+          "Başakşehir",
+          "Göztepe"
+        ],
+        "correctAnswerIndex": 3,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Kırkpınar Yağlı Güreşleri her yıl hangi ilimizde düzenlenir?",
+        "options": [
+          "Bursa",
+          "Balıkesir",
+          "Edirne",
+          "Tekirdağ"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -7406,6 +12242,366 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Türkiye'nin en güney noktası Beysun hangi ilimizdedir?",
+        "options": [
+          "Mersin",
+          "Antalya",
+          "Hatay",
+          "Adana"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Hem Karadeniz'e hem Marmara Denizi'ne kıyısı olan ilimiz hangisidir?",
+        "options": [
+          "Sakarya",
+          "Kocaeli",
+          "Tekirdağ",
+          "Yalova"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Hem Ege'ye hem Marmara'ya kıyısı olan ilimiz hangisidir?",
+        "options": [
+          "İzmir",
+          "Bursa",
+          "Çanakkale",
+          "Manisa"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Hem Akdeniz'e hem Ege Denizi'ne kıyısı olan ilimiz hangisidir?",
+        "options": [
+          "Antalya",
+          "Aydın",
+          "Muğla",
+          "Denizli"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Denize kıyısı olmayan ama Güneydoğu Anadolu'nun en büyük sanayi şehri olan ilimiz hangisidir?",
+        "options": [
+          "Şanlıurfa",
+          "Diyarbakır",
+          "Gaziantep",
+          "Adıyaman"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Bursa'nın meşhur tarihi kapalı çarşısının yanı sıra ipek ticaretiyle bilinen hanı hangisidir?",
+        "options": [
+          "Koza Han",
+          "Rüstem Paşa Hanı",
+          "Sülüklü Han",
+          "Kurşunlu Han"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İstanbul'da Galata ile Karaköy'ü birbirine bağlayan tarihi yeraltı raylı sistemi hangisidir?",
+        "options": [
+          "Marmaray",
+          "Tünel",
+          "Nostaljik Tramvay",
+          "Teleferik"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İstanbul'un iki yakasını birbirine bağlayan ilk asma köprü hangisidir?",
+        "options": [
+          "Fatih Sultan Mehmet Köprüsü",
+          "Yavuz Sultan Selim Köprüsü",
+          "15 Temmuz Şehitler Köprüsü",
+          "Osmangazi Köprüsü"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İzmir'in Konak Meydanı'ndaki en bilinen simgesi hangisidir?",
+        "options": [
+          "Asansör",
+          "Saat Kulesi",
+          "Kızlarağası Hanı",
+          "Hisar Camii"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Ankara'da Kurtuluş Savaşı'nın yönetildiği İlk Meclis binası hangi semttedir?",
+        "options": [
+          "Kızılay",
+          "Ulus",
+          "Çankaya",
+          "Bahçelievler"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Yunanistan'ın ikinci büyük şehri ve Atatürk'ün doğduğu şehir hangisidir?",
+        "options": [
+          "Atina",
+          "Selanik",
+          "Patras",
+          "Kandiye"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Avustralya'nın kültür ve spor başkenti olarak anılan şehri hangisidir?",
+        "options": [
+          "Sidney",
+          "Melbourne",
+          "Brisbane",
+          "Perth"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "ABD'de caz müziğinin doğduğu şehir olarak bilinen Louisiana kenti hangisidir?",
+        "options": [
+          "Nashville",
+          "Memphis",
+          "New Orleans",
+          "Austin"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "ABD'de rüzgarlı şehir ('Windy City') lakabıyla bilinen kent hangisidir?",
+        "options": [
+          "Detroit",
+          "Chicago",
+          "Seattle",
+          "Denver"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "ABD'nin başkenti Washington D.C. hangi nehrin kıyısındadır?",
+        "options": [
+          "Hudson Nehri",
+          "Potomac Nehri",
+          "Mississippi Nehri",
+          "Colorado Nehri"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Norveç'in fiyortlara açılan ve renkli ahşap evleriyle (Bryggen) ünlü şehri hangisidir?",
+        "options": [
+          "Oslo",
+          "Bergen",
+          "Tromso",
+          "Stavanger"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "İzlanda'nın başkenti ve dünyanın en kuzeyindeki başkent hangisidir?",
+        "options": [
+          "Oslo",
+          "Helsinki",
+          "Reykjavik",
+          "Tallinn"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Estonya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Riga",
+          "Vilnius",
+          "Tallinn",
+          "Minsk"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Berlin Duvarı hangi yılda yıkılmıştır?",
+        "options": [
+          "1985",
+          "1989",
+          "1991",
+          "1993"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "II. Dünya Savaşı sırasında Normandiya Çıkarması hangi yılda yapılmıştır?",
+        "options": [
+          "1942",
+          "1943",
+          "1944",
+          "1945"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "I. Dünya Savaşı'nın başlangıcına yol açan suikast 1914'te hangi şehirde gerçekleşmiştir?",
+        "options": [
+          "Viyana",
+          "Saraybosna",
+          "Belgrad",
+          "Prag"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Magna Carta (Büyük Şart) 1215 yılında hangi ülkede imzalanmıştır?",
+        "options": [
+          "Fransa",
+          "İngiltere",
+          "İspanya",
+          "Almanya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "'Sessiz Gemi' şiirinin yazarı olan ünlü Türk şair kimdir?",
+        "options": [
+          "Orhan Veli Kanık",
+          "Yahya Kemal Beyatlı",
+          "Cahit Sıtkı Tarancı",
+          "Nazım Hikmet"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Garip Akımı'nın kurucuları arasında yer alan ve 'İstanbul'u Dinliyorum' şiirinin yazarı kimdir?",
+        "options": [
+          "Melih Cevdet Anday",
+          "Oktay Rifat",
+          "Orhan Veli Kanık",
+          "Cemal Süreya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "'Yaş Otuz Beş! Yolun yarısı eder' dizesiyle başlayan ünlü şiirin şairi kimdir?",
+        "options": [
+          "Cahit Sıtkı Tarancı",
+          "Ahmet Haşim",
+          "Attila İlhan",
+          "Turgut Uyar"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Fransız şair Charles Baudelaire'in en ünlü şiir kitabı hangisidir?",
+        "options": [
+          "Kötülük Çiçekleri",
+          "Sarhoş Gemi",
+          "Yapraklar",
+          "Çorak Ülke"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Kırkpınar Yağlı Güreşleri'nde en üst boyun şampiyonuna verilen unvan nedir?",
+        "options": [
+          "Ağa",
+          "Başpehlivan",
+          "Pehlivanbaşı",
+          "Kıspetdar"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Cirit sporu özellikle Türkiye'nin hangi bölgesinde geleneksel olarak yaşatılmaktadır?",
+        "options": [
+          "Ege",
+          "Doğu Anadolu (Erzurum vb.)",
+          "Marmara",
+          "Akdeniz"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Eskrim sporunda kullanılan üç silah türünden biri değildir?",
+        "options": [
+          "Flöre",
+          "Epe",
+          "Kılıç (Sabre)",
+          "Mızrak"
+        ],
+        "correctAnswerIndex": 3,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Judo sporunda en yüksek kuşak rengi başlangıçtan ustalığa doğru gidildiğinde siyah kuşağa geçmeden önceki son renk hangisidir?",
+        "options": [
+          "Mavi",
+          "Kahverengi",
+          "Yeşil",
+          "Turuncu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   },
@@ -7772,6 +12968,366 @@
         "correctAnswerIndex": 0,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Adana'nın simgelerinden biri olan ve Seyhan Nehri üzerinde yer alan tarihi köprü hangisidir?",
+        "options": [
+          "Taşköprü",
+          "Malabadi Köprüsü",
+          "Uzunköprü",
+          "Varda Köprüsü"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Dünyanın en uzun taş köprüsü olan Uzunköprü hangi ilimizdedir?",
+        "options": [
+          "Tekirdağ",
+          "Kırklareli",
+          "Edirne",
+          "İstanbul"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Malabadi Köprüsü hangi ilimizin sınırları içindedir?",
+        "options": [
+          "Diyarbakır",
+          "Mardin",
+          "Şanlıurfa",
+          "Elazığ"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Bozcaada ve Gökçeada hangi ilimize bağlıdır?",
+        "options": [
+          "Balıkesir",
+          "İzmir",
+          "Çanakkale",
+          "Muğla"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Büyükada, Heybeliada, Burgazada ve Kınalıada hangi ilimize bağlıdır?",
+        "options": [
+          "Yalova",
+          "Kocaeli",
+          "İstanbul",
+          "Bursa"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İznik Çiniciliği ile ünlü İznik ilçesi hangi ilimize bağlıdır?",
+        "options": [
+          "Bilecik",
+          "Sakarya",
+          "Bursa",
+          "Yalova"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Beyşehir Gölü hangi ilimizin sınırları içindedir?",
+        "options": [
+          "Isparta",
+          "Konya",
+          "Afyonkarahisar",
+          "Karaman"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Karadeniz Bölgesi'nde fındık üretiminin en yoğun olduğu iki il hangisidir?",
+        "options": [
+          "Ordu - Giresun",
+          "Rize - Artvin",
+          "Sinop - Kastamonu",
+          "Zonguldak - Bartın"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Türkiye'de çay tarımının merkezi kabul edilen ilimiz hangisidir?",
+        "options": [
+          "Trabzon",
+          "Rize",
+          "Artvin",
+          "Giresun"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Tantuni hangi ilimizin yöresel lezzetidir?",
+        "options": [
+          "Adana",
+          "Mersin",
+          "Hatay",
+          "Gaziantep"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Letonya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Tallinn",
+          "Riga",
+          "Vilnius",
+          "Kiev"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Litvanya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Riga",
+          "Tallinn",
+          "Vilnius",
+          "Varşova"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Slovakya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Ljubljana",
+          "Bratislava",
+          "Prag",
+          "Zagreb"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Slovenya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Ljubljana",
+          "Bratislava",
+          "Saraybosna",
+          "Üsküp"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Bosna-Hersek'in başkenti hangi şehirdir?",
+        "options": [
+          "Mostar",
+          "Banja Luka",
+          "Saraybosna",
+          "Tuzla"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kuzey Makedonya'nın başkenti hangi şehirdir?",
+        "options": [
+          "Ohri",
+          "Manastır",
+          "Üsküp",
+          "Kalkandelen"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Arnavutluk'un başkenti hangi şehirdir?",
+        "options": [
+          "Dıraç",
+          "Tiran",
+          "İşkodra",
+          "Avlonya"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Karadağ'ın başkenti hangi şehirdir?",
+        "options": [
+          "Budva",
+          "Kotor",
+          "Podgorica",
+          "Bar"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Moldova'nın başkenti hangi şehirdir?",
+        "options": [
+          "Kişinev",
+          "Tiraspol",
+          "Bükreş",
+          "Odesa"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Rönesans hareketi 14. yüzyılda ilk olarak hangi ülkede başlamıştır?",
+        "options": [
+          "Fransa",
+          "İtalya",
+          "İngiltere",
+          "Hollanda"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Coğrafi Keşifler döneminde Ümit Burnu'nu ilk kez dolaşan Portekizli denizci kimdir?",
+        "options": [
+          "Vasco da Gama",
+          "Bartolomeu Dias",
+          "Ferdinand Macellan",
+          "Pedro Alvares Cabral"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Dünya'nın etrafını dolaşan ilk deniz seferini başlatan Portekizli kaşif kimdir?",
+        "options": [
+          "Kristof Kolomb",
+          "Vasco da Gama",
+          "Ferdinand Macellan",
+          "James Cook"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Anadolu'da kurulan ilk Türk beyliklerinden Saltuklular hangi şehir merkezliydi?",
+        "options": [
+          "Sivas",
+          "Erzurum",
+          "Mardin",
+          "Diyarbakır"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Türkiye Selçuklu Devleti'nin başkentliğini uzun süre yapan şehir hangisidir?",
+        "options": [
+          "Sivas",
+          "Kayseri",
+          "Konya",
+          "Malatya"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Japon edebiyatına özgü 5-7-5 hece ölçülü üç dizelik geleneksel şiir türü hangisidir?",
+        "options": [
+          "Sone",
+          "Haiku",
+          "Rubai",
+          "Kaside"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Tekvando sporu hangi ülke kökenli bir savunma ve dövüş sporudur?",
+        "options": [
+          "Japonya",
+          "Çin",
+          "Güney Kore",
+          "Tayland"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Sumo güreşi hangi ülkenin geleneksel sporudur?",
+        "options": [
+          "Çin",
+          "Moğolistan",
+          "Japonya",
+          "Güney Kore"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Snooker (bilardo) masasında toplam kaç adet kırmızı top bulunur?",
+        "options": [
+          "10",
+          "15",
+          "21",
+          "22"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Dart oyununda tahtanın tam ortasındaki en yüksek puanlı kırmızı merkeze (Bullseye) isabet ettirilen atış kaç puan değerindedir?",
+        "options": [
+          "25",
+          "50",
+          "60",
+          "100"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Periyodik tabloda 'Au' simgesi hangi elementi temsil eder?",
+        "options": [
+          "Gümüş",
+          "Altın",
+          "Alüminyum",
+          "Argon"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "GENERAL"
       }
     ]
   },
@@ -8032,14 +13588,14 @@
         "theme": "SPORTS_GEEK"
       },
       {
-        "questionText": "Brezilya'nın başkenti hangi şehirdir?",
+        "questionText": "Fas'ın en büyük şehri hangisidir?",
         "options": [
-          "Rio de Janeiro",
-          "Sao Paulo",
-          "Brezilya",
-          "Lima"
+          "Rabat",
+          "Kazablanka",
+          "Marakeş",
+          "Tanca"
         ],
-        "correctAnswerIndex": 2,
+        "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "WORLD_CITIES"
       },
@@ -8138,6 +13694,366 @@
         "correctAnswerIndex": 1,
         "imageName": "",
         "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Cağ kebabı hangi ilimizin meşhur yöresel yemeğidir?",
+        "options": [
+          "Kars",
+          "Erzurum",
+          "Ardahan",
+          "Erzincan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Boyoz hangi ilimizle özdeşleşmiş bir hamur işidir?",
+        "options": [
+          "Bursa",
+          "İzmir",
+          "Aydın",
+          "Manisa"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Etli ekmek hangi ilimizin en bilinen yöresel lezzetidir?",
+        "options": [
+          "Kayseri",
+          "Sivas",
+          "Konya",
+          "Karaman"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Mantı ve pastırmasıyla ünlü ilimiz hangisidir?",
+        "options": [
+          "Sivas",
+          "Kayseri",
+          "Yozgat",
+          "Nevşehir"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Pişmaniye hangi ilimizin meşhur tatlısıdır?",
+        "options": [
+          "Sakarya",
+          "Kocaeli",
+          "Bursa",
+          "Bolu"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "İskender kebap hangi ilimizden dünyaya yayılmıştır?",
+        "options": [
+          "Ankara",
+          "Bursa",
+          "İstanbul",
+          "Balıkesir"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Pestil ve köme hangi ilimizin tescilli lezzetlerindendir?",
+        "options": [
+          "Trabzon",
+          "Gümüşhane",
+          "Artvin",
+          "Rize"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Hamsi pilavı ve kuymak hangi bölgemizin mutfağıyla özdeşleşmiştir?",
+        "options": [
+          "Ege",
+          "Akdeniz",
+          "Karadeniz",
+          "İç Anadolu"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Van kedisi ve Muradiye Şelalesi hangi ilimizdedir?",
+        "options": [
+          "Bitlis",
+          "Hakkari",
+          "Van",
+          "Muş"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Kars kaşarı ve Sarıkamış Kayak Merkezi hangi ilimizdedir?",
+        "options": [
+          "Erzurum",
+          "Ardahan",
+          "Kars",
+          "Ağrı"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "TR_CITIES"
+      },
+      {
+        "questionText": "Belarus'un başkenti hangi şehirdir?",
+        "options": [
+          "Gomel",
+          "Minsk",
+          "Brest",
+          "Vitebsk"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Fas'ın kızıl renkli surları ve Jemaa el-Fnaa meydanıyla ünlü şehri hangisidir?",
+        "options": [
+          "Rabat",
+          "Kazablanka",
+          "Marakeş",
+          "Fes"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Mısır'ın Akdeniz kıyısındaki antik kütüphanesiyle ünlü liman şehri hangisidir?",
+        "options": [
+          "Kahire",
+          "İskenderiye",
+          "Port Said",
+          "Süveyş"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Sri Lanka'nın ticari başkenti ve en büyük şehri hangisidir?",
+        "options": [
+          "Kandy",
+          "Colombo",
+          "Galle",
+          "Jaffna"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Nepal'in başkenti ve Himalaya dağcılarının buluşma noktası olan şehir hangisidir?",
+        "options": [
+          "Pokhara",
+          "Katmandu",
+          "Thimphu",
+          "Lhasa"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Moğolistan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Astana",
+          "Ulan Batur",
+          "Bişkek",
+          "Duşanbe"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Güney Kore'nin güneyindeki en büyük liman şehri ve film festivali merkezi hangisidir?",
+        "options": [
+          "Seul",
+          "Busan",
+          "Incheon",
+          "Gwangju"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Tayvan'ın başkenti hangi şehirdir?",
+        "options": [
+          "Kaohsiung",
+          "Taipei",
+          "Taichung",
+          "Tainan"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Kanada'nın Fransızca konuşulan en büyük şehri hangisidir?",
+        "options": [
+          "Toronto",
+          "Vancouver",
+          "Montreal",
+          "Calgary"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "WORLD_CITIES"
+      },
+      {
+        "questionText": "Piri Reis'in ünlü Dünya Haritası hangi yüzyılda çizilmiştir?",
+        "options": [
+          "14. yüzyıl",
+          "15. yüzyıl",
+          "16. yüzyıl",
+          "17. yüzyıl"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "18 Mart 1915 Çanakkale Deniz Zaferi'nde mayın döşeyerek savaşın seyrini değiştiren ünlü Türk gemisi hangisidir?",
+        "options": [
+          "Bandırma",
+          "Nusret",
+          "Hamidiye",
+          "Yavuz"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Cumhuriyetin ilanından sonra Türkiye'nin ilk Başbakanı kim olmuştur?",
+        "options": [
+          "Fevzi Çakmak",
+          "İsmet İnönü",
+          "Rauf Orbay",
+          "Celal Bayar"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Selçuklu döneminde Kayseri'de inşa edilen Anadolu'nun ilk tıp medresesi hangisidir?",
+        "options": [
+          "Gevher Nesibe Şifahanesi",
+          "Çifte Minareli Medrese",
+          "Gök Medrese",
+          "Karatay Medresesi"
+        ],
+        "correctAnswerIndex": 0,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "Roma İmparatoru Konstantin tarafından MS 330'da imparatorluğun yeni başkenti yapılan şehir hangisidir?",
+        "options": [
+          "Antakya",
+          "İskenderiye",
+          "Konstantinopolis",
+          "Selanik"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "HISTORY_ANTIQUE"
+      },
+      {
+        "questionText": "İspanya'nın geleneksel gitar müziği, şarkı ve dansından oluşan sanat türü hangisidir?",
+        "options": [
+          "Tango",
+          "Flamenko",
+          "Salsa",
+          "Fado"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Portekiz'e özgü hüzünlü ve nostaljik geleneksel müzik türü hangisidir?",
+        "options": [
+          "Flamenko",
+          "Fado",
+          "Bossa Nova",
+          "Chanson"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Türkiye'de her yıl düzenlenen en köklü ulusal film festivali olan Altın Portakal hangi ilimizdedir?",
+        "options": [
+          "Adana",
+          "Antalya",
+          "İzmir",
+          "İstanbul"
+        ],
+        "correctAnswerIndex": 1,
+        "imageName": "",
+        "theme": "CULTURE_ART"
+      },
+      {
+        "questionText": "Hentbol sporunda bir takım sahada kaleci dahil kaç oyuncuyla yer alır?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Su topu (Water Polo) maçlarında her takım suda kaleci dahil kaç oyuncuyla oynar?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "9"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
+      },
+      {
+        "questionText": "Ragbi (Rugby Union) maçında bir takım sahaya kaç oyuncuyla çıkar?",
+        "options": [
+          "11",
+          "13",
+          "15",
+          "18"
+        ],
+        "correctAnswerIndex": 2,
+        "imageName": "",
+        "theme": "SPORTS_GEEK"
       }
     ]
   }
